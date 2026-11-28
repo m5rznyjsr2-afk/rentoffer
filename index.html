@@ -192,6 +192,7 @@ input[type=datetime-local].in,input[type=date].in{min-height:48px;text-align:sta
 .bkno{display:inline-flex;align-items:baseline;gap:6px;padding:5px 12px;border-radius:10px;background:var(--bg2);line-height:1.3}.bkno small{font-size:13px;color:var(--mute);font-weight:600}.bkno b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
 .cuhead{display:flex;align-items:center;gap:10px;margin:10px 0 2px}.cuhead .grow{display:grid;gap:2px}.cuhead b{font-size:15.5px}
 .offer.shut{opacity:.72}.dp-durs.win{margin-bottom:12px}
+.biz-tag{margin:2px 0 4px;font:800 18px/1.4 var(--fd);color:#fff}
 .oc-av.ph{padding:0;overflow:hidden}.oc-av.ph img{width:100%;height:100%;object-fit:cover}.age{font-size:13.5px;font-weight:600;color:var(--mute)}
 .plate{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:7px;overflow:hidden;background:#fff;color:#111;font-weight:700;font-size:17px;line-height:1;direction:ltr}
 .plate i{width:12px;background:linear-gradient(var(--brand),var(--brand) 60%,#fff 60%)}
@@ -931,11 +932,11 @@ const SEED_SETTINGS = {
   showOfficeNames: false,
   minDep: 50,
   maxDep: 0,
-  cancelPolicy: 'مقدم الحجز هو عمولة المنصة ويُخصم من سعر السيارة، والباقي تدفعه للمكتب عند الاستلام. إذا ألغى المكتب الحجز يرجع لك المقدم كامل. إذا ألغيت أنت بسبب مقبول (ظرف صحي أو طارئ، إلغاء رحلة، أو مشكلة من المكتب) يرجع لك المقدم بعد ما تتحقق الإدارة، وإذا كان السبب غير ذلك أو ما حضرت للاستلام ما يرجع. الاسترداد يوصل خلال 1 إلى 3 أيام عمل لبطاقات مدى، و7 إلى 14 يوم عمل للبطاقات الائتمانية.',
-  officeTerms: 'يلتزم المكتب بصحة بيانات السجل التجاري وترخيص مزاولة نشاط تأجير السيارات، وبسعر اليوم الذي يعرضه، ويُحسب الإجمالي للعميل حسب عدد الأيام. تصل للمكتب الطلبات في المناطق التي يحددها في حسابه والطلبات المرسلة لكل المدينة. يراجع المكتب ملف العميل ورخصته ويقبله أو يعتذر قبل الدفع. وبعد الدفع يحق له إلغاء الحجز قبل تسليم السيارة بسبب يختاره، ويبقى السبب بينه وبين المنصة، ويُرد للعميل مقدم الحجز كاملًا. تظهر نسبة التزام المكتب بحجوزاته للعملاء، وتراجع الإدارة أي مكتب يتجاوز إلغاؤه 15% خلال 30 يومًا. يُمنع كتابة اسم المكتب أو أي وسيلة تواصل في العروض، ويظهر اسم المكتب وجواله للعميل بعد الدفع. لا تحوّل المنصة أي مبالغ للمكتب، ويحصّل المكتب المبلغ المتبقي ومبلغ الضمان من العميل مباشرة عند الاستلام.',
+  cancelPolicy: 'مقدم الحجز هو عمولة المنصة ويُخصم من سعر السيارة، والمتبقي تدفعه للمكتب عند الاستلام. إذا ألغى المكتب الحجز يرجع لك المقدم كامل. إذا ألغيت أنت بسبب مقبول (ظرف صحي أو طارئ، إلغاء رحلة، أو مشكلة من المكتب) يرجع لك المقدم بعد ما تتحقق الإدارة، وإذا كان السبب غير ذلك أو ما حضرت للاستلام ما يرجع. الاسترداد يوصل خلال 1 إلى 3 أيام عمل لبطاقات مدى، و7 إلى 14 يوم عمل للبطاقات الائتمانية.',
+  officeTerms: 'يلتزم المكتب بصحة بيانات السجل التجاري وترخيص مزاولة نشاط تأجير السيارات، وبالسعر اليومي الذي يعرضه، ويُحسب الإجمالي للعميل حسب عدد الأيام. تصل للمكتب الطلبات في المناطق التي يحددها في حسابه والطلبات المرسلة لكل المدينة. يراجع المكتب ملف العميل ورخصته ويقبله أو يعتذر قبل الدفع. وبعد الدفع يحق له إلغاء الحجز قبل تسليم السيارة بسبب يختاره، ويبقى السبب بينه وبين المنصة، ويُرد للعميل مقدم الحجز كاملًا. تظهر نسبة التزام المكتب بحجوزاته للعملاء، وتراجع الإدارة أي مكتب يتجاوز إلغاؤه 15% خلال 30 يومًا. يُمنع كتابة اسم المكتب أو أي وسيلة تواصل في العروض، ويظهر اسم المكتب وجواله للعميل بعد الدفع. لا تحوّل المنصة أي مبالغ للمكتب، ويحصّل المكتب المبلغ المتبقي ومبلغ الضمان من العميل مباشرة عند الاستلام.',
   pages: {
-    about: 'منصة تربط العملاء بمكاتب تأجير السيارات المعتمدة. ترسل طلبك بالمدينة ومكان الاستلام وموعدي الاستلام والإرجاع، فتتنافس المكاتب التي تخدم المكان بعروضها بسعر اليوم، ويحسب التطبيق الإجمالي للمدة. تختار الأنسب وتحجزه بدفع مقدم بسيط داخل التطبيق، ثم تكمل مع المكتب عبر واتساب.',
-    terms: 'باستخدامك التطبيق توافق على تقديم بيانات صحيحة ورفع رخصة قيادة سارية باسمك. سعر اليوم المعروض نهائي، والإجمالي يُحسب للمدة كاملة بنوع التأمين وطريقة الاستلام أو التوصيل والكيلومترات المذكورة في العرض. يتم عقد التأجير وفحص السيارة وتسليمها واستلامها مع المكتب مباشرة خارج التطبيق. يحق للإدارة إيقاف أي حساب يخالف هذه الشروط.',
+    about: 'منصة تربط العملاء بمكاتب تأجير السيارات المعتمدة. ترسل طلبك بالمدينة ومكان الاستلام وموعدي الاستلام والإرجاع، فتتنافس المكاتب التي تخدم المكان بعروضها بالسعر اليومي، ويحسب التطبيق الإجمالي للمدة. تختار الأنسب وتحجزه بدفع مقدم بسيط داخل التطبيق، ثم تكمل مع المكتب عبر واتساب.',
+    terms: 'باستخدامك التطبيق توافق على تقديم بيانات صحيحة ورفع رخصة قيادة سارية باسمك. السعر اليومي المعروض نهائي، والإجمالي يُحسب للمدة كاملة بنوع التأمين وطريقة الاستلام أو التوصيل والكيلومترات المذكورة في العرض. يتم عقد التأجير وفحص السيارة وتسليمها واستلامها مع المكتب مباشرة خارج التطبيق. يحق للإدارة إيقاف أي حساب يخالف هذه الشروط.',
     privacy: 'لا نحفظ بيانات البطاقات البنكية. يُفحص رقم جوالك برمز تحقق، وتُفحص صورة رخصة القيادة آليًا للتأكد من سريانها. تظهر رخصتك للمكتب من قبولك لسيارة منه حتى الدفع وبعد الحجز فقط، وتختفي عنه إذا عادت السيارة إلى العروض. يظهر اسم المكتب وبيانات التواصل بين العميل والمكتب بعد الدفع فقط، وقبله يظهر المكتب برقمه وحيّه وتقييمه. كل المواعيد بتوقيت المملكة العربية السعودية.'
   },
   contact: { phone: '0555550100', email: 'support@example.sa', whatsapp: '0555550100' }
@@ -1444,7 +1445,7 @@ async function writeSeedCloud(withHistory, onProgress) {
 }
 
 // ===== logic.js — rules of the marketplace =====
-const RULES_V = 2, RULES_NEW = { confirmMins: 5, minDep: 50, maxDep: 0, graceHrs: 4, cancelPolicy: 'مقدم الحجز هو عمولة المنصة ويُخصم من سعر السيارة، والباقي تدفعه للمكتب عند الاستلام. إذا ألغى المكتب الحجز يرجع لك المقدم كامل. إذا ألغيت أنت الحجز أو ما حضرت للاستلام يتحول المقدم كامل للمكتب. الاسترداد يوصل خلال 1 إلى 3 أيام عمل لبطاقات مدى، و7 إلى 14 يوم عمل للبطاقات الائتمانية.', officeTerms: 'يلتزم المكتب بصحة بيانات السجل التجاري وترخيص مزاولة نشاط تأجير السيارات، وبسعر اليوم الذي يعرضه، ويُحسب الإجمالي للعميل حسب عدد الأيام. تصل للمكتب الطلبات في المناطق التي يحددها في حسابه، ومعها اسم العميل وصورته وعمره. إذا اختار العميل سيارة من عرضه يؤكد خلال المهلة المحددة، وإذا ما أكد يُغلق عرضه على الطلب. إذا ألغى المكتب الحجز بعد الدفع يُرد للعميل مقدم الحجز كاملًا، وإذا ألغى العميل أو ما حضر يتحول المقدم كامل للمكتب. يُمنع كتابة اسم المكتب أو أي وسيلة تواصل في العروض، ويظهر اسم المكتب وجواله للعميل وجوال العميل للمكتب بعد الدفع. العقد والتسليم والتمديد ومبلغ الضمان وأي رسوم إضافية بين المكتب والعميل مباشرة.' }, PRIVACY_NEW = 'لا نحفظ بيانات البطاقات البنكية. يُفحص رقم جوالك برمز تحقق، وتُفحص صورة رخصة القيادة آليًا للتأكد من سريانها. يظهر اسمك وصورتك وعمرك مع طلبك للمكاتب اللي يوصلها الطلب، وتظهر رخصتك للمكتب اللي تختار سيارته. رقم جوالك ما يظهر للمكتب إلا بعد الدفع، واسم المكتب وجواله يظهر لك بعد الدفع. كل المواعيد بتوقيت المملكة العربية السعودية.';
+const RULES_V = 2, RULES_NEW = { confirmMins: 5, minDep: 50, maxDep: 0, graceHrs: 4, cancelPolicy: 'مقدم الحجز هو عمولة المنصة ويُخصم من سعر السيارة، والمتبقي تدفعه للمكتب عند الاستلام. إذا ألغى المكتب الحجز يرجع لك المقدم كامل. إذا ألغيت أنت الحجز أو ما حضرت للاستلام يتحول المقدم كامل للمكتب. الاسترداد يوصل خلال 1 إلى 3 أيام عمل لبطاقات مدى، و7 إلى 14 يوم عمل للبطاقات الائتمانية.', officeTerms: 'يلتزم المكتب بصحة بيانات السجل التجاري وترخيص مزاولة نشاط تأجير السيارات، وبالسعر اليومي الذي يعرضه، ويُحسب الإجمالي للعميل حسب عدد الأيام. تصل للمكتب الطلبات في المناطق التي يحددها في حسابه، ومعها اسم العميل وصورته وعمره. إذا اختار العميل سيارة من عرضه يؤكد خلال المهلة المحددة، وإذا ما أكد يُغلق عرضه على الطلب. إذا ألغى المكتب الحجز بعد الدفع يُرد للعميل مقدم الحجز كاملًا، وإذا ألغى العميل أو ما حضر يتحول المقدم كامل للمكتب. يُمنع كتابة اسم المكتب أو أي وسيلة تواصل في العروض، ويظهر اسم المكتب وجواله للعميل وجوال العميل للمكتب بعد الدفع. العقد والتسليم والتمديد ومبلغ الضمان وأي رسوم إضافية بين المكتب والعميل مباشرة.' }, PRIVACY_NEW = 'لا نحفظ بيانات البطاقات البنكية. يُفحص رقم جوالك برمز تحقق، وتُفحص صورة رخصة القيادة آليًا للتأكد من سريانها. يظهر اسمك وصورتك وعمرك مع طلبك للمكاتب اللي يوصلها الطلب، وتظهر رخصتك للمكتب اللي تختار سيارته. رقم جوالك ما يظهر للمكتب إلا بعد الدفع، واسم المكتب وجواله يظهر لك بعد الدفع. كل المواعيد بتوقيت المملكة العربية السعودية.';
 const cfg = () => { const c = S.cache.config || {}, old = !(c.rulesV >= RULES_V); return Object.assign({}, SEED_SETTINGS, c, old ? RULES_NEW : {}, { pages: Object.assign({}, SEED_SETTINGS.pages, c.pages || {}, old ? { privacy: PRIVACY_NEW } : {}), contact: Object.assign({}, SEED_SETTINGS.contact, c.contact || {}) }); };
 const city = id => get('cities', id);
 const cityName = id => (city(id) || {}).name || '—';
@@ -1538,7 +1539,7 @@ function reviewLicense(u, ok, reason, expiry) {
   const d = licOf(u); if (!d) return { err: 'العميل ما أضاف رخصة' };
   const c = d.check || {};
   patch('users', u.id, { docs: { license: d.license, check: licCheck(ok ? 'valid' : 'invalid', { by: 'admin', expiry: ok && expiry !== undefined ? expiry : c.expiry, name: c.name, reason: ok ? null : (reason || 'رخصة القيادة غير مقبولة') }), id: null, type: null, at: d.at || T() } });
-  notify(u.id, ok ? 'تم توثيق رخصتك' : 'رخصتك تحتاج تحديث', ok ? 'راجعت الإدارة رخصة القيادة ووثّقتها.' : `${reason || 'رخصة القيادة غير مقبولة'}. ارفع صورة جديدة من حسابك.`, { t: 'license' });
+  notify(u.id, ok ? 'تم فحص رخصتك' : 'رخصتك تحتاج تحديث', ok ? 'راجعت الإدارة رخصة القيادة ووثّقتها.' : `${reason || 'رخصة القيادة غير مقبولة'}. ارفع صورة جديدة من حسابك.`, { t: 'license' });
   return { ok: true };
 }
 const bookingOfReq = rq => rq.bookingId ? get('bookings', rq.bookingId) : null;
@@ -1580,14 +1581,14 @@ function signupOffice(f) {
 }
 function deleteCustomer(u) {
   if (all('requests').some(r => r.customerId === u.id && rqSt(r) === 'open')) return { err: 'لا يمكن حذف الحساب ولديك طلب مفتوح. ألغِ الطلب أولًا' };
-  if (all('bookings').some(b => b.customerId === u.id && ['booked', 'reported'].includes(bkSt(b)))) return { err: 'لا يمكن حذف الحساب ولديك حجز قائم أو عليه بلاغ' };
+  if (all('bookings').some(b => b.customerId === u.id && ['booked', 'reported'].includes(bkSt(b)))) return { err: 'لا يمكن حذف الحساب ولديك حجز قائم أو قيد المراجعة' };
   if (u.docs) { dropFile(u.docs.id); dropFile(u.docs.license); }
   patch('users', u.id, { deleted: true, deletedAt: T(), name: 'عميل محذوف', phone: '', docs: null });
   return { ok: true };
 }
 function deleteOffice(o) {
   if (all('requests').some(r => { const h = hold(r); return h && h.officeId === o.id; })) return { err: 'لا يمكن حذف الحساب ولديك سيارة بانتظار التأكيد أو الدفع' };
-  if (all('bookings').some(b => b.officeId === o.id && ['booked', 'reported'].includes(bkSt(b)))) return { err: 'لا يمكن حذف الحساب ولديك حجز قائم أو عليه بلاغ' };
+  if (all('bookings').some(b => b.officeId === o.id && ['booked', 'reported'].includes(bkSt(b)))) return { err: 'لا يمكن حذف الحساب ولديك حجز قائم أو قيد المراجعة' };
   all('offers').filter(x => x.officeId === o.id && x.status === 'sent').forEach(x => patch('offers', x.id, { status: 'closed', closedReason: 'withdrawn', closedAt: T() }));
   dropFile(o.cr && o.cr.file); dropFile(o.lic && o.lic.file);
   patch('users', o.id, { deleted: true, deletedAt: T(), name: `${o.name} (محذوف)`, phone: '', whatsapp: '', cr: { no: o.cr ? o.cr.no : '', file: null }, lic: { no: o.lic ? o.lic.no : '', file: null } });
@@ -1645,7 +1646,7 @@ function sendOffer(o, rq, cars, notes, forcedId, extra = {}) {
   if (cars.length > c.maxCars) return { err: `الحد الأعلى ${nCars(c.maxCars)} في العرض` };
   for (const x of cars) {
     if (!x.modelId || !x.year) return { err: 'اختر الموديل والسنة لكل سيارة' };
-    if (!(x.daily > 0 || x.price > 0)) return { err: 'اكتب سعر اليوم لكل سيارة' };
+    if (!(x.daily > 0 || x.price > 0)) return { err: 'اكتب السعر اليومي لكل سيارة' };
     if (rq.kind === 'specific' && (x.modelId !== rq.modelId || +x.year !== +rq.year)) return { err: 'سيارات العرض يجب أن تكون بنفس الموديل والسنة المطلوبين' };
   }
   if (notes && CONTACT_RE.test(enDigits(notes))) return { err: 'يُمنع كتابة أي وسيلة تواصل في ملاحظات العرض' };
@@ -1763,7 +1764,7 @@ function custCancelBooking(b, code, note, proof) {
   return { ok: true };
 }
 function officeCancelBooking(b, code, note) {
-  if (b.status === 'reported') return { err: 'لا يمكن الإلغاء والحجز عليه بلاغ' };
+  if (b.status === 'reported') return { err: 'لا يمكن الإلغاء والحجز قيد المراجعة' };
   if (!canOfficeCancel(b)) return { err: b.pickedAt ? 'سلّمت السيارة، وما يمكن الإلغاء بعد التسليم' : 'انتهت مدة إلغاء هذا الحجز' };
   const r = OFFICE_CANCEL_REASONS.find(x => x[0] === code); if (!r) return { err: 'اختر سبب الإلغاء' };
   note = (note || '').trim().slice(0, 400);
@@ -1878,7 +1879,7 @@ function recordRefund(kind, id, txn) {
   }
   return { ok: true };
 }
-function approveOffice(o) { patch('users', o.id, { approval: 'approved', rejectReason: null, approvedAt: T() }); notify(o.id, 'تم اعتماد مكتبك', 'أضف أنواع سياراتك من القائمة الموحدة لتبدأ باستقبال الطلبات', { t: 'approval', id: o.id }); return { ok: true }; }
+function approveOffice(o) { patch('users', o.id, { approval: 'approved', rejectReason: null, approvedAt: T() }); notify(o.id, 'تم اعتماد مكتبك', 'أضف سياراتك من دليل السيارات لتبدأ باستقبال الطلبات', { t: 'approval', id: o.id }); return { ok: true }; }
 function rejectOffice(o, why) {
   if (!why || why.trim().length < 3) return { err: 'اكتب سبب الرفض' };
   patch('users', o.id, { approval: 'rejected', rejectReason: why.trim() }); notify(o.id, 'لم يُعتمد مكتبك', why.trim(), { t: 'approval', id: o.id }); return { ok: true };
@@ -2170,27 +2171,27 @@ function tabBar(which) {
 
 // ----- small components -----
 const ST = {
-  open: ['مفتوح', 'info'], booked: ['محجوز', 'ok'], reported: ['عليه بلاغ', 'bad'], completed: ['مكتمل', 'done'], cancelled: ['ملغي', 'mute'], expired: ['منتهي', 'mute'], noshow: ['لم يحضر', 'bad'],
+  open: ['مفتوح', 'info'], booked: ['محجوز', 'ok'], reported: ['قيد المراجعة', 'bad'], completed: ['مكتمل', 'done'], cancelled: ['ملغي', 'mute'], expired: ['منتهي', 'mute'], noshow: ['لم يحضر', 'bad'],
   sent: ['مرسل', 'info'], paused: ['معلّق', 'mute'], await_confirm: ['بانتظار تأكيدي', 'warn'], await_pay: ['بانتظار الدفع', 'warn'], closed: ['مغلق', 'mute'],
   pending: ['قيد المراجعة', 'warn'], approved: ['مقبول', 'ok'], rejected: ['مرفوض', 'bad'], active: ['نشط', 'ok'], suspended: ['موقوف', 'bad'],
   confirm: ['بانتظار تأكيد المكتب', 'warn'], pay: ['بانتظار الدفع', 'warn'], paying: ['جارٍ الدفع', 'warn'], refundPending: ['بانتظار الاسترداد', 'warn'], refunded: ['مسترد', 'done'], payoutPending: ['مستحق للمكتب', 'warn'], paidOut: ['حُوّل للمكتب', 'done'], collected: ['محصل', 'ok']
 };
 const chip = (k, label) => { const s = ST[k] || [k, 'mute']; return `<span class="chip t-${s[1]}">${esc(label || s[0])}</span>`; };
-const nTrips = n => plural(n, 'رحلة وحدة', 'رحلتين', 'رحلات', 'رحلة');
+const nTrips = n => plural(n, 'حجز مكتمل', 'حجزين مكتملين', 'حجوزات مكتملة', 'حجزًا مكتملًا');
 // what an office sees about a customer before accepting him
 function trustLine(cid) {
   const s = custStats(cid);
-  if (!s.completed && !s.n && !s.noShows && !s.loose) return `<span class="trust new">${ic('user', 14)}عميل جديد${s.lic === 'valid' ? ' · رخصته موثّقة' : s.docs ? ' · رخصته بانتظار التحقق' : ''}</span>`;
+  if (!s.completed && !s.n && !s.noShows && !s.loose) return `<span class="trust new">${ic('user', 14)}عميل جديد${s.lic === 'valid' ? ' · تم فحص رخصته' : s.docs ? ' · رخصته بانتظار التحقق' : ''}</span>`;
   const parts = []; if (s.n) parts.push(`★ ${s.rating.toFixed(1)}`); if (s.completed) parts.push(nTrips(s.completed)); if (s.noShows) parts.push(`لم يحضر ${s.noShows}`); if (s.loose) parts.push(`ألغى ${s.loose}`);
   return `<span class="trust ${s.level}">${ic(s.level === 'watch' ? 'info' : 'shield', 14)}${parts.join(' · ')}</span>`;
 }
 function trustCard(cid, title = 'ملف العميل') {
   const s = custStats(cid), u = userOf(cid), rs = custReviewsOf(cid).slice(0, 2);
-  const lv = s.level === 'good' ? chip('approved', 'سجل جيد') : s.level === 'watch' ? chip('pending', 'انتبه') : chip('open', 'عميل جديد');
+  const lv = s.level === 'good' ? chip('approved', 'سجل جيد') : s.level === 'watch' ? chip('pending', 'ملاحظات على الحجوزات السابقة') : chip('open', 'عميل جديد');
   return `<div class="card tcard ${s.level}"><div class="oc-top"><span class="oc-av${u && u.photo ? ' ph' : ''}">${u && u.photo ? `<img data-file="${esc(u.photo)}" alt="">` : esc((u && u.name || '؟').trim().charAt(0))}</span><div class="grow"><b>${esc(u ? u.name : '—')}${ageOf(u) ? ` <span class="age">${ageTxt(u)}</span>` : ''}</b><small>${title}${s.since ? ' · معنا من ' + MONTHS[kd(s.since).m] + ' ' + kd(s.since).y : ''}</small></div>${lv}</div>
-    <div class="tstats"><div><b>${s.completed}</b><small>رحلات مكتملة</small></div><div><b>${s.n ? '★ ' + s.rating.toFixed(1) : '—'}</b><small>تقييم المكاتب${s.n ? ' (' + s.n + ')' : ''}</small></div><div><b>${s.noShows}</b><small>عدم حضور</small></div><div><b>${s.loose}</b><small>إلغاء بدون سبب</small></div></div>
+    <div class="tstats"><div><b>${s.completed}</b><small>حجوزات مكتملة</small></div><div><b>${s.n ? '★ ' + s.rating.toFixed(1) : '—'}</b><small>تقييم المكاتب${s.n ? ' (' + s.n + ')' : ''}</small></div><div><b>${s.noShows}</b><small>عدم حضور</small></div><div><b>${s.loose}</b><small>إلغاء بدون سبب</small></div></div>
     ${s.tags.length ? `<div class="otags">${s.tags.map(t2 => `<span class="xt">${esc(t2)}</span>`).join('')}</div>` : ''}
-    <p class="hint">${s.lic === 'valid' ? `${ic('check', 14)} رخصة القيادة موثّقة` : s.docs ? 'رخصة القيادة بانتظار التحقق' : s.lic === 'expired' ? 'رخصة القيادة منتهية' : 'ما أضاف رخصة قيادة سارية'}</p>
+    <p class="hint">${s.lic === 'valid' ? `${ic('check', 14)} تم فحص الرخصة` : s.docs ? 'رخصة القيادة بانتظار التحقق' : s.lic === 'expired' ? 'رخصة القيادة منتهية' : 'ما أضاف رخصة قيادة سارية'}</p>
     ${rs.length ? `<div class="revs">${rs.map(r => `<div class="rev"><div class="rev-h"><b>${esc(r.name || 'مكتب')}</b>${starsTxt(r.stars)}</div>${(r.tags || []).length ? `<p>${esc(r.tags.join('، '))}</p>` : ''}${r.text ? `<p>${esc(r.text)}</p>` : ''}</div>`).join('')}</div>` : ''}</div>`;
 }
 const starsTxt = n => `<span class="stars" aria-label="${n} من 5">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
@@ -2212,12 +2213,12 @@ function upl(k, label) {
   return `<label class="upl${f ? ' has' : ''}">${f ? `<img data-file="${esc(f)}" alt="">` : `<span class="ph">${ic('upload')}</span>`}<span class="upl-t"><b>${label}</b><span>${f ? 'تم الرفع، اضغط للتغيير' : 'اختر صورة من جهازك'}</span></span><input type="file" accept="image/*" data-upload="${k}"></label>`;
 }
 function filterChips(k, opts, def) { const v = D(k, def); return `<div class="fchips" role="tablist">${opts.map(([val, lab, n]) => `<button role="tab" data-act="setf" data-k="${k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}${n != null ? ` <small>${n}</small>` : ''}</button>`).join('')}</div>`; }
-const LIC_ST = { valid: ['موثّقة', 'ok'], review: ['بانتظار التحقق', 'warn'], expired: ['منتهية', 'bad'], invalid: ['مرفوضة', 'bad'], none: ['غير مضافة', 'mute'] };
+const LIC_ST = { valid: ['تم فحصها', 'ok'], review: ['بانتظار التحقق', 'warn'], expired: ['منتهية', 'bad'], invalid: ['مرفوضة', 'bad'], none: ['غير مضافة', 'mute'] };
 const licChip = u => { const s = LIC_ST[licState(u)]; return `<span class="chip t-${s[1]}">${s[0]}</span>`; };
 function licLine(u) {
   const st = licState(u), c = (licOf(u) || {}).check || {};
   const exp = c.expiry ? `، تنتهي ${fDate(c.expiry)}` : '';
-  if (st === 'valid') return `${ic('check', 16)}<span>رخصة سارية${exp}. ${c.by === 'admin' ? 'وثّقتها الإدارة' : 'تحقق منها الذكاء الاصطناعي'}.</span>`;
+  if (st === 'valid') return `${ic('check', 16)}<span>رخصة سارية${exp}. ${c.by === 'admin' ? 'وثّقتها الإدارة' : 'تمت قراءة بيانات الرخصة آليًا'}.</span>`;
   if (st === 'review') return `${ic('clock', 16)}<span>بانتظار تحقق الإدارة${exp}.</span>`;
   if (st === 'expired') return `${ic('info', 16)}<span>الرخصة منتهية من ${fDate(c.expiry)}.</span>`;
   if (st === 'invalid') return `${ic('info', 16)}<span>${esc(c.reason || 'الرخصة غير مقبولة')}.</span>`;
@@ -2335,7 +2336,7 @@ function needNotif(then) {
   if (notifOn() || NOTIF_SKIP) return then();
   const u = me(), denied = NOTIF_API && Notification.permission === 'denied';
   ui.notifThen = then;
-  openSheet(`<h3>فعّل الإشعارات</h3><p class="muted">${u && u.role === 'office' ? `يوصلك إشعار أول ما يختار عميل سيارتك، وعندك ${cfg().confirmMins} دقايق تأكد.` : 'يوصلك إشعار أول ما يأكد المكتب حجزك، وتدفع خلال المهلة.'} الحجز ما يشتغل بدون الإشعارات.</p>
+  openSheet(`<h3>فعّل الإشعارات</h3><p class="muted">${u && u.role === 'office' ? `يوصلك إشعار أول ما يختار عميل سيارتك، وعندك ${cfg().confirmMins} دقايق تأكد.` : 'يوصلك إشعار أول ما يأكد المكتب حجزك، وتدفع خلال المهلة.'} فعّل الإشعارات حتى لا يفوتك أي عرض أو تأكيد.</p>
     ${!NOTIF_API ? `<div class="note warn">${ic('info', 18)}<span>المتصفح هنا ما يدعم الإشعارات. افتح التطبيق من جوالك.</span></div>` : denied ? `<div class="note warn">${ic('info', 18)}<span>الإشعارات مقفلة لهذا التطبيق. فعّلها من إعدادات الجوال أو المتصفح، ثم ارجع واضغط تحققت.</span></div>` : ''}
     <button class="btn" data-act="notifAsk">${ic('bell', 18)} ${NOTIF_API && !denied ? 'فعّل الإشعارات' : 'تحققت، كمّل'}</button>
     ${u && u.demo ? `<button class="btn ghost" data-act="notifSkip">متابعة بدون إشعارات (حساب تجريبي)</button>` : ''}`);
@@ -2535,7 +2536,7 @@ ACT.aiPrice = (d, el) => busy(el, async () => {
 ${ms ? `أسعار السوق لنفس السيارة تقريبًا (لليوم): الأقل ${ms.low}، المتوسط ${ms.mid}، الأعلى ${ms.high}${ms.won ? `، ومتوسط العروض الفائزة ${ms.won}` : ''} (من ${ms.n} عرض).` : `لا توجد بيانات سوق كافية، والسعر المرجعي اليومي لهذه الفئة حوالي ${base} ريال.`}
 تقييم المكتب: ${st.rating ? st.rating + ' من 5' : 'جديد'}، نسبة فوزه: ${st.winRate == null ? 'غير معروفة' : st.winRate + '%'}.
 التأمين ضد الغير عادةً أرخص بحوالي 10%. قرّب السعر لأقرب 5 ريال.
-أعد JSON فقط: {"daily": سعر اليوم المقترح كرقم, "why": "سبب مختصر جدًا بالعامية لا يزيد عن 18 كلمة"}`);
+أعد JSON فقط: {"daily": السعر اليومي المقترح كرقم, "why": "سبب مختصر جدًا بالعامية لا يزيد عن 18 كلمة"}`);
   if (!v || !(+v.daily > 0)) return;
   let daily = Math.round(+v.daily / 5) * 5;
   const ref = ms ? ms.mid : base;
@@ -2594,7 +2595,7 @@ VIEW.chat = () => {
     return `<div class="msg ${m.role === 'user' ? 'me' : 'bot'}" data-key="${m.id}"><span>${fmtMsg(m.text)}</span><time>${fTime(m.at)}</time></div>`;
   };
   const sugg = (off ? O_SUGG : C_SUGG).map(s => `<button data-act="chatSend" data-q="${esc(s)}">${esc(s)}</button>`).join('');
-  return `<div class="app chatv"><header class="bar chat-h"><button class="iconbtn" data-act="back" aria-label="رجوع">${ic('back')}</button><span class="chat-av">${LOGO}</span><div class="grow"><b>مساعد ${esc(cfg().appName)}</b><small>${aiOn() ? (c.busy ? 'يكتب…' : 'ذكاء اصطناعي · يرد فورًا') : 'غير متاح خارج Claude'}</small></div></header>
+  return `<div class="app chatv"><header class="bar chat-h"><button class="iconbtn" data-act="back" aria-label="رجوع">${ic('back')}</button><span class="chat-av">${LOGO}</span><div class="grow"><b>مساعد ${esc(cfg().appName)}</b><small>${aiOn() ? (c.busy ? 'يكتب…' : 'مساعد رنت أوفر الذكي') : 'غير متاح خارج Claude'}</small></div></header>
   <main class="content chat-log" id="sc"><div class="chat-day">${aiTag('نفس المساعد اللي بيرد على رقم الواتساب')}</div><div class="msg bot" data-key="hello"><span>${hello}</span></div>${items.map(msg).join('')}${c.busy ? '<div class="msg bot typing" id="chat-live" data-key="live"><span class="dots"><i></i><i></i><i></i></span></div>' : ''}</main>
   <div class="chat-in">${c.msgs.length < 2 ? `<div class="chat-sugg">${sugg}</div>` : ''}<div class="chat-row"><input class="in" id="chatq" data-k="chat.q" value="${esc(D('chat.q', ''))}" placeholder="اكتب رسالتك…" enterkeyhint="send" autocomplete="off">${micBtn('chat.q', 'chatq', 'chatSend')}<button class="sendb" data-act="chatSend" aria-label="إرسال"${c.busy ? ' disabled' : ''}>${ic('send', 20)}</button></div></div></div>`;
 };
@@ -2646,16 +2647,16 @@ function chatSystem(u) {
   const c = cfg(), off = u.role === 'office';
   const base = `أنت "مساعد ${c.appName}" داخل تطبيق ${c.appName} لتأجير السيارات في السعودية، وهو نفس المساعد اللي يرد على رقم واتساب ${c.appName}.
 تكلم بالعامية السعودية باختصار ووضوح (سطرين إلى خمسة)، وبلا مبالغة. لا تخترع أسعارًا أو عروضًا أو مواعيد؛ خذها من الأدوات فقط.
-طريقة التطبيق: العميل يرسل طلبًا (مدينة + مكان الاستلام مثل المطار أو منطقة أو حي + موعد استلام وإرجاع + أرخص سعر أو سيارة معيّنة) ← المكاتب اللي تخدم المكان ترسل عروضًا بسعر اليوم، والتطبيق يحسب الإجمالي للمدة ← العميل يختار سيارة فيقفل الطلب عن باقي المكاتب ← المكتب يؤكد خلال ${c.confirmMins} دقيقة ← العميل يدفع مقدم الحجز (${c.pct}% من السعر) خلال ${c.payMins} دقيقة ← والباقي للمكتب عند الاستلام. إذا ما أكد المكتب خلال المهلة يُغلق عرضه ويرجع الطلب مفتوحًا للعروض الثانية. تظهر للمكاتب مع الطلب اسم العميل وصورته وعمره، وجواله بعد الدفع. يُحسب يوم إضافي إذا زادت المدة عن الأيام الكاملة بأكثر من ${c.graceHrs} ساعات. المنصة وسيط فقط: العقد والتسليم والتمديد ومبلغ الضمان بين العميل والمكتب.
+طريقة التطبيق: العميل يرسل طلبًا (مدينة + مكان الاستلام مثل المطار أو منطقة أو حي + موعد استلام وإرجاع + أرخص سعر أو سيارة محددة) ← المكاتب اللي تخدم المكان ترسل عروضًا بالسعر اليومي، والتطبيق يحسب الإجمالي للمدة ← العميل يختار سيارة فيقفل الطلب عن باقي المكاتب ← المكتب يؤكد خلال ${c.confirmMins} دقيقة ← العميل يدفع مقدم الحجز (${c.pct}% من السعر) خلال ${c.payMins} دقيقة ← والمتبقي للمكتب عند الاستلام. إذا ما أكد المكتب خلال المهلة يُغلق عرضه ويرجع الطلب مفتوحًا للعروض الثانية. تظهر للمكاتب مع الطلب اسم العميل وصورته وعمره، وجواله بعد الدفع. يُحسب يوم إضافي إذا زادت المدة عن الأيام الكاملة بأكثر من ${c.graceHrs} ساعات. المنصة وسيط فقط: العقد والتسليم والتمديد ومبلغ الضمان بين العميل والمكتب.
 سياسة الإلغاء: ${c.cancelPolicy}
 الوقت الآن: ${aiNow()}.
 أي إجراء يغيّر شيئًا يكون عبر أدوات propose_ فقط: تعرض بطاقة فيها زر تأكيد، والتنفيذ لا يتم إلا إذا ضغط المستخدم تأكيد. لا تقل إنك نفذت شيئًا قبل ذلك، وبعد استدعاء الأداة قل باختصار إن البطاقة جاهزة للتأكيد.
 إذا كان الطلب خارج تأجير السيارات وهذا التطبيق، اعتذر بلطف ورجّعه للموضوع.`;
   if (off) return `${base}
-تكلم مع مكتب التأجير "${u.name}" في ${cityName(u.cityId)}. ميزة المنصة للمكتب: يختار عميله بعد ما يشوف ملفه (رحلاته المكتملة، تقييم المكاتب له، عدم الحضور، إلغاءاته)، ويحصّل المتبقي بيده عند الاستلام، ويقدر يلغي قبل التسليم بسبب يبقى بينه وبين المنصة ويرجع المقدم للعميل، وإذا ألغى العميل أو ما حضر يتحول المقدم للمكتب. الأسعار في العروض نهائية للمدة كاملة، حتى ${c.maxCars} سيارات في العرض ومن أنواع سيارات المكتب المسجلة فقط، والتأمين شامل (full) أو ضد الغير (third). ممنوع وسائل التواصل في الملاحظات.
-المكتب يحدد سعر اليوم والتطبيق يحسب الإجمالي حسب الأيام. إذا طلب المكتب إرسال عرض بدون سعر، استخدم market_price واقترح سعر يوم ثم اعرض البطاقة.`;
+تكلم مع مكتب التأجير "${u.name}" في ${cityName(u.cityId)}. ميزة المنصة للمكتب: يختار عميله بعد ما يشوف ملفه (رحلاته المكتملة، تقييم المكاتب له، عدم الحضور، إلغاءاته)، ويحصّل المتبقي بيده عند الاستلام، ويقدر يلغي قبل التسليم بسبب يبقى بينه وبين المنصة ويرجع المقدم للعميل، وإذا ألغى العميل أو ما حضر يتحول المقدم للمكتب. الأسعار في العروض نهائية للمدة كاملة، حتى ${c.maxCars} سيارات في العرض ومن سيارات المكتب المسجلة فقط، والتأمين شامل (full) أو ضد الغير (third). ممنوع وسائل التواصل في الملاحظات.
+المكتب يحدد السعر اليومي والتطبيق يحسب الإجمالي حسب الأيام. إذا طلب المكتب إرسال عرض بدون سعر، استخدم market_price واقترح سعر يوم ثم اعرض البطاقة.`;
   return `${base}
-تكلم مع العميل ${u.name}. المدن المتاحة (المعرّف = الاسم): ${activeCities().map(x => `${x.id} = ${x.name}`).join('، ')}. استخدم list_models لمعرفة معرّفات الموديلات عند طلب سيارة معيّنة.
+تكلم مع العميل ${u.name}. المدن المتاحة (المعرّف = الاسم): ${activeCities().map(x => `${x.id} = ${x.name}`).join('، ')}. استخدم list_models لمعرفة معرّفات الموديلات عند طلب سيارة محددة.
 عند الطلب الجديد: إذا نقصت المدينة أو موعد الاستلام أو الإرجاع/المدة اسأل عنها باختصار. التواريخ بصيغة YYYY-MM-DDTHH:mm بتوقيت السعودية والدقائق 00 أو 30.
 الدفع يتم من زر الدفع في التطبيق، وأنت ما تدفع عن العميل.
 قبل الدفع يظهر المكتب برقمه وحيّه وتقييمه فقط، واسمه وجواله بعد الدفع؛ لا تحاول تعرف أو تذكر اسم المكتب قبل الحجز. عند ذكر المطار أو منطقة أو حي استخدم list_areas وحدد areaId.`;
@@ -2705,7 +2706,7 @@ function customerTools(u, c) {
         if (hold(rq)) throw new Error('فيه سيارة مختارة على هذا الطلب بانتظار التأكيد أو الدفع');
         const x = carsOf(rq)[+carIndex - 1]; if (!x || ofSt(x.of) !== 'sent') throw new Error('رقم السيارة غير صحيح أو العرض ما عاد متاح');
         const o = userOf(x.of.officeId);
-        return propose(c, 'accept', 'اختيار سيارة', [['السيارة', carName(x.car.modelId, x.car.year)], ['المكتب', pubOfficeLabel(o)], ['سعر اليوم', money(dailyOf(x.car, rq))], ['الإجمالي', money(x.car.price)], ['تدفع الآن', money(x.car.deposit)], ['الباقي عند الاستلام', money(x.car.remaining)]], { rq: rq.id, of: x.of.id, car: x.car.id }, 'اختر السيارة');
+        return propose(c, 'accept', 'اختيار سيارة', [['السيارة', carName(x.car.modelId, x.car.year)], ['المكتب', pubOfficeLabel(o)], ['السعر اليومي', money(dailyOf(x.car, rq))], ['الإجمالي', money(x.car.price)], ['تدفع الآن', money(x.car.deposit)], ['المتبقي عند الاستلام', money(x.car.remaining)]], { rq: rq.id, of: x.of.id, car: x.car.id }, 'اختر السيارة');
       } },
     { name: 'propose_cancel_request', description: 'يعرض على العميل إلغاء طلب مفتوح في بطاقة للتأكيد', inputSchema: { type: 'object', properties: { requestNo: { type: 'number' } }, required: ['requestNo'] },
       execute: ({ requestNo }) => { const rq = rqByNoFor(u, requestNo); if (!rq || rqSt(rq) !== 'open') throw new Error('ما فيه طلب مفتوح بهذا الرقم'); return propose(c, 'cancel', 'إلغاء الطلب', [['الطلب', `${rq.no} · ${kindName(rq)}`], ['الاستلام', fDT(rq.pickupAt)]], { rq: rq.id }, 'إلغاء الطلب'); } }
@@ -2715,7 +2716,7 @@ function officeTools(o, c) {
   return [
     { name: 'list_incoming', description: 'الطلبات المفتوحة الموجهة للمكتب التي لم يرسل عليها عرضًا', inputSchema: { type: 'object', properties: {} },
       execute: () => all('requests').filter(r => (r.matched || []).includes(o.id) && rqSt(r) === 'open' && !hold(r) && !standing(r.id, o.id)).sort((a, b) => a.pickupAt - b.pickupAt).slice(0, 10).map(r => ({ requestNo: r.no, type: kindName(r), required: r.kind === 'specific' ? { modelId: r.modelId, year: r.year } : 'أي سيارة (أرخص سعر)', pickup: fDT(r.pickupAt), return: fDT(r.returnAt), days: daysOf(r) })) },
-    { name: 'list_fleet', description: 'أنواع سيارات المكتب المسجلة (العروض تكون منها فقط)', inputSchema: { type: 'object', properties: {} },
+    { name: 'list_fleet', description: 'سيارات المكتب المسجلة (العروض تكون منها فقط)', inputSchema: { type: 'object', properties: {} },
       execute: () => (o.types || []).map(t => ({ modelId: t.modelId, year: t.year, name: carName(t.modelId, t.year) })) },
     { name: 'market_price', description: 'أسعار السوق لليوم لسيارة في مدينة المكتب، ومع رقم الطلب يحسب سعرًا مقترحًا للمدة', inputSchema: { type: 'object', properties: { modelId: { type: 'string' }, year: { type: 'number' }, requestNo: { type: 'number' } }, required: ['modelId', 'year'] },
       execute: ({ modelId, year, requestNo }) => { const ms = marketStats(modelId, +year, o.cityId, o.id), rq = requestNo ? rqByNoFor(o, requestNo) : null, ref = ms ? ms.mid : ((model(modelId) || {}).price || 200); return Object.assign(ms ? { perDay: ms } : { note: 'لا توجد بيانات سوق كافية', referencePerDay: ref }, { suggestedDaily: Math.round(ref / 5) * 5 }, rq ? { days: daysOf(rq) } : {}); } },
@@ -2723,7 +2724,7 @@ function officeTools(o, c) {
       execute: () => all('requests').filter(r => { const h = hold(r); return h && h.officeId === o.id && h.state === 'confirm'; }).map(r => { const h = hold(r), of = get('offers', h.offerId), car = of && of.cars.find(x => x.id === h.carId), cu = userOf(r.customerId); const tr = custStats(r.customerId); return { requestNo: r.no, customer: cu ? cu.name : '', customerRecord: { completedTrips: tr.completed, officeRating: tr.n ? tr.rating : null, noShows: tr.noShows, cancelsWithoutReason: tr.loose, docsUploaded: tr.docs }, car: car ? carName(car.modelId, car.year) : '', price: car ? car.price : null, pickup: fDT(r.pickupAt), minutesLeft: Math.max(0, Math.round((h.deadline - T()) / MIN)) }; }) },
     { name: 'list_bookings', description: 'حجوزات المكتب القادمة', inputSchema: { type: 'object', properties: {} },
       execute: () => all('bookings').filter(b => b.officeId === o.id && ['booked', 'reported'].includes(bkSt(b))).sort((a, b) => a.pickupAt - b.pickupAt).slice(0, 8).map(b => { const cu = userOf(b.customerId); return { bookingNo: b.no, customer: cu ? cu.name : '', phone: cu ? cu.phone : '', car: carName(b.car.modelId, b.car.year), pickup: fDT(b.pickupAt), return: fDT(b.returnAt), collectAtPickup: b.car.remaining }; }) },
-    { name: 'propose_offer', description: 'يعرض على المكتب عرضًا على طلب في بطاقة؛ يُرسل للعميل فقط بعد ضغط تأكيد', inputSchema: { type: 'object', properties: { requestNo: { type: 'number' }, cars: { type: 'array', items: { type: 'object', properties: { modelId: { type: 'string' }, year: { type: 'number' }, ins: { type: 'string', enum: ['full', 'third'] }, dailyPrice: { type: 'number', description: 'سعر اليوم بالريال' } }, required: ['modelId', 'year', 'dailyPrice'] } }, notes: { type: 'string' }, kmPerDay: { type: 'number', description: '0 = كيلومترات مفتوحة' }, deliveryFee: { type: 'number', description: '0 = توصيل مجاني، اتركه فارغًا للاستلام من الفرع' } }, required: ['requestNo', 'cars'] },
+    { name: 'propose_offer', description: 'يعرض على المكتب عرضًا على طلب في بطاقة؛ يُرسل للعميل فقط بعد ضغط تأكيد', inputSchema: { type: 'object', properties: { requestNo: { type: 'number' }, cars: { type: 'array', items: { type: 'object', properties: { modelId: { type: 'string' }, year: { type: 'number' }, ins: { type: 'string', enum: ['full', 'third'] }, dailyPrice: { type: 'number', description: 'السعر اليومي بالريال' } }, required: ['modelId', 'year', 'dailyPrice'] } }, notes: { type: 'string' }, kmPerDay: { type: 'number', description: '0 = كيلومترات مفتوحة' }, deliveryFee: { type: 'number', description: '0 = توصيل مجاني، اتركه فارغًا للاستلام من الفرع' } }, required: ['requestNo', 'cars'] },
       execute: a => {
         const rq = rqByNoFor(o, a.requestNo); if (!rq || rqSt(rq) !== 'open') throw new Error('الطلب غير متاح');
         if (hold(rq)) throw new Error('العميل اختار عرضًا والطلب مقفل الآن');
@@ -2731,9 +2732,9 @@ function officeTools(o, c) {
         const nd = daysOf(rq), cars = (a.cars || []).slice(0, cfg().maxCars).map(x => ({ modelId: x.modelId, year: +x.year, ins: x.ins === 'third' ? 'third' : 'full', daily: Math.round(+x.dailyPrice || (+x.totalPrice / nd) || 0) }));
         if (!cars.length) throw new Error('حدد سيارة واحدة على الأقل');
         for (const x of cars) {
-          if (!(o.types || []).some(t => t.modelId === x.modelId && +t.year === x.year)) throw new Error(`${carName(x.modelId, x.year)} مو من أنواع سياراتك المسجلة`);
-          if (!(x.daily > 0)) throw new Error('حدد سعر اليوم لكل سيارة');
-          if (rq.kind === 'specific' && (x.modelId !== rq.modelId || x.year !== +rq.year)) throw new Error('الطلب لسيارة معيّنة، والعرض لازم يكون بنفس الموديل والسنة');
+          if (!(o.types || []).some(t => t.modelId === x.modelId && +t.year === x.year)) throw new Error(`${carName(x.modelId, x.year)} مو من سياراتك المسجلة`);
+          if (!(x.daily > 0)) throw new Error('حدد السعر اليومي لكل سيارة');
+          if (rq.kind === 'specific' && (x.modelId !== rq.modelId || x.year !== +rq.year)) throw new Error('الطلب لسيارة محددة، والعرض لازم يكون بنفس الموديل والسنة');
         }
         const notes = String(a.notes || '').trim().slice(0, 240);
         if (notes && CONTACT_RE.test(enDigits(notes))) throw new Error('الملاحظات فيها وسيلة تواصل، وهذا ممنوع');
@@ -2788,7 +2789,7 @@ ACT.cgo = d => { const b = chatState().btns[d.id]; if (b) go(b.r, b.p || {}); };
 VIEW.boot = () => `<div class="app splash"><div class="splash-in">${brandMark('stack')}<span class="spin" aria-hidden="true"></span></div></div>`;
 
 VIEW.setup = () => shell({ title: 'تجهيز التطبيق', backBtn: false, body: `
-  <div class="card center">${LOGO}<h2 class="h2">قاعدة البيانات فارغة</h2><p class="muted">جهّز البيانات الأساسية: المدن، والقائمة الموحدة للسيارات، والإعدادات المقترحة، ومكاتب تجريبية، وحساب مدير.</p>
+  <div class="card center">${LOGO}<h2 class="h2">قاعدة البيانات فارغة</h2><p class="muted">جهّز البيانات الأساسية: المدن، ودليل السيارات، والإعدادات المقترحة، ومكاتب تجريبية، وحساب مدير.</p>
   ${checkbox('setup.hist', 'أضف نشاطًا تجريبيًا لشهر كامل (طلبات وحجوزات ومدفوعات) لتظهر لوحة التحكم')}
   <button class="btn" data-act="runSetup" id="setupBtn">تجهيز البيانات</button><p class="hint" id="setupProg"></p></div>` });
 ACT.runSetup = async (d, el) => {
@@ -2800,30 +2801,30 @@ ACT.runSetup = async (d, el) => {
 VIEW.welcome = () => {
   const c = cfg();
   return `<div class="app welcome"><main class="content" id="sc">${banner()}
-    <div class="hero">${offerFan()}<button class="biz-top" data-act="go" data-r="biz" aria-label="دخول شركات التأجير">${ic('building', 18)}<span class="bt-l">دخول شركات التأجير</span><span class="bt-s" aria-hidden="true">للشركات</span></button><span class="brand" data-act="brandTap" data-rep>${LOGO}${wordmark()}</span></div>
+    <div class="hero">${offerFan()}<button class="biz-top" data-act="go" data-r="biz" aria-label="دخول المكاتب">${ic('building', 18)}<span class="bt-l">دخول المكاتب</span><span class="bt-s" aria-hidden="true">للمكاتب</span></button><span class="brand" data-act="brandTap" data-rep>${LOGO}${wordmark()}</span></div>
     <div class="wl">
-      <h1 class="big">اطلب سيارتك، والمكاتب تتنافس على أرخص سعر</h1>
-      <p class="lead">حدد المدينة ومكان الاستلام والموعد، وقارن عروض مكاتب التأجير المعتمدة، وادفع مقدم بسيط والباقي عند الاستلام.</p>
-      <ul class="wl-pts"><li>${ic('bolt', 20)}عروض من مكاتب منطقتك خلال دقايق</li><li>${ic('tag', 20)}سعر اليوم والإجمالي واضحين قبل الدفع</li><li>${ic('star', 20)}تقييمات حقيقية من عملاء حجزوا قبلك</li></ul>
+      <h1 class="big">ليش تدور؟ خلّهم يتنافسون.</h1>
+      <p class="lead">طلب واحد، عروض متعددة من مكاتب التأجير، والاختيار لك.</p>
+      <ul class="wl-pts"><li>${ic('bolt', 20)}عروض من مكاتب التأجير في منطقتك</li><li>${ic('tag', 20)}أسعار واضحة قبل الحجز</li><li>${ic('star', 20)}تقييمات من عملاء سبق لهم الحجز</li></ul>
       <div class="stackb">
-        <button class="btn" data-act="go" data-r="signup.c">ابدأ الحين ${fwdIc()}</button>
-        <button class="btn ghost" data-act="go" data-r="login">عندي حساب، تسجيل الدخول</button>
+        <button class="btn" data-act="go" data-r="signup.c">اطلب سيارتك ${fwdIc()}</button>
+        <button class="btn ghost" data-act="go" data-r="login">عندك حساب؟ سجّل دخولك</button>
       </div>
       <div class="demo">
-        <div class="demo-g"><button data-act="demo" data-as="customer">${ic('user')}<b>جرّب التطبيق</b><span>أرسل طلب واستقبل العروض بحساب تجريبي</span>${ic('chev', 18)}</button></div>
+        <div class="demo-g"><button data-act="demo" data-as="customer">${ic('user')}<b>جرّب رنت أوفر</b><span>أرسل طلب واستقبل العروض بحساب تجريبي</span>${ic('chev', 18)}</button></div>
         <p class="hint">بيانات تجريبية، والدفع ورمز التحقق تجريبيان.</p>
       </div>
-      <nav class="links"><button data-act="static" data-k="about">من نحن</button><button data-act="static" data-k="terms">الشروط والأحكام</button><button data-act="static" data-k="privacy">سياسة الخصوصية</button><button data-act="static" data-k="contact">اتصل بنا</button></nav>
+      <nav class="links"><button data-act="static" data-k="about">عن رنت أوفر</button><button data-act="static" data-k="terms">الشروط والأحكام</button><button data-act="static" data-k="privacy">سياسة الخصوصية</button><button data-act="static" data-k="contact">اتصل بنا</button></nav>
     </div></main></div>`;
 };
 // the platform dashboard has no button anywhere: open it with #admin or five quick taps on the logo
 ACT.brandTap = () => { const t = Date.now(); ui.bt = (ui.bt || []).filter(x => t - x < 3000); ui.bt.push(t); if (ui.bt.length >= 5) { ui.bt = []; go('adminLogin'); } };
 
 // ----- rental companies portal -----
-VIEW.biz = () => shell({ title: 'شركات التأجير', body: `
-  <div class="card biz-hero">${LOGO}<div class="grow"><h2 class="h2">بوابة مكاتب وشركات التأجير</h2><p class="muted">طلبات جاهزة من عملاء منطقتك، وأنت تختار عميلك.</p></div></div>
-  <div class="stackb"><button class="btn" data-act="go" data-r="login" data-id="office">تسجيل دخول شركات التأجير</button><button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button></div>
-  <ul class="wl-pts biz-pts"><li>${ic('users', 20)}تشوف ملف العميل وتقييمه قبل ما تأكد له</li><li>${ic('tag', 20)}تكتب سعر اليوم والتطبيق يحسب الإجمالي للعميل</li><li>${ic('money', 20)}تحصّل مبلغك بيدك عند الاستلام بدون اشتراك، ولو ألغى العميل أو ما حضر يتحول لك المقدم</li><li>${ic('route', 20)}تحدد المناطق اللي تخدمها والمطار</li></ul>
+VIEW.biz = () => shell({ title: 'مكاتب التأجير', body: `
+  <div class="card biz-hero">${LOGO}<div class="grow"><h2 class="h2">رنت أوفر للأعمال</h2><p class="biz-tag">عندك سيارات؟ عندنا عملاء.</p><p class="muted">فرص تأجير جديدة، بدون اشتراك شهري وبدون تغيير طريقة عملك.</p></div></div>
+  <div class="stackb"><button class="btn" data-act="go" data-r="login" data-id="office">دخول المكاتب</button><button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button></div>
+  <ul class="wl-pts biz-pts"><li>${ic('users', 20)}تعرّف على عميلك قبل تأكيد الحجز</li><li>${ic('tag', 20)}أنت تسعّر، ونحن نحسب</li><li>${ic('money', 20)}تحصّل مستحقاتك مباشرة، بدون اشتراك شهري</li><li>${ic('route', 20)}أنت تحدد نطاق خدماتك</li></ul>
   <div class="demo"><div class="demo-g"><button data-act="demo" data-as="office">${ic('building')}<b>جرّب كمكتب</b><span>استقبل الطلبات وأرسل العروض بحساب تجريبي</span>${ic('chev', 18)}</button></div></div>` });
 ACT.demo = d => {
   const id = d.as === 'office' ? 'u-o-safwa' : 'u-c-demo', u = userOf(id);
@@ -2884,7 +2885,7 @@ function readOffice(k, resubmit) {
   if (!D(k + '.agree')) return { err: 'وافق على شروط المكاتب' };
   return { f };
 }
-VIEW['signup.o'] = () => shell({ title: 'إنشاء حساب مكتب تأجير', body: `<div class="card callout">${ic('shield', 26)}<div class="grow"><b>ليش المكاتب تختار ${esc(cfg().appName)}؟</b><p>أنت تختار عميلك بعد ما تشوف ملفه ورخصته الموثّقة، وتحصّل مبلغك بيدك عند الاستلام، وتلغي قبل التسليم إذا ما ناسبك العميل. بدون اشتراك شهري.</p></div></div><p class="muted">تراجع الإدارة السجل التجاري والترخيص قبل اعتماد المكتب.</p>${officeForm('so', false)}<button class="btn" data-act="signupO">متابعة</button>` });
+VIEW['signup.o'] = () => shell({ title: 'إنشاء حساب مكتب تأجير', body: `<div class="card callout">${ic('shield', 26)}<div class="grow"><b>ليش رنت أوفر؟</b><p>عملاء أكثر، وتحكم كامل في أسعارك وحجوزاتك، بدون تغيير نظام عملك.</p></div></div><p class="muted">تراجع الإدارة السجل التجاري والترخيص قبل اعتماد المكتب.</p>${officeForm('so', false)}<button class="btn" data-act="signupO">متابعة</button>` });
 ACT.signupO = () => {
   const r = readOffice('so', false); if (r.err) return toast(r.err, 'bad');
   if (byPhone(r.f.phone)) return confirmBox('الرقم مسجل مسبقًا', 'هذا الرقم مسجل بحساب آخر. سجّل الدخول به، أو استخدم رقمًا مختلفًا للفرع.', 'تسجيل الدخول', () => { setD('lg.phone', r.f.phone); go('login'); });
@@ -2905,7 +2906,7 @@ ACT.resubmitO = () => {
 // ----- login + OTP -----
 VIEW.login = p => {
   const miss = D('lg.missing'), biz = p && p.id === 'office';
-  return shell({ title: biz ? 'تسجيل دخول شركات التأجير' : 'تسجيل الدخول', body: `
+  return shell({ title: biz ? 'دخول المكاتب' : 'تسجيل الدخول', body: `
   ${biz ? `<div class="card slim biz-note">${ic('building', 20)}<span>ادخل برقم الجوال المسجل لمكتبك، ولكل فرع رقمه.</span></div>` : ''}
   ${fld('رقم الجوال', inp('lg.phone', { type: 'tel', mode: 'tel', ph: '05xxxxxxxx', attrs: 'autocomplete="tel" dir="ltr"' }), 'يوصلك رمز التحقق برسالة نصية')}
   ${miss ? `<div class="note warn">${ic('info', 18)}<span>الرقم ${esc(miss)} غير مسجل.</span></div>${biz ? `<button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button>` : `<button class="btn sec2" data-act="go" data-r="signup.c">أنشئ حساب جديد</button>`}` : ''}
@@ -2952,21 +2953,21 @@ VIEW.suspended = () => {
 };
 
 // ----- static pages -----
-const STATIC_T = { faq: 'الأسئلة الشائعة', about: 'من نحن', contact: 'اتصل بنا', terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', cancel: 'سياسة الإلغاء', officeTerms: 'شروط المكاتب' };
+const STATIC_T = { faq: 'الأسئلة الشائعة', about: 'عن رنت أوفر', contact: 'اتصل بنا', terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', cancel: 'سياسة الإلغاء', officeTerms: 'شروط المكاتب' };
 VIEW.static = p => {
   const c = cfg(), k = p.k;
   let body;
   if (k === 'faq') {
     const qa = [
-      ['كيف يشتغل التطبيق؟', `ترسل طلبك (المدينة ومكان الاستلام مثل المطار أو حيّك، وموعد الاستلام والإرجاع، وأرخص سعر أو سيارة معيّنة)، وتتنافس المكاتب اللي تخدم المكان بعروضها بسعر اليوم، والتطبيق يحسب لك الإجمالي، وتختار أرخص سعر.`],
-      ['وش أدفع داخل التطبيق؟', `مقدم الحجز فقط، وهو ${c.pct}% من الإجمالي${+c.minDep ? ` وما يقل عن ${money(c.minDep)}` : ''}. والباقي تدفعه للمكتب عند الاستلام.`],
-      ['ليش ما يظهر اسم المكتب قبل الدفع؟', 'قبل الدفع تشوف رقم المكتب وحيّه وتقييمه ونسبة التزامه بحجوزاته، وهذا يكفيك تختار. اسم المكتب وجواله يظهرون لك بعد الدفع مباشرة، عشان يبقى حجزك وضمانك داخل التطبيق.'],
+      ['كيف يشتغل التطبيق؟', `ترسل طلبك (المدينة ومكان الاستلام مثل المطار أو حيّك، وموعد الاستلام والإرجاع، وأرخص سعر أو سيارة محددة)، وتتنافس المكاتب اللي تخدم المكان بعروضها بالسعر اليومي، والتطبيق يحسب لك الإجمالي، وتختار أرخص سعر.`],
+      ['وش أدفع داخل التطبيق؟', `مقدم الحجز فقط، وهو ${c.pct}% من الإجمالي${+c.minDep ? ` وما يقل عن ${money(c.minDep)}` : ''}. والمتبقي تدفعه للمكتب عند الاستلام.`],
+      ['ليش ما يظهر اسم المكتب قبل الدفع؟', 'تظهر بيانات المكتب بعد دفع مقدم الحجز.'],
       ['وش يصير بعد ما أختار سيارة؟', `ينقفل طلبك عن باقي المكاتب، ويؤكد المكتب السيارة خلال ${c.confirmMins} دقيقة، بعدها تدفع المقدم خلال ${c.payMins} دقيقة. لو ما أكد المكتب خلال المهلة يرجع طلبك مفتوح وتختار من العروض الثانية.`],
       ['أقدر ألغي الحجز؟', c.cancelPolicy],
       ['ليش المكتب يشوف ملفي قبل ما يقبل؟', 'لأن المكتب هو اللي يسلّمك سيارته، فيشوف هويتك ورخصتك ورحلاتك المكتملة وتقييم المكاتب لك. الالتزام بالموعد وإرجاع السيارة نظيفة يخلّي قبولك أسرع وعروضك أكثر.'],
-      ['وش المطلوب للتسجيل؟', 'اسمك ورقم جوالك وتأكده برمز تحقق، وبعدها صورة رخصة القيادة بس، بدون هوية. يفحص الذكاء الاصطناعي الرخصة خلال ثوانٍ ويتأكد إنها سارية وباسمك، وما تظهر للمكتب إلا إذا اخترت سيارة منه.'],
+      ['وش المطلوب للتسجيل؟', 'الاسم ورقم الجوال ورخصة القيادة والصورة الشخصية.'],
       ['لازم أضيف إيميل؟', 'لا، الإيميل اختياري. تقدر تضيفه وتفعّله من حسابك متى ما حبيت إذا تبي توصلك الإشعارات عليه.'],
-      ['هل الأسعار نهائية؟', 'نعم، سعر اليوم نهائي والإجمالي محسوب للمدة كاملة بنوع التأمين المذكور، والتوصيل والكيلومترات حسب المكتوب في العرض. أي إضافات خارج العرض تكون باتفاق مع المكتب.'],
+      ['هل الأسعار نهائية؟', 'نعم، السعر اليومي نهائي والإجمالي محسوب للمدة كاملة بنوع التأمين المذكور، والتوصيل والكيلومترات حسب المكتوب في العرض. أي إضافات خارج العرض تكون باتفاق مع المكتب.'],
       ['كيف أقيّم المكتب؟', 'بعد ما ينتهي الحجز يطلع لك طلب التقييم في الرئيسية وفي صفحة الحجز، وتقييمك يساعد غيرك يختار.'],
       ['لو صارت مشكلة مع المكتب؟', 'ارفع بلاغ من صفحة الحجز قبل موعد الإرجاع، والإدارة تراجعه، وإذا انقبل يرجع لك مقدم الحجز كامل.']
     ];
@@ -3007,7 +3008,7 @@ function holdCard(rq, h, inOffers) {
   return `<div class="card hold">
     <div class="hold-top">${carArt(car.modelId, 'sm')}<div class="grow"><b>${esc(carName(car.modelId, car.year))}</b><small>${esc(pubOfficeLabel(o))}</small></div><div class="price">${money(car.price)}<small>${money(dailyOf(car, rq))} لليوم</small></div></div>
     <div class="hold-st">${chip(h.state)}<span class="muted">طلب ${rq.no}</span><span class="tleft">${ic('clock', 16)} ${cd(h.deadline)}</span></div>
-    <p class="hint">${h.state === 'confirm' ? 'يراجع المكتب ملفك ورخصتك ويأكد توفر السيارة للمدة كاملة.' : h.state === 'pay' ? 'أكد المكتب السيارة. ادفع المقدم قبل انتهاء المهلة ويثبت حجزك.' : 'الدفع جارٍ الحين لدى بوابة الدفع.'}</p>
+    <p class="hint">${h.state === 'confirm' ? 'يراجع المكتب طلب الحجز ويؤكد توفر السيارة قبل الدفع.' : h.state === 'pay' ? 'أكد المكتب السيارة. ادفع المقدم قبل انتهاء المهلة ويثبت حجزك.' : 'الدفع جارٍ الحين لدى بوابة الدفع.'}</p>
     <div class="row2">${h.state !== 'paying' ? `<button class="btn sec2 sm" data-act="unaccept" data-r="${rq.id}">تراجع</button>` : ''}${h.state === 'pay' ? `<button class="btn sm" data-act="go" data-r="c.pay" data-id="${rq.id}">${ic('card', 18)} ادفع ${money(car.deposit)}</button>` : inOffers ? '' : `<button class="btn soft sm" data-act="go" data-r="c.offers" data-id="${rq.id}">تفاصيل الطلب</button>`}</div>
   </div>`;
 }
@@ -3049,8 +3050,8 @@ VIEW['c.home'] = () => {
       <button class="pf" data-act="dp" data-w="ret">${ic('cal', 20)}<span class="pf-t"><small>الإرجاع</small><b>${b ? fDM(b) : 'اختر'}</b><small>${b ? relDay(b) + ' · ' + fTime(b) : ''}</small></span></button>
     </div>
     <div class="dur">${ic('clock', 18)}<span>المدة</span><b id="durTxt">${a && b && b > a ? durTxt(a, b) : 'حدد الموعدين'}</b></div>
-    <div class="seg brand" role="radiogroup" aria-label="نوع الطلب"><button role="radio" aria-checked="${kind === 'cheapest'}" class="${kind === 'cheapest' ? 'on' : ''}" data-act="setKind" data-v="cheapest">أرخص سعر</button><button role="radio" aria-checked="${kind === 'specific'}" class="${kind === 'specific' ? 'on' : ''}" data-act="go" data-r="c.pickCar">سيارة معيّنة</button></div>
-    ${kind === 'specific' && mid ? `<div class="picked mt">${carArt(mid, 'sm')}<div class="grow"><b>${esc(carName(mid, yr))}</b><small class="muted">تصل للمكاتب اللي عندها هذا الموديل وسنة الصنع</small></div><button class="link" data-act="go" data-r="c.pickCar">تغيير</button></div>` : `<p class="kindhint">${ar ? `يصل طلبك للمكاتب اللي تخدم ${esc(ar.name)}، وتتنافس بأسعارها.` : `يصل طلبك لكل المكاتب المعتمدة في ${esc(cityName(cid))}، وتتنافس بأسعارها.`}</p>`}
+    <div class="seg brand" role="radiogroup" aria-label="نوع الطلب"><button role="radio" aria-checked="${kind === 'cheapest'}" class="${kind === 'cheapest' ? 'on' : ''}" data-act="setKind" data-v="cheapest">أرخص سعر</button><button role="radio" aria-checked="${kind === 'specific'}" class="${kind === 'specific' ? 'on' : ''}" data-act="go" data-r="c.pickCar">سيارة محددة</button></div>
+    ${kind === 'specific' && mid ? `<div class="picked mt">${carArt(mid, 'sm')}<div class="grow"><b>${esc(carName(mid, yr))}</b><small class="muted">تصل للمكاتب اللي عندها هذا الموديل وسنة الصنع</small></div><button class="link" data-act="go" data-r="c.pickCar">تغيير</button></div>` : `<p class="kindhint">خلّ المكاتب تتنافس على أقل سعر يناسب طلبك.</p>`}
     <button class="btn" data-act="sendReq">اطلب العروض ${fwdIc()}</button>
   </section>
   ${holds.length ? sec('بانتظار التأكيد أو الدفع') + holds.map(r => holdCard(r, hold(r))).join('') : ''}
@@ -3145,7 +3146,7 @@ ACT.pickDist = d => { setD('nr.area', d.v); setD('nr.dist', d.d); closeSheet(); 
 VIEW['c.pickCar'] = () => {
   const bs = all('brands').filter(b => b.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0)), ms = activeModels();
   const list = bs.map(b => { const mm = ms.filter(m => m.brandId === b.id); if (!mm.length) return ''; const q = b.name + ' ' + mm.map(m => m.name).join(' '); return `<h3 class="grp mrow" data-q="${esc(q)}">${esc(b.name)}</h3>${mm.map(m => `<button class="mrow" data-act="pickModel" data-id="${m.id}" data-q="${esc(b.name + ' ' + m.name)}">${carArt(m.id, 'sm')}<span class="grow"><b>${esc(m.name)}</b><small>${esc(b.name)}</small></span>${ic('chev', 18)}</button>`).join('')}`; }).join('');
-  return shell({ title: 'اختر السيارة', body: `<div class="searchbox">${ic('search', 18)}<input class="in" type="search" placeholder="ابحث بالماركة أو الموديل" data-filter=".mrow" aria-label="بحث"></div><div class="mlist">${list || empty('car', 'القائمة الموحدة فارغة')}</div>` });
+  return shell({ title: 'اختر السيارة', body: `<p class="muted">اختر السيارة اللي تبيها، واستقبل عروضها.</p><div class="searchbox">${ic('search', 18)}<input class="in" type="search" placeholder="ابحث بالماركة أو الموديل" data-filter=".mrow" aria-label="بحث"></div><div class="mlist">${list || empty('car', 'دليل السيارات فارغة')}</div>` });
 };
 ACT.pickModel = d => {
   const m = model(d.id); if (!m) return;
@@ -3164,7 +3165,7 @@ function offerBtn(rq, of, car, tag, cls = '') {
   const o = userOf(of.officeId), d = daysOf(rq);
   const shut = !officeOpen(o);
   if (shut) { tag = `يأكد ${hoursTxt(o)}`; cls = ''; }
-  return `<button class="offer ${cls}${shut ? ' shut' : ''}" data-act="openCar" data-r="${rq.id}" data-o="${of.id}" data-c="${car.id}" data-key="o-${of.id}-${car.id}">${tag ? `<span class="otag">${tag}</span>` : ''}<span class="o-top">${carArt(car.modelId, 'sm')}<span class="grow"><b>${esc(carName(car.modelId, car.year))}</b><span class="orate">${rateTag(of.officeId)}<span>${esc(pubOfficeLabel(o))}</span></span></span><span class="price">${money(dailyOf(car, rq))}<small>لليوم</small><small>الإجمالي ${numFmt(car.price)}</small></span></span><span class="otags">${insTag(car.ins)}${rq.areaId && o && officeArea(o) === rq.areaId ? `<span class="xt">${ic('pin', 14)}في منطقتك</span>` : ''}${rq.areaId && o && (areaById(rq.cityId, rq.areaId) || {}).kind === 'airport' && officeCover(o).has(rq.areaId) ? `<span class="xt">${ic('plane', 14)}يسلّم بالمطار</span>` : ''}${of.km != null ? `<span class="xt">${ic('gauge', 14)}${of.km === 0 ? 'كم مفتوحة' : numFmt(of.km) + ' كم/يوم'}</span>` : ''}${of.delivery != null ? `<span class="xt">${ic('truck', 14)}${of.delivery === 0 ? 'توصيل مجاني' : 'توصيل ' + numFmt(of.delivery)}</span>` : ''}</span></button>`;
+  return `<button class="offer ${cls}${shut ? ' shut' : ''}" data-act="openCar" data-r="${rq.id}" data-o="${of.id}" data-c="${car.id}" data-key="o-${of.id}-${car.id}">${tag ? `<span class="otag">${tag}</span>` : ''}<span class="o-top">${carArt(car.modelId, 'sm')}<span class="grow"><b>${esc(carName(car.modelId, car.year))}</b><span class="orate">${rateTag(of.officeId)}<span>${esc(pubOfficeLabel(o))}</span></span></span><span class="price">${money(dailyOf(car, rq))}<small>لليوم</small><small>الإجمالي ${numFmt(car.price)}</small></span></span><span class="otags">${insTag(car.ins)}${rq.areaId && o && officeArea(o) === rq.areaId ? `<span class="xt">${ic('pin', 14)}في منطقتك</span>` : ''}${rq.areaId && o && (areaById(rq.cityId, rq.areaId) || {}).kind === 'airport' && officeCover(o).has(rq.areaId) ? `<span class="xt">${ic('plane', 14)}يسلّم بالمطار</span>` : ''}${of.km != null ? `<span class="xt">${ic('gauge', 14)}${of.km === 0 ? 'كيلومترات مفتوحة' : numFmt(of.km) + ' كم/يوم'}</span>` : ''}${of.delivery != null ? `<span class="xt">${ic('truck', 14)}${of.delivery === 0 ? 'توصيل مجاني' : 'توصيل ' + numFmt(of.delivery)}</span>` : ''}</span></button>`;
 }
 VIEW['c.offers'] = p => {
   const rq = get('requests', p.id); if (!custGuard(rq)) return notFound('عروض الطلب');
@@ -3187,7 +3188,7 @@ VIEW['c.offers'] = p => {
     const cheapest = avail.find(openOf) || avail[0], avgOthers = avail.length > 1 ? (avail.reduce((x, y) => x + y.car.price, 0) - (cheapest ? cheapest.car.price : 0)) / (avail.length - 1) : 0, gap = cheapest ? Math.round(avgOthers - cheapest.car.price) : 0;
     const isC = x => cheapest && x.of.id === cheapest.of.id && x.car.id === cheapest.car.id, isA = x => adv && x.of.id === adv.o && x.car.id === adv.c;
     const advCar = adv && avail.find(isA), altCar = adv && adv.ao && avail.find(x => x.of.id === adv.ao && x.car.id === adv.ac);
-    const advBox = aiOn() && avail.length > 1 ? (advCar ? `<div class="card ai-card"><div class="ai-h"><b>${ic('ai', 18)} اقتراحي لك</b>${aiTag()}</div>
+    const advBox = aiOn() && avail.length > 1 ? (advCar ? `<div class="card ai-card"><div class="ai-h"><b>${ic('ai', 18)} ترشيح رنت أوفر</b>${aiTag()}</div>
         <button class="ai-pick" data-act="openCar" data-r="${rq.id}" data-o="${advCar.of.id}" data-c="${advCar.car.id}">${carArt(advCar.car.modelId, 'xs')}<span class="grow"><b>${esc(carName(advCar.car.modelId, advCar.car.year))}</b><small>${esc(pubOffice(userOf(advCar.of.officeId)))} · ${money(dailyOf(advCar.car, rq))} لليوم</small></span>${ic('chev', 18)}</button>
         <p>${esc(adv.why)}</p>${altCar && adv.altWhy ? `<p class="small muted">البديل: ${esc(carName(altCar.car.modelId, altCar.car.year))} — ${esc(adv.altWhy)}</p>` : ''}</div>`
       : `<div class="card ai-card"><div class="ai-h"><b>${ic('ai', 18)} محتار؟</b>${aiTag()}</div><p class="small">أقارن لك السعر والتأمين والكيلومترات وتقييم المكاتب، وأرشّح لك أفضل قيمة.</p><button class="btn soft sm" data-act="aiAdvise" data-r="${rq.id}"><span>${ic('ai', 18)}</span><span>ساعدني أختار</span></button></div>`) : '';
@@ -3195,7 +3196,7 @@ VIEW['c.offers'] = p => {
     main = `${advBox}
       <div class="fchips" role="tablist">${[['price', `${ic('sort', 16)}الأرخص`], ['rating', `${ic('star', 16)}الأعلى تقييمًا`], ['full', `تأمين شامل <small>${nFull}</small>`], ['delivery', `مع توصيل <small>${nDel}</small>`]].map(([k, l]) => `<button role="tab" data-act="setf" data-k="co.sort" data-v="${k}" class="${sort === k ? 'on' : ''}">${l}</button>`).join('')}</div>
       <p class="count">${nCars(avail.length)} من ${nOfficesG(new Set(avail.map(x => x.of.officeId)).size)}${sort === 'price' ? '، من الأرخص' : ''}</p>
-      ${list.length ? list.map(x => { const tag = isC(x) && gap > 0 ? `أرخص سعر، أقل من المتوسط بـ ${money(gap)}` : isC(x) ? 'أرخص سعر' : ''; const at = isA(x) ? (tag ? tag + '، واقتراح الذكاء الاصطناعي' : 'اقتراح الذكاء الاصطناعي') : tag; return offerBtn(rq, x.of, x.car, at, isA(x) ? 'aip' : isC(x) && tag ? 'best' : ''); }).join('') : empty('tag', 'ما فيه عروض بهذا الفلتر', 'جرّب فلتر ثاني.')}`;
+      ${list.length ? list.map(x => { const tag = isC(x) && gap > 0 ? `أرخص سعر، أقل من المتوسط بـ ${money(gap)}` : isC(x) ? 'أرخص سعر' : ''; const at = isA(x) ? (tag ? tag + '، وترشيح رنت أوفر' : 'ترشيح رنت أوفر') : tag; return offerBtn(rq, x.of, x.car, at, isA(x) ? 'aip' : isC(x) && tag ? 'best' : ''); }).join('') : empty('tag', 'ما فيه عروض بهذا الفلتر', 'جرّب فلتر ثاني.')}`;
   } else if (st === 'open') {
     main = `<div class="waiting"><span class="dots"><i></i><i></i><i></i></span><h3>بانتظار عروض المكاتب</h3><p>حتى لو كان الوقت خارج دوام المكاتب، طلبك يبقى مفتوح وتوصلك العروض أول ما يبدون. وصل طلبك إلى ${nOfficesG((rq.matched || []).length)} ${rq.areaId && !rq.widened ? 'تخدم ' + esc(areaLabel(rq.cityId, rq.areaId, rq.district)) : 'في ' + esc(cityName(rq.cityId))}. يجيك تنبيه مع كل عرض جديد، وتقدر تطلع من الصفحة.</p></div>`;
   } else if (st === 'booked' && bk) main = `<div class="note ok">${ic('check', 18)}<span>تم حجز هذا الطلب وانقفل.</span></div><button class="btn" data-act="go" data-r="c.booking" data-id="${bk.id}">تفاصيل الحجز</button>`;
@@ -3249,7 +3250,7 @@ VIEW['c.car'] = p => {
   else if (!avail) foot = `<button class="btn" disabled>العرض ما عاد متاح</button>`;
   else if (h) foot = `<button class="btn" disabled>اخترت سيارة ثانية على هذا الطلب</button><p class="foot-hint">لو تراجعت عنها أو انتهت المهلة تقدر تختار هذي</p>`;
   else if (!officeOpen(o)) foot = `<button class="btn" disabled>المكتب خارج أوقات التأكيد</button><p class="foot-hint">يأكد الحجوزات ${hoursTxt(o)}. تقدر تختار هذي السيارة وقتها، أو تختار من مكتب متاح الحين</p>`;
-  else foot = `<button class="btn" data-act="accept" data-r="${rq.id}" data-o="${of.id}" data-c="${car.id}">اختر هذه السيارة ${fwdIc()}</button><p class="foot-hint">تدفع ${money(car.deposit)} بس بعد تأكيد المكتب، والباقي عند الاستلام</p>`;
+  else foot = `<button class="btn" data-act="accept" data-r="${rq.id}" data-o="${of.id}" data-c="${car.id}">اختر هذه السيارة ${fwdIc()}</button><p class="foot-hint">تدفع ${money(car.deposit)} بس بعد تأكيد المكتب، والمتبقي عند الاستلام</p>`;
   return shell({ title: 'تفاصيل العرض', body: `
     <div class="carhero">${carArt(car.modelId, 'lg')}<small class="muted">صورة توضيحية للموديل</small></div>
     <h2 class="h2">${esc(carName(car.modelId, car.year))}</h2>
@@ -3259,7 +3260,7 @@ VIEW['c.car'] = p => {
       <div class="feat">${ic(of.delivery != null ? 'truck' : 'pin', 20)}<span>${of.delivery == null ? 'استلام من الفرع' : of.delivery === 0 ? 'توصيل مجاني' : 'توصيل ' + money(of.delivery)}<small>${esc(o && o.district ? o.district : cityName(rq.cityId))}</small></span></div>
       <div class="feat">${ic('clock', 20)}<span>${durTxt(rq.pickupAt, rq.returnAt)}<small>من ${fDM(rq.pickupAt)}</small></span></div>
     </div>
-    <div class="card pricebox">${rows([['سعر اليوم', money(dailyOf(car, rq))], ['عدد الأيام', plural(d, 'يوم واحد', 'يومين', 'أيام', 'يوم')], ['الإجمالي للمدة كاملة', `<b>${money(car.price)}</b>`], [`مقدم الحجز، تدفعه في التطبيق <small>${depNote(car)}</small>`, money(car.deposit), 'hl'], ['الباقي للمكتب عند الاستلام', money(car.remaining)]])}</div>
+    <div class="card pricebox">${rows([['السعر اليومي', money(dailyOf(car, rq))], ['عدد الأيام', plural(d, 'يوم واحد', 'يومين', 'أيام', 'يوم')], ['الإجمالي للمدة كاملة', `<b>${money(car.price)}</b>`], [`مقدم الحجز، تدفعه في التطبيق <small>${depNote(car)}</small>`, money(car.deposit), 'hl'], ['المتبقي للمكتب عند الاستلام', money(car.remaining)]])}</div>
     ${officeCard(o)}
     ${of.notes ? `<div class="card"><h3 class="h3">ملاحظات المكتب</h3><p class="small">${esc(of.notes)}</p></div>` : ''}
     <p class="hint">السعر نهائي للمدة كاملة بنوع التأمين المحدد. أي رسوم إضافية خارج العرض تكون باتفاق مباشر مع المكتب.</p>`, foot });
@@ -3283,7 +3284,7 @@ VIEW['c.license'] = p => {
   let status = '';
   if (busyNow) status = `<p class="lic-l review">${ic('scan', 16)}<span>نفحص الرخصة الحين…</span></p>`;
   else if (fresh) status = res.state === 'valid'
-    ? `<div class="lic-ok">${ic('check', 22)}<div><b>رخصتك سارية</b><small>${res.expiry ? `تنتهي ${fDate(res.expiry)}، ` : ''}تحقق منها الذكاء الاصطناعي</small></div></div>`
+    ? `<div class="lic-ok">${ic('check', 22)}<div><b>رخصتك سارية</b><small>${res.expiry ? `تنتهي ${fDate(res.expiry)}، ` : ''}تمت قراءة بيانات الرخصة آليًا</small></div></div>`
     : `<div class="lic-ok review">${ic('clock', 22)}<div><b>استلمنا رخصتك</b><small>تراجعها الإدارة، وتقدر تكمل وتطلب عروض الحين</small></div></div>`;
   else if (res && res.state === 'invalid') status = `<div class="note bad">${ic('info', 18)}<span>${esc(res.reason)}</span></div>${res.mismatch ? fld('اسمك كما في الرخصة', inp('lc.name', { attrs: 'autocomplete="name"' })) : ''}`;
   else if (res && res.err) status = `<div class="note warn">${ic('info', 18)}<span>تعذر فحص الرخصة الحين. جرّب مرة ثانية، أو أرسلها للإدارة تراجعها.</span></div><button class="btn sec2" data-act="licManual">أرسلها للإدارة تراجعها</button>`;
@@ -3293,7 +3294,7 @@ VIEW['c.license'] = p => {
   const foot = fresh || (usable && !res && (signup || next)) ? doneBtn : usable && !res ? '' : checkBtn;
   return shell({ title: 'رخصة القيادة', backBtn: !signup, body: `
     ${signup ? `<div class="sustep"><span class="ok">${ic('check', 16)}رقم الجوال</span><i></i><span class="on"><b>2</b>رخصة القيادة</span></div>` : ''}
-    <p class="muted">${signup ? 'آخر خطوة: ' : ''}صوّر رخصة القيادة${AI.see ? '، ويتحقق منها الذكاء الاصطناعي خلال ثوانٍ' : ''}. ما نحتاج الهوية.</p>
+    <p class="muted">${signup ? 'آخر خطوة: ' : ''}صوّر رخصة القيادة${AI.see ? '، ونفحص وضوح صورة الرخصة ونقرأ بياناتها خلال ثوانٍ' : ''}. ما نحتاج الهوية.</p>
     <div class="licbox${busyNow ? ' scan' : ''}">${upl('lc.file', 'صورة رخصة القيادة')}</div>
     ${status}
     ${upl('lc.photo', 'صورتك الشخصية')}<p class="hint">تظهر للمكاتب مع طلبك، مع اسمك وعمرك.</p>
@@ -3339,10 +3340,10 @@ VIEW['c.pay'] = p => {
   return shell({ title: 'الدفع', body: `
     <div class="tleft big">${ic('clock', 18)} الوقت المتبقي للدفع ${cd(h.deadline)}</div>
     <div class="card"><div class="hold-top">${carArt(car.modelId, 'sm')}<div class="grow"><b>${esc(carName(car.modelId, car.year))}</b><small>${esc(pubOfficeLabel(o))} · تأمين ${insName(car.ins)}</small></div></div>
-    ${rows([['المدة', durTxt(rq.pickupAt, rq.returnAt)], ['الاستلام', fDT(rq.pickupAt)], ['سعر اليوم', money(dailyOf(car, rq))], ['الإجمالي', money(car.price)], ['مقدم الحجز، يُدفع الآن', `<b>${money(car.deposit)}</b>`, 'hl'], ['المتبقي للمكتب عند الاستلام', money(car.remaining)]])}</div>
+    ${rows([['المدة', durTxt(rq.pickupAt, rq.returnAt)], ['الاستلام', fDT(rq.pickupAt)], ['السعر اليومي', money(dailyOf(car, rq))], ['الإجمالي', money(car.price)], ['مقدم الحجز، يُدفع الآن', `<b>${money(car.deposit)}</b>`, 'hl'], ['المتبقي للمكتب عند الاستلام', money(car.remaining)]])}</div>
     <h3 class="h3">وسيلة الدفع</h3>
     <div class="paym" role="radiogroup">${[['mada', 'مدى', 'card'], ['card', 'بطاقة ائتمانية', 'card'], ['applepay', 'Apple Pay', 'wallet']].map(([k, l, i]) => `<button role="radio" aria-checked="${m === k}" class="${m === k ? 'on' : ''}" data-act="setf" data-k="pay.m" data-v="${k}">${ic(i)}<b>${l}</b></button>`).join('')}</div>
-    <p class="hint">لا تُحفظ بيانات البطاقات في التطبيق.</p>
+    <p class="hint">تتم معالجة بيانات بطاقتك عبر بوابة الدفع.</p>
     <div class="card"><h3 class="h3">سياسة الإلغاء</h3><p class="small">${esc(cfg().cancelPolicy)}</p>${checkbox('pay.agree', 'قرأت سياسة الإلغاء وأوافق عليها')}</div>`,
     foot: `<button class="btn" data-act="payNow" data-r="${rq.id}">${ic('card', 18)} ادفع ${money(car.deposit)}</button>` });
 };
@@ -3377,7 +3378,7 @@ ACT.gwPay = async () => {
   const u = me(), rq = get('requests', g.rq);
   if (fail) { payFailed(rq); openSheet(`<div class="gw center">${ic('x', 40)}<h3>فشل الدفع</h3><p class="muted">رفضت بوابة الدفع العملية. يمكنك إعادة المحاولة قبل انتهاء مهلة الدفع.</p><button class="btn" data-act="gwRetry">إعادة المحاولة</button><button class="btn ghost" data-act="closeSheet">إغلاق</button></div>`); return; }
   const r = paySucceeded(u, rq, g.m); ui.gw = null;
-  if (r.orphan) { openSheet(`<div class="gw center">${ic('info', 40)}<h3>السيارة لم تعد متاحة</h3><p class="muted">وصل المبلغ لكن السيارة لم تعد قابلة للحجز، فلم يُنشأ حجز. ستعيد الإدارة المبلغ لك كاملًا ويصلك إشعار بذلك.</p><button class="btn" data-act="closeSheet">حسنًا</button></div>`); return reset('c.home'); }
+  if (r.orphan) { openSheet(`<div class="gw center">${ic('info', 40)}<h3>السيارة لم تعد متاحة</h3><p class="muted">تم استلام الدفعة دون اكتمال الحجز. سيُسترد المبلغ كاملًا.</p><button class="btn" data-act="closeSheet">حسنًا</button></div>`); return reset('c.home'); }
   closeSheet(); clearD('pay');
   ui.stack = [{ n: 'c.home', p: {} }]; ui.r = { n: 'c.booking', p: { id: r.bookingId, fresh: 1 } }; render(true);
 };
@@ -3388,7 +3389,7 @@ VIEW['c.requests'] = () => {
   const u = me();
   const items = all('requests').filter(r => r.customerId === u.id).map(r => { const b = bookingOfReq(r); return b ? { r, b, st: bkSt(b), at: r.createdAt } : { r, st: rqSt(r), at: r.createdAt }; }).sort((a, b) => b.at - a.at);
   const f = D('cr.f', 'all'), counts = {}; items.forEach(x => { counts[x.st] = (counts[x.st] || 0) + 1; });
-  const opts = [['all', 'الكل', items.length]].concat([['open', 'مفتوح'], ['booked', 'محجوز'], ['reported', 'عليه بلاغ'], ['completed', 'مكتمل'], ['cancelled', 'ملغي'], ['noshow', 'لم يحضر'], ['expired', 'منتهي']].filter(([k]) => counts[k]).map(([k, l]) => [k, l, counts[k]]));
+  const opts = [['all', 'الكل', items.length]].concat([['open', 'مفتوح'], ['booked', 'محجوز'], ['reported', 'قيد المراجعة'], ['completed', 'مكتمل'], ['cancelled', 'ملغي'], ['noshow', 'لم يحضر'], ['expired', 'منتهي']].filter(([k]) => counts[k]).map(([k, l]) => [k, l, counts[k]]));
   const list = items.filter(x => f === 'all' || x.st === f);
   return shell({ title: 'طلباتي', backBtn: false, tabs: 'c', body: items.length ? `${filterChips('cr.f', opts, 'all')}${list.map(x => x.b
     ? `<button class="card tap rq" data-act="go" data-r="c.booking" data-id="${x.b.id}">${carArt(x.b.car.modelId, 'xs')}<div class="rq-l"><small>حجز ${x.b.no} · ${esc((userOf(x.b.officeId) || {}).name || '')}</small><b>${esc(carName(x.b.car.modelId, x.b.car.year))}</b><span class="muted">${fDT(x.b.pickupAt)}</span></div><div class="rq-r">${chip(x.st)}</div></button>`
@@ -3402,10 +3403,10 @@ function bookingRows(b, o, viewer) {
   return rows([
     viewer === 'c' ? ['المكتب', esc(o ? o.name : '—')] : ['العميل', esc((userOf(b.customerId) || {}).name || '—')],
     viewer === 'c' ? ['الحي', esc(o ? o.district : '—')] : null,
-    viewer === 'c' ? ['جوال المكتب', o && o.phone ? `<span dir="ltr">${esc(o.whatsapp || o.phone)}</span>` : '—'] : ['جوال العميل', `<span dir="ltr">${esc((userOf(b.customerId) || {}).phone || '—')}</span>`],
+    viewer === 'c' ? ['رقم التواصل', o && o.phone ? `<span dir="ltr">${esc(o.whatsapp || o.phone)}</span>` : '—'] : ['جوال العميل', `<span dir="ltr">${esc((userOf(b.customerId) || {}).phone || '—')}</span>`],
     ['المدينة', esc(cityName(b.cityId))],
     ['الاستلام', fDT(b.pickupAt)], ['الإرجاع', fDT(b.returnAt)], ['المدة', durTxt(b.pickupAt, b.returnAt)],
-    ['سعر اليوم', money(b.car.daily || Math.round(b.car.price / Math.max(1, Math.ceil((b.returnAt - b.pickupAt) / DAY))))], ['الإجمالي', money(b.car.price)], ['المدفوع في التطبيق', `${money(b.car.deposit)}${pay ? ` <small>${PAY_NAMES[pay.method] || ''}</small>` : ''}`],
+    ['السعر اليومي', money(b.car.daily || Math.round(b.car.price / Math.max(1, Math.ceil((b.returnAt - b.pickupAt) / DAY))))], ['الإجمالي', money(b.car.price)], ['المدفوع في التطبيق', `${money(b.car.deposit)}${pay ? ` <small>${PAY_NAMES[pay.method] || ''}</small>` : ''}`],
     [viewer === 'c' ? 'المتبقي للمكتب عند الاستلام' : 'المتبقي للتحصيل عند الاستلام', `<b>${money(b.car.remaining)}</b>`, 'hl']
   ]);
 }
@@ -3537,7 +3538,7 @@ ACT.emDel = () => { patch('users', me().id, { email: null, emailVerified: false,
 LIVE.emNotif = el => { patch('users', me().id, { emailNotif: el.checked }); toast(el.checked ? 'بتوصلك الإشعارات على الإيميل' : 'وقّفنا الإشعارات على الإيميل'); };
 
 // ----- account -----
-const STATIC_LINKS = `<div class="menu">${[['about', 'من نحن'], ['contact', 'اتصل بنا'], ['terms', 'الشروط والأحكام'], ['privacy', 'سياسة الخصوصية']].map(([k, l]) => `<button data-act="static" data-k="${k}"><span>${l}</span>${ic('chev', 18)}</button>`).join('')}</div>`;
+const STATIC_LINKS = `<div class="menu">${[['about', 'عن رنت أوفر'], ['contact', 'اتصل بنا'], ['terms', 'الشروط والأحكام'], ['privacy', 'سياسة الخصوصية']].map(([k, l]) => `<button data-act="static" data-k="${k}"><span>${l}</span>${ic('chev', 18)}</button>`).join('')}</div>`;
 VIEW['c.account'] = () => {
   const u = me();
   if (D('ac.name') === undefined) setD('ac.name', u.name);
@@ -3554,7 +3555,7 @@ VIEW['c.account'] = () => {
 ACT.saveName = () => { const u = me(), n = (D('ac.name', '') || '').trim(); if (n.length < 3) return toast('اكتب اسمك', 'bad'); patch('users', u.id, { name: n }); toast('تم حفظ الاسم', 'ok'); };
 ACT.delAcc = () => {
   const u = me();
-  confirmBox('حذف الحساب', 'تُحذف بياناتك ورخصتك نهائيًا، وتبقى سجلات الحجوزات والمدفوعات السابقة لدى الإدارة.', 'حذف الحساب', () => {
+  confirmBox('حذف الحساب', 'يمكنك طلب حذف حسابك وبياناتك وفق سياسة الخصوصية.', 'حذف الحساب', () => {
     const r = u.role === 'office' ? deleteOffice(u) : deleteCustomer(u);
     if (res(r, 'تم حذف الحساب')) { setSession(null); ui.d = {}; reset('welcome'); }
   }, true);
@@ -3565,7 +3566,7 @@ VIEW['o.status'] = () => {
   const o = me(); if (!o) return VIEW.welcome();
   const a = o.approval;
   const box = a === 'approved'
-    ? `<div class="empty">${ic('shield', 44)}<h3>تم اعتماد مكتبك</h3><p>أضف أنواع سياراتك من القائمة الموحدة لتبدأ باستقبال طلبات مدينتك.</p><button class="btn" data-act="home">ابدأ الآن</button></div>`
+    ? `<div class="empty">${ic('shield', 44)}<h3>تم اعتماد مكتبك</h3><p>أضف سياراتك من دليل السيارات لتبدأ باستقبال طلبات مدينتك.</p><button class="btn" data-act="home">ابدأ الآن</button></div>`
     : a === 'rejected'
       ? `<div class="empty">${ic('shieldx', 44)}<h3>لم يُعتمد مكتبك</h3><p>${esc(o.rejectReason || 'راجع بياناتك وأعد الإرسال.')}</p><button class="btn" data-act="go" data-r="o.resubmit">تعديل البيانات وإعادة الإرسال</button></div>`
       : `<div class="empty">${ic('clock', 44)}<h3>طلبك قيد المراجعة</h3><p>تراجع الإدارة السجل التجاري وترخيص النشاط، ويصلك إشعار بالقبول أو بالرفض مع ذكر السبب.</p></div>`;
@@ -3576,7 +3577,7 @@ function myOffer(rq, o) { return offersOf(rq.id).filter(x => x.officeId === o.id
 function reqCard(rq, o) {
   const of = myOffer(rq, o), s = of ? ofSt(of) : null, cu = userOf(rq.customerId);
   return `<div class="card rqo">
-    <div class="rqhead-t"><div><small>طلب ${rq.no}${rq.kind === 'specific' ? ' · سيارة معيّنة' : ''}</small><b>${esc(kindName(rq))}</b></div>${s ? chip(s) : chip('open', 'جديد')}</div>
+    <div class="rqhead-t"><div><small>طلب ${rq.no}${rq.kind === 'specific' ? ' · سيارة محددة' : ''}</small><b>${esc(kindName(rq))}</b></div>${s ? chip(s) : chip('open', 'جديد')}</div>
     <div class="cuhead"><span class="oc-av${cu && cu.photo ? ' ph' : ''}">${cu && cu.photo ? `<img data-file="${esc(cu.photo)}" alt="">` : esc((cu && cu.name || '؟').trim().charAt(0))}</span><div class="grow"><b>${esc(cu ? cu.name : '—')}${ageOf(cu) ? ` <span class="age">${ageTxt(cu)}</span>` : ''}</b>${trustLine(rq.customerId)}</div></div>
     ${s === 'paused' ? `<p class="hint">${ic('info', 14)} العميل اختار عرض مكتب ثاني مؤقتًا. لو ما اكتمل يرجع عرضك نشط.</p>` : ''}
     ${rows([['المكان', esc(areaLabel(rq.cityId, rq.areaId, rq.district))], ['الاستلام', fDT(rq.pickupAt)], ['الإرجاع', fDT(rq.returnAt)], ['المدة', durTxt(rq.pickupAt, rq.returnAt)], rq.offersUntil && offersOpen(rq) ? ['يستقبل عروض لين', `${relDay(rq.offersUntil)} ${fTime(rq.offersUntil)}`] : null])}
@@ -3591,16 +3592,16 @@ VIEW['o.home'] = () => {
   const st = officeStats(o.id), tips = ui.tips && ui.tips.uid === o.id ? ui.tips.list : null;
   const noTypes = !(o.types || []).length;
   const body = `
-    <div class="kstrip"><button data-act="go" data-r="o.reviews"><b>${st.rating ? '★ ' + st.rating.toFixed(1) : '—'}</b><small>تقييمك (${st.reviews})</small></button><div><b>${st.winRate == null ? '—' : st.winRate + '%'}</b><small>نسبة الفوز</small></div><div><b>${st.sent}</b><small>عروض هالشهر</small></div></div>
-    ${aiOn() ? `<div class="card ai-card"><div class="ai-h"><b>${ic('ai', 18)} ${tips ? 'نصايح لك' : 'تبي تكسب طلبات أكثر؟'}</b>${aiTag()}</div>${tips ? `<ol>${tips.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p class="small">أحلل عروضك وأسعارك وسرعة ردك مقارنة بالسوق، وأعطيك نصايح محددة.</p><button class="btn soft sm" data-act="aiTips"><span>${ic('ai', 18)}</span><span>حلّل أدائي</span></button>`}</div>
+    <div class="kstrip"><button data-act="go" data-r="o.reviews"><b>${st.rating ? '★ ' + st.rating.toFixed(1) : '—'}</b><small>تقييمك (${st.reviews})</small></button><div><b>${st.winRate == null ? '—' : st.winRate + '%'}</b><small>نسبة الفوز بالعروض</small></div><div><b>${st.sent}</b><small>عروض هالشهر</small></div></div>
+    ${aiOn() ? `<div class="card ai-card"><div class="ai-h"><b>${ic('ai', 18)} ${tips ? 'فرص التحسين' : 'تبي تكسب طلبات أكثر؟'}</b>${aiTag()}</div>${tips ? `<ol>${tips.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p class="small">أحلل عروضك وأسعارك وسرعة ردك مقارنة بالسوق، وأعطيك فرص تحسين محددة.</p><button class="btn soft sm" data-act="aiTips"><span>${ic('ai', 18)}</span><span>حلّل أدائي</span></button>`}</div>
     <button class="card tap chat-entry" data-act="go" data-r="chat"><span class="chat-ic">${ic('chat', 22)}</span><span class="grow"><b>أرسل عروضك بالكلام</b><small>اكتب للمساعد: «كامري 2025 بـ 450 على طلب 741110»</small></span>${ic('chev', 18)}</button>` : ''}
-    ${noTypes ? `<div class="card callout">${ic('car', 28)}<div class="grow"><b>أضف أنواع سياراتك</b><p>لا تصلك الطلبات حتى تسجل نوعًا واحدًا على الأقل من القائمة الموحدة.</p></div><button class="btn sm" data-act="go" data-r="o.types">إضافة</button></div>` : ''}
+    ${noTypes ? `<div class="card callout">${ic('car', 28)}<div class="grow"><b>أضف سياراتك</b><p>لا تصلك الطلبات حتى تسجل نوعًا واحدًا على الأقل من دليل السيارات.</p></div><button class="btn sm" data-act="go" data-r="o.types">إضافة</button></div>` : ''}
     ${sec('بانتظار تأكيدك', waiting.length ? `<span class="count-b">${waiting.length}</span>` : '')}
     ${waiting.length ? waiting.map(r => { const h = hold(r), of = get('offers', h.offerId), car = of && of.cars.find(x => x.id === h.carId), cu = userOf(r.customerId); return car ? `<button class="card tap hold" data-act="go" data-r="o.confirm" data-id="${r.id}"><div class="hold-top">${carArt(car.modelId, 'sm')}<div class="grow"><b>${esc(carName(car.modelId, car.year))}</b><small>${esc(cu ? cu.name : '')} · طلب ${r.no}</small></div><span class="tleft">${ic('clock', 16)} ${cd(h.deadline)}</span></div></button>` : ''; }).join('') : `<p class="muted small">لا توجد سيارات بانتظار تأكيدك.</p>`}
     ${sec('استلامات اليوم والغد')}
     ${pickups.length ? pickups.map(b => { const cu = userOf(b.customerId); return `<div class="card">${canHandover(b) ? `<button class="btn soft sm mb" data-act="handoverA" data-id="${b.id}">${ic('key', 18)} تم تسليم السيارة</button>` : b.pickedAt ? `<p class="small muted">${ic('check', 14)} سلّمت السيارة</p>` : ''}<button class="tapin" data-act="go" data-r="o.booking" data-id="${b.id}"><div class="hold-top">${carArt(b.car.modelId, 'sm')}<div class="grow"><b>${esc(cu ? cu.name : '—')}</b><small>${esc(carName(b.car.modelId, b.car.year))}</small></div><div class="price">${fTime(b.pickupAt)}<small>${dayStart(b.pickupAt) === t0 ? 'اليوم' : 'غدًا'}</small></div></div>${rows([['المتبقي للتحصيل', `<b>${money(b.car.remaining)}</b>`]])}</button>${cu && cu.phone ? `<a class="btn wa sm" href="${waLink(cu.phone, `مرحبًا ${cu.name}، معك ${o.name} بخصوص الحجز رقم ${b.no}`)}" target="_blank" rel="noopener">${ic('wa', 18)} تواصل عبر واتساب</a>` : ''}</div>`; }).join('') : `<p class="muted small">لا توجد استلامات اليوم أو غدًا.</p>`}
     ${sec('الطلبات الواردة', incoming.length ? `<span class="count-b">${incoming.length}</span>` : '')}
-    ${incoming.length ? incoming.map(r => reqCard(r, o)).join('') : empty('list', 'لا توجد طلبات مفتوحة', noTypes ? 'سجّل أنواع سياراتك لتصلك طلبات مدينتك.' : 'يصلك إشعار بكل طلب جديد في مدينتك.')}`;
+    ${incoming.length ? incoming.map(r => reqCard(r, o)).join('') : empty('list', 'لا توجد طلبات مفتوحة', noTypes ? 'سجّل سياراتك لتصلك طلبات مدينتك.' : 'يصلك إشعار بكل طلب جديد في مدينتك.')}`;
   return shell({ title: esc(o.name), backBtn: false, actions: `<span class="bar-logo">${LOGO}</span>`, body, tabs: 'o' });
 };
 
@@ -3625,7 +3626,7 @@ VIEW['o.request'] = p => {
   const locked = st === 'open' && hold(rq) && hold(rq).officeId !== o.id;
   const canSend = st === 'open' && offersOpen(rq) && !locked && (rq.matched || []).includes(o.id) && (!of || s === 'closed') && !standing(rq.id, o.id);
   return shell({ title: `طلب ${rq.no}`, body: `
-    <div class="card"><div class="rqhead-t"><div><small>${rq.kind === 'specific' ? 'سيارة معيّنة' : 'أرخص سعر'}</small><b>${esc(kindName(rq))}</b></div>${locked ? chip('paused', 'مقفل مؤقتًا') : chip(st === 'booked' && s !== 'booked' ? 'closed' : st)}</div>
+    <div class="card"><div class="rqhead-t"><div><small>${rq.kind === 'specific' ? 'سيارة محددة' : 'أرخص سعر'}</small><b>${esc(kindName(rq))}</b></div>${locked ? chip('paused', 'مقفل مؤقتًا') : chip(st === 'booked' && s !== 'booked' ? 'closed' : st)}</div>
     ${rows([['المدينة', esc(cityName(rq.cityId))], ['المكان', esc(areaLabel(rq.cityId, rq.areaId, rq.district))], ['الاستلام', fDT(rq.pickupAt)], ['الإرجاع', fDT(rq.returnAt)], ['المدة', durTxt(rq.pickupAt, rq.returnAt)], ['العميل', esc(cu ? cu.name : '—')]])}
     <p class="hint">ما تشوف عروض المكاتب الثانية، والعميل يشوف رقم مكتبك والحي وتقييمك قبل الدفع، واسمك ورقمك بعد الدفع. جوال العميل يظهر لك بعد الدفع.</p></div>
     ${trustCard(rq.customerId, 'صاحب الطلب')}
@@ -3649,13 +3650,13 @@ VIEW['o.send'] = p => {
   const calc = (i, daily) => offerCalc(num(daily), days);
   return shell({ title: 'إرسال عرض', body: `
     <div class="card slim"><small>طلب ${rq.no} · ${esc(areaLabel(rq.cityId, rq.areaId, rq.district))}</small><b>${esc(kindName(rq))}</b><span class="muted">${fDT(rq.pickupAt)} ← ${fDT(rq.returnAt)} · ${plural(days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}</span></div>
-    ${!hasSpec ? `<div class="note bad">${ic('info', 18)}<span>هذا الموديل وسنة الصنع لم يعودا ضمن أنواع سياراتك.</span></div>` : ''}
-    <p class="muted small">اكتب سعر اليوم، والتطبيق يحسب الإجمالي للمدة كاملة (${plural(days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}). السعر نهائي بنوع التأمين المحدد، وتقدر تعرض حتى ${nCars(c.maxCars)}.</p>
+    ${!hasSpec ? `<div class="note bad">${ic('info', 18)}<span>هذا الموديل وسنة الصنع لم يعودا ضمن سياراتك.</span></div>` : ''}
+    <p class="muted small">اكتب السعر اليومي، والتطبيق يحسب الإجمالي للمدة كاملة (${plural(days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}). السعر نهائي بنوع التأمين المحدد، وتقدر تعرض حتى ${nCars(c.maxCars)}.</p>
     ${cars.map((x, i) => `<div class="card ocar-ed">
       <div class="rqhead-t"><b>السيارة ${i + 1}</b>${cars.length > 1 ? `<button class="iconbtn sm" data-act="rmCar" data-k="${K}" data-i="${i}" aria-label="حذف السيارة">${ic('x', 18)}</button>` : ''}</div>
-      ${rq.kind === 'specific' ? `<div class="picked">${carArt(rq.modelId, 'xs')}<b>${esc(carName(rq.modelId, rq.year))}</b></div>` : fld('الموديل والسنة', opts.length ? sel(`${K}.cars.${i}.my`, opts, { ph: 'اختر من أنواع سياراتي' }) : `<p class="muted small">لا توجد أنواع مسجلة. <button class="link" data-act="go" data-r="o.types">أضف أنواع سياراتك</button></p>`)}
+      ${rq.kind === 'specific' ? `<div class="picked">${carArt(rq.modelId, 'xs')}<b>${esc(carName(rq.modelId, rq.year))}</b></div>` : fld('الموديل والسنة', opts.length ? sel(`${K}.cars.${i}.my`, opts, { ph: 'اختر من سياراتي' }) : `<p class="muted small">لا توجد أنواع مسجلة. <button class="link" data-act="go" data-r="o.types">أضف سياراتك</button></p>`)}
       <div class="field"><label>نوع التأمين</label><div class="seg">${[['full', 'شامل'], ['third', 'ضد الغير']].map(([k, l]) => `<button class="${(x.ins || 'full') === k ? 'on' : ''}" data-act="setf" data-k="${K}.cars.${i}.ins" data-v="${k}">${l}</button>`).join('')}</div></div>
-      <div class="field"><div class="lbl-row"><label for="f-${(K + '.cars.' + i + '.daily').replace(/\./g, '-')}">سعر اليوم (ريال)</label>${aiOn() ? `<button class="aibs" data-act="aiPrice" data-r="${rq.id}" data-i="${i}"><span>${ic('ai', 14)}</span><span>سعّر لي</span></button>` : ''}</div>${inp(`${K}.cars.${i}.daily`, { mode: 'decimal', ph: 'مثال: 150', attrs: `data-live="dep" data-i="${i}" data-days="${days}" dir="ltr"` })}</div>
+      <div class="field"><div class="lbl-row"><label for="f-${(K + '.cars.' + i + '.daily').replace(/\./g, '-')}">السعر اليومي (ريال)</label>${aiOn() ? `<button class="aibs" data-act="aiPrice" data-r="${rq.id}" data-i="${i}"><span>${ic('ai', 14)}</span><span>سعّر لي</span></button>` : ''}</div>${inp(`${K}.cars.${i}.daily`, { mode: 'decimal', ph: 'مثال: 150', attrs: `data-live="dep" data-i="${i}" data-days="${days}" dir="ltr"` })}</div>
       ${mkHint(rq, o, x, days)}${D(`${K}.why.${i}`) ? `<p class="why">${ic('ai', 16)}<span>${esc(D(`${K}.why.${i}`))}</span></p>` : ''}
       <p class="calc" id="calc-${i}">${calc(i, x.daily)}</p>
     </div>`).join('')}
@@ -3668,10 +3669,10 @@ VIEW['o.send'] = p => {
 function mkHint(rq, o, x, days) {
   const [mid, yr] = String(x.my || '').split('|'); if (!mid) return '';
   const ms = marketStats(mid, +yr, rq.cityId, o.id); if (!ms) return '';
-  return `<p class="mk">${ic('trend', 16)}<span>سعر السوق لليوم: <b>${ms.low}–${ms.high}</b> ريال${ms.won ? ` · العروض الفائزة حوالي <b>${ms.won}</b>` : ''}</span></p>`;
+  return `<p class="mk">${ic('trend', 16)}<span>مؤشر الأسعار: <b>${ms.low}–${ms.high}</b> ريال${ms.won ? ` · العروض الفائزة حوالي <b>${ms.won}</b>` : ''}</span></p>`;
 }
 function offerCalc(daily, days) {
-  const c = cfg(); if (!(daily > 0)) return `اكتب سعر اليوم ويظهر لك الإجمالي والمقدم والمتبقي`;
+  const c = cfg(); if (!(daily > 0)) return `اكتب السعر اليومي ويظهر لك الإجمالي والمقدم والمتبقي`;
   const total = r2(daily * days), dep = depositFor(total);
   return `الإجمالي (${plural(days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}): <b>${money(total)}</b> · المقدم (${c.pct}%${+c.minDep ? `، بحد أدنى ${money(c.minDep)}` : ''}) <b>${money(dep)}</b> · المتبقي لك <b>${money(r2(total - dep))}</b>`;
 }
@@ -3723,7 +3724,7 @@ function reasonSheet(title, intro, list, k, okAct, id, okLabel) {
   return `<h3>${title}</h3><p class="muted">${intro}</p><div class="radios" role="radiogroup">${list.map(([c, l]) => `<button role="radio" aria-checked="${v === c}" class="${v === c ? 'on' : ''}" data-act="pickReason" data-k="${k}" data-v="${c}" data-sheet="${okAct}" data-id="${id}"><span class="dot"></span>${esc(l)}</button>`).join('')}</div>${fld('ملاحظة للإدارة (اختياري)', area(k + '.note', 'ما تظهر للعميل'))}<div class="row2"><button class="btn sec2" data-act="closeSheet">رجوع</button><button class="btn bad" data-act="${okAct}" data-id="${id}"${v ? '' : ' disabled'}>${okLabel}</button></div>`;
 }
 const SHEETS = {
-  declineGo: id => reasonSheet('الاعتذار عن العميل', 'ما فيه أي مبلغ مدفوع، والطلب يرجع مفتوح للعميل يختار عرض ثاني. السبب يبقى بينك وبين المنصة.', OFFICE_CANCEL_REASONS, 'dc2', 'declineGo', id, 'اعتذار'),
+  declineGo: id => reasonSheet('الاعتذار عن الحجز', 'ما فيه أي مبلغ مدفوع، والطلب يرجع مفتوح للعميل يختار عرض ثاني. السبب يبقى بينك وبين المنصة.', OFFICE_CANCEL_REASONS, 'dc2', 'declineGo', id, 'اعتذار'),
   oCancelGo: id => reasonSheet('إلغاء الحجز', 'يرجع للعميل مقدم الحجز كامل، ويوصله إشعار بعبارة عامة. السبب يبقى بينك وبين المنصة، والإلغاء يُحسب في نسبة التزامك.', OFFICE_CANCEL_REASONS, 'oc2', 'oCancelGo', id, 'إلغاء الحجز')
 };
 ACT.pickReason = d => { setD(d.k + '.code', d.v); patchSheet(SHEETS[d.sheet](d.id)); };
@@ -3735,7 +3736,7 @@ VIEW['o.bookings'] = () => {
   const o = me();
   const list = all('bookings').filter(b => b.officeId === o.id).map(b => ({ b, s: bkSt(b) })).sort((a, b) => b.b.pickupAt - a.b.pickupAt);
   const f = D('ob.f', 'booked'), counts = {}; list.forEach(y => { counts[y.s] = (counts[y.s] || 0) + 1; });
-  const opts = [['booked', 'محجوز', counts.booked || 0], ['reported', 'عليه بلاغ', counts.reported || 0], ['completed', 'مكتمل', counts.completed || 0], ['cancelled', 'ملغي', counts.cancelled || 0], ['all', 'الكل', list.length]];
+  const opts = [['booked', 'محجوز', counts.booked || 0], ['reported', 'قيد المراجعة', counts.reported || 0], ['completed', 'مكتمل', counts.completed || 0], ['cancelled', 'ملغي', counts.cancelled || 0], ['all', 'الكل', list.length]];
   const shown = list.filter(y => f === 'all' || y.s === f);
   return shell({ title: 'الحجوزات', backBtn: false, tabs: 'o', body: `${filterChips('ob.f', opts, 'booked')}${shown.length ? shown.map(({ b, s }) => { const cu = userOf(b.customerId); return `<button class="card tap" data-act="go" data-r="o.booking" data-id="${b.id}"><div class="hold-top">${carArt(b.car.modelId, 'sm')}<div class="grow"><b>${esc(cu ? cu.name : '—')}</b><small>${esc(carName(b.car.modelId, b.car.year))}</small></div>${chip(s)}</div>${rows([['رقم الحجز', String(b.no)], ['الاستلام', fDT(b.pickupAt)], ['المتبقي للتحصيل', money(b.car.remaining)]])}</button>`; }).join('') : empty('key', 'لا توجد حجوزات هنا', 'تظهر الحجوزات بعد دفع العميل مقدم الحجز.')}` });
 };
@@ -3780,9 +3781,9 @@ VIEW['o.types'] = () => {
   const o = me(), by = {};
   (o.types || []).forEach(t => { (by[t.modelId] = by[t.modelId] || []).push(+t.year); });
   const ids = Object.keys(by).sort((a, b) => carName(a).localeCompare(carName(b), 'ar'));
-  return shell({ title: 'أنواع سياراتي', body: `
-    <p class="muted small">تصلك طلبات «أرخص سعر» في مدينتك، وطلبات «سيارة معيّنة» للموديلات وسنوات الصنع المسجلة هنا فقط. التعديل يسري على الطلبات الجديدة.</p>
-    ${ids.length ? ids.map(mid => `<div class="card trow">${carArt(mid, 'xs')}<div class="grow"><b>${esc(carName(mid))}</b><div class="ychips">${by[mid].sort((a, b) => b - a).map(y => `<span class="ychip">${y}<button data-act="rmType" data-m="${mid}" data-y="${y}" aria-label="حذف ${y}">${ic('x', 14)}</button></span>`).join('')}</div></div></div>`).join('') : empty('car', 'لم تسجل أنواعًا بعد', 'اختر من القائمة الموحدة الموديلات وسنوات الصنع التي يملكها مكتبك.')}
+  return shell({ title: 'سياراتي', body: `
+    <p class="muted small">تصلك طلبات «أرخص سعر» في مدينتك، وطلبات «سيارة محددة» للموديلات وسنوات الصنع المسجلة هنا فقط. التعديل يسري على الطلبات الجديدة.</p>
+    ${ids.length ? ids.map(mid => `<div class="card trow">${carArt(mid, 'xs')}<div class="grow"><b>${esc(carName(mid))}</b><div class="ychips">${by[mid].sort((a, b) => b - a).map(y => `<span class="ychip">${y}<button data-act="rmType" data-m="${mid}" data-y="${y}" aria-label="حذف ${y}">${ic('x', 14)}</button></span>`).join('')}</div></div></div>`).join('') : empty('car', 'لم تسجل أنواعًا بعد', 'اختر من دليل السيارات الموديلات وسنوات الصنع التي يملكها مكتبك.')}
     <p class="hint">موديل غير موجود في القائمة؟ تواصل مع الإدارة من <button class="link" data-act="static" data-k="contact">اتصل بنا</button> لإضافته.</p>`,
     foot: `<button class="btn" data-act="go" data-r="o.addType">${ic('plus', 18)} إضافة نوع</button>` });
 };
@@ -3790,7 +3791,7 @@ ACT.rmType = d => { const o = me(); patch('users', o.id, { types: (o.types || []
 VIEW['o.addType'] = () => {
   const bs = all('brands').filter(b => b.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0)), ms = activeModels();
   const list = bs.map(b => { const mm = ms.filter(m => m.brandId === b.id); if (!mm.length) return ''; return `<h3 class="grp mrow" data-q="${esc(b.name + ' ' + mm.map(m => m.name).join(' '))}">${esc(b.name)}</h3>${mm.map(m => `<button class="mrow" data-act="typeYears" data-id="${m.id}" data-q="${esc(b.name + ' ' + m.name)}">${carArt(m.id, 'sm')}<span class="grow"><b>${esc(m.name)}</b><small>${esc(b.name)}</small></span>${ic('plus', 18)}</button>`).join('')}`; }).join('');
-  return shell({ title: 'إضافة نوع', body: `<div class="searchbox">${ic('search', 18)}<input class="in" type="search" placeholder="ابحث في القائمة الموحدة" data-filter=".mrow" aria-label="بحث"></div><div class="mlist">${list}</div>` });
+  return shell({ title: 'إضافة نوع', body: `<div class="searchbox">${ic('search', 18)}<input class="in" type="search" placeholder="ابحث في دليل السيارات" data-filter=".mrow" aria-label="بحث"></div><div class="mlist">${list}</div>` });
 };
 ACT.typeYears = d => {
   const o = me(), m = model(d.id), have = (o.types || []).filter(t => t.modelId === m.id).map(t => +t.year);
@@ -3815,7 +3816,7 @@ VIEW['o.account'] = () => {
       <h3 class="h3">${ic('clock', 18)} أوقات تأكيد الحجوزات</h3><label class="chk"><input type="checkbox" data-k="oa.h24" data-re="1"${D('oa.h24') ? ' checked' : ''}><span>أأكد على مدار الساعة</span></label>${D('oa.h24') ? '' : `<div class="g2">${fld('من', sel('oa.hf', hrs))}${fld('إلى', sel('oa.ht', hrs))}</div>`}<p class="hint">تستقبل الطلبات وترسل العروض في أي وقت. خارج هذي الأوقات العميل ما يقدر يختار سيارتك، عشان ما تفوتك مهلة التأكيد (${cfg().confirmMins} دقايق).</p>
       <button class="btn sec2 sm" data-act="saveOfficeAcc">حفظ</button></div>
     <h3 class="h3">المستندات</h3>${docImgs([['السجل التجاري', (o.cr || {}).file], ['الترخيص', (o.lic || {}).file]])}
-    <div class="menu"><button data-act="go" data-r="o.types"><span>${ic('car', 20)} أنواع سياراتي</span><span class="muted">${(o.types || []).length} ${ic('chev', 18)}</span></button>${cityAreas(o.cityId).length ? `<button data-act="go" data-r="o.areas"><span>${ic('route', 20)} مناطق الخدمة</span><span class="muted">${officeCover(o).size} ${ic('chev', 18)}</span></button>` : ''}<button data-act="go" data-r="o.reviews"><span>${ic('star', 20)} تقييمات مكتبي</span><span class="muted">${officeRating(o.id).n} ${ic('chev', 18)}</span></button>${aiOn() ? `<button data-act="go" data-r="chat"><span>${ic('chat', 20)} مساعد ${esc(cfg().appName)}</span>${ic('chev', 18)}</button>` : ''}</div>
+    <div class="menu"><button data-act="go" data-r="o.types"><span>${ic('car', 20)} سياراتي</span><span class="muted">${(o.types || []).length} ${ic('chev', 18)}</span></button>${cityAreas(o.cityId).length ? `<button data-act="go" data-r="o.areas"><span>${ic('route', 20)} مناطق الخدمة</span><span class="muted">${officeCover(o).size} ${ic('chev', 18)}</span></button>` : ''}<button data-act="go" data-r="o.reviews"><span>${ic('star', 20)} تقييمات مكتبي</span><span class="muted">${officeRating(o.id).n} ${ic('chev', 18)}</span></button>${aiOn() ? `<button data-act="go" data-r="chat"><span>${ic('chat', 20)} مساعد ${esc(cfg().appName)}</span>${ic('chev', 18)}</button>` : ''}</div>
     ${STATIC_LINKS}
     <div class="menu"><button data-act="logout"><span>${ic('logout', 20)} تسجيل الخروج</span></button><button class="danger" data-act="delAcc"><span>${ic('trash', 20)} حذف الحساب</span></button></div>` });
 };
@@ -3848,7 +3849,7 @@ ACT.saveServes = () => {
 // ----- my reviews -----
 VIEW['o.reviews'] = () => {
   const o = me(), rs = reviewsOf(o.id), r = officeRating(o.id), cnt = [5, 4, 3, 2, 1].map(n => [n, rs.filter(x => x.stars === n).length]);
-  return shell({ title: 'تقييمات مكتبي', body: rs.length ? `<div class="card"><div class="rv-sum"><b>${r.avg.toFixed(1)}</b><div class="rv-bars">${cnt.map(([n, c]) => `<div><span>${n}</span><i style="--w:${Math.round(c / rs.length * 100)}%"></i><span>${c}</span></div>`).join('')}</div></div><p class="hint">التقييم يظهر للعملاء جنب عروضك، والتقييم الأعلى يرفع فرصتك تنكسب.</p></div><div class="revs">${rs.map(x => `${reviewItem(x)}`).join('')}</div>` : empty('star', 'ما فيه تقييمات بعد', 'يقيّمك العملاء بعد انتهاء حجوزاتهم.') });
+  return shell({ title: 'تقييمات مكتبي', body: rs.length ? `<div class="card"><div class="rv-sum"><b>${r.avg.toFixed(1)}</b><div class="rv-bars">${cnt.map(([n, c]) => `<div><span>${n}</span><i style="--w:${Math.round(c / rs.length * 100)}%"></i><span>${c}</span></div>`).join('')}</div></div><p class="hint">التقييم يظهر للعملاء جنب عروضك، والتقييم الأعلى يرفع فرصتك بالفوز بالعروض.</p></div><div class="revs">${rs.map(x => `${reviewItem(x)}`).join('')}</div>` : empty('star', 'ما فيه تقييمات بعد', 'يقيّمك العملاء بعد انتهاء حجوزاتهم.') });
 };
 
 // ===== admin.js — web dashboard =====
@@ -3863,7 +3864,7 @@ const pendingPayouts = () => all('bookings').filter(b => b.payout && b.payout.st
 const isPaidOut = p => { if (p.orphan) return false; const b = get('bookings', p.bookingId); return !!(b && b.payout); };
 const isRefunded = p => { if (p.orphan) return !!(p.refund && p.refund.status === 'done'); const b = get('bookings', p.bookingId); return !!(b && b.refund && b.refund.status === 'done'); };
 const payState = p => { if (p.orphan) return p.refund && p.refund.status === 'done' ? 'refunded' : 'refundPending'; const b = get('bookings', p.bookingId); if (b && b.refund) return b.refund.status === 'done' ? 'refunded' : 'refundPending'; if (b && b.payout) return b.payout.status === 'done' ? 'paidOut' : 'payoutPending'; return 'collected'; };
-const A_MENU = [['a.home', 'home', 'الرئيسية'], ['a.approvals', 'shield', 'طلبات تسجيل المكاتب', () => pendingOffices().length], ['a.offices', 'building', 'المكاتب'], ['a.customers', 'users', 'العملاء'], ['a.catalog', 'car', 'القائمة الموحدة'], ['a.cities', 'pin', 'المدن'], ['a.requests', 'list', 'الطلبات'], ['a.bookings', 'key', 'الحجوزات'], ['a.payments', 'money', 'المدفوعات'], ['a.refunds', 'refund', 'الاستردادات والبلاغات', () => openReports().length + pendingRefunds().length + pendingReviews().length], ['a.broadcast', 'mega', 'الإشعارات العامة'], ['a.reports', 'report', 'التقارير'], ['a.settings', 'gear', 'الإعدادات'], ['a.admins', 'user', 'المشرفون']];
+const A_MENU = [['a.home', 'home', 'الرئيسية'], ['a.approvals', 'shield', 'طلبات تسجيل المكاتب', () => pendingOffices().length], ['a.offices', 'building', 'المكاتب'], ['a.customers', 'users', 'العملاء'], ['a.catalog', 'car', 'دليل السيارات'], ['a.cities', 'pin', 'المدن'], ['a.requests', 'list', 'الطلبات'], ['a.bookings', 'key', 'الحجوزات'], ['a.payments', 'money', 'المدفوعات'], ['a.refunds', 'refund', 'الاستردادات والبلاغات', () => openReports().length + pendingRefunds().length + pendingReviews().length], ['a.broadcast', 'mega', 'الإشعارات العامة'], ['a.reports', 'report', 'التقارير'], ['a.settings', 'gear', 'الإعدادات'], ['a.admins', 'user', 'المشرفون']];
 const A_PARENT = { 'a.office': 'a.offices', 'a.customer': 'a.customers', 'a.request': 'a.requests', 'a.booking': 'a.bookings' };
 function ashell(title, body, actions = '') {
   const a = meAdmin(), cur = A_PARENT[ui.r.n] || ui.r.n;
@@ -3901,7 +3902,7 @@ VIEW['a.home'] = () => {
     ['الحجوزات', bks.filter(b => b.createdAt >= t0).length, 'المدفوعة اليوم', 'a.bookings', 'key'],
     ['مقدمات الحجز المحصلة', money(monthPays.reduce((s, p) => s + p.amount, 0)), 'هذا الشهر بعد الاستردادات ومستحقات المكاتب', 'a.payments', 'money'],
     ['المكاتب بانتظار الاعتماد', pendingOffices().length, 'طلبات التسجيل', 'a.approvals', 'shield', true],
-    ['البلاغات المفتوحة', openReports().length, 'حجوزات «عليه بلاغ»', 'a.refunds', 'flag', true],
+    ['البلاغات المفتوحة', openReports().length, 'حجوزات «قيد المراجعة»', 'a.refunds', 'flag', true],
     ['الاستردادات المعلقة', pendingRefunds().length, 'ترد يدويًا من لوحة بوابة الدفع', 'a.refunds', 'refund', true],
     ['مستحقات المكاتب', pendingPayouts().length, 'إلغاء من العميل أو عدم حضور، تُحوّل للمكتب', 'a.refunds', 'money', true],
     ['مكاتب إلغاؤها مرتفع', flaggedOffices().length, 'أكثر من 15% خلال 30 يوم', 'a.offices', 'building', true]
@@ -4049,7 +4050,7 @@ const BODIES = [['sedan', 'سيدان'], ['hatch', 'هاتشباك'], ['suv', '�
 VIEW['a.catalog'] = () => {
   const bs = all('brands').sort((a, b) => (a.order || 0) - (b.order || 0)), fb = D('cat.b', '');
   const ms = all('models').filter(m => !fb || m.brandId === fb).sort((a, b) => carName(a.id).localeCompare(carName(b.id), 'ar'));
-  return ashell('القائمة الموحدة', `
+  return ashell('دليل السيارات', `
     ${panel('الماركات', `<div class="bchips">${bs.map(b => `<button class="bchip${b.active === false ? ' off' : ''}" data-act="toggleBrand" data-id="${b.id}" title="${b.active === false ? 'موقوفة، اضغط للتفعيل' : 'اضغط للإيقاف'}">${esc(b.name)}<small>${all('models').filter(m => m.brandId === b.id).length}</small></button>`).join('')}</div><div class="addrow">${inp('cat.newBrand', { ph: 'اسم ماركة جديدة' })}<button class="btn sm" data-act="addBrand">${ic('plus', 18)} إضافة</button></div><p class="hint">إيقاف ماركة أو موديل يخفيه من أي اختيار جديد للعميل أو المكتب، دون التأثير على الطلبات والعروض والحجوزات القائمة.</p>`)}
     ${panel('الموديلات', `<div class="filters"><div class="searchbox">${ic('search', 18)}<input class="in" type="search" placeholder="ابحث بالموديل" data-filter="#catT tbody tr"></div>${sel('cat.b', bs.map(b => [b.id, b.name]), { ph: 'كل الماركات', re: 1 })}</div>
       ${table(['الصورة', 'الموديل', 'الفئة', 'سنوات الصنع', 'الحالة', ''], ms.map(m => ({ attrs: `data-q="${esc(carName(m.id))}"`, cells: [carArt(m.id, 'xs'), `<b>${esc(carName(m.id))}</b>`, esc((BODIES.find(b => b[0] === m.body) || [0, '—'])[1]), (m.years || []).slice().sort().join('، '), chip(m.active === false ? 'suspended' : 'active', m.active === false ? 'موقوف' : 'متاح'), `<div class="acts"><button class="btn sec2 sm" data-act="editModel" data-id="${m.id}">${ic('edit', 16)} تعديل</button><button class="btn ghost sm" data-act="toggleModel" data-id="${m.id}">${m.active === false ? 'تفعيل' : 'إيقاف'}</button></div>`] })), { id: 'catT' })}`, `<button class="btn sm" data-act="editModel">${ic('plus', 18)} إضافة موديل</button>`)}`);
@@ -4140,7 +4141,7 @@ VIEW['a.bookings'] = () => {
   const f = D('ab.f', 'all'), list = all('bookings').map(b => ({ b, s: bkSt(b) })).sort((a, b) => b.b.createdAt - a.b.createdAt), cnt = {};
   list.forEach(x => { cnt[x.s] = (cnt[x.s] || 0) + 1; });
   const shown = list.filter(x => f === 'all' || x.s === f);
-  return ashell('الحجوزات', `${filterChips('ab.f', [['all', 'الكل', list.length], ['booked', 'محجوز', cnt.booked || 0], ['reported', 'عليه بلاغ', cnt.reported || 0], ['completed', 'مكتمل', cnt.completed || 0], ['cancelled', 'ملغي', cnt.cancelled || 0]], 'all')}
+  return ashell('الحجوزات', `${filterChips('ab.f', [['all', 'الكل', list.length], ['booked', 'محجوز', cnt.booked || 0], ['reported', 'قيد المراجعة', cnt.reported || 0], ['completed', 'مكتمل', cnt.completed || 0], ['cancelled', 'ملغي', cnt.cancelled || 0]], 'all')}
     ${table(['رقم', 'العميل', 'المكتب', 'السيارة', 'الاستلام', 'السعر', 'مقدم الحجز', 'المتبقي', 'الحالة'], shown.slice(0, 300).map(({ b, s }) => ({ attrs: `class="click" data-act="go" data-r="a.booking" data-id="${b.id}"`, cells: [b.no, nameOf(b.customerId), nameOf(b.officeId), esc(carName(b.car.modelId, b.car.year)), fShortDT(b.pickupAt), N(b.car.price), N(b.car.deposit), N(b.car.remaining), chip(s)] })))}`);
 };
 VIEW['a.booking'] = p => {
@@ -4235,7 +4236,7 @@ VIEW['a.settings'] = () => {
     ${panel('القيم والمهل', `${fld('اسم التطبيق', inp('st.appName'))}<div class="g2">${fld('نسبة العمولة (مقدم الحجز) %', inp('st.pct', { mode: 'decimal', attrs: 'dir="ltr"' }), 'المقترح 10%، وتسري على العروض المرسلة بعد التغيير')}${fld('الحد الأدنى للعمولة (ريال)', inp('st.minDep', { mode: 'decimal', attrs: 'dir="ltr"' }), 'أقل مقدم يدفعه العميل مهما قصرت المدة، 0 = بدون. ما فيه حد أعلى')}${fld('ساعات السماح (ساعة)', inp('st.graceHrs', { mode: 'numeric', attrs: 'dir="ltr"' }), 'إذا زادت المدة عن الأيام الكاملة بهذي الساعات أو أقل ما يُحسب يوم إضافي')}${fld('مدة استقبال العروض (ساعة)', inp('st.offersHrs', { mode: 'numeric', attrs: 'dir="ltr"' }), 'المقترح 24، وما تتجاوز موعد الاستلام')}${fld('أقصى عدد عروض على الطلب', inp('st.maxOffers', { mode: 'numeric', attrs: 'dir="ltr"' }), 'المقترح 10، بعدها يتوقف استقبال العروض')}${fld('عدد السيارات في العرض', inp('st.maxCars', { mode: 'numeric', attrs: 'dir="ltr"' }), 'المقترح حتى 4')}${fld('مهلة تأكيد المكتب (دقيقة)', inp('st.confirmMins', { mode: 'numeric', attrs: 'dir="ltr"' }), 'المقترح 5. إذا ما أكد المكتب يُغلق عرضه')}${fld('مهلة الدفع (دقيقة)', inp('st.payMins', { mode: 'numeric', attrs: 'dir="ltr"' }), 'المقترح 30، من تأكيد المكتب')}</div>${checkbox('st.showOfficeNames', 'إظهار أسماء المكاتب للعميل قبل الدفع')}<p class="hint">مقفل افتراضيًا: العميل يشوف رقم المكتب والحي والتقييم، والاسم والجوال بعد الدفع. يمنع الاتفاق خارج التطبيق.</p>${checkbox('st.demoBots', 'المكاتب التجريبية ترد تلقائيًا بعروض وتأكيدات (لتجربة التطبيق)')}<p class="hint">تغيير الإعدادات يسري على العمليات الجديدة فقط.</p>`)}
     ${panel('النصوص', `${fld('سياسة الإلغاء', area('st.cancelPolicy'))}${fld('شروط المكاتب', area('st.officeTerms'))}${fld('من نحن', area('st.about'))}${fld('الشروط والأحكام', area('st.terms'))}${fld('سياسة الخصوصية', area('st.privacy'))}`)}
     ${panel('بيانات التواصل', `${fld('الجوال', inp('st.phone', { type: 'tel', attrs: 'dir="ltr"' }))}${fld('البريد الإلكتروني', inp('st.email', { type: 'email', attrs: 'dir="ltr"' }))}${fld('واتساب', inp('st.whatsapp', { type: 'tel', attrs: 'dir="ltr"' }))}`)}
-    ${panel('البيانات', `<p class="small">${S.mode === 'cloud' ? 'البيانات محفوظة في قاعدة بيانات التطبيق وتظهر لكل من يفتحه.' : 'وضع محلي: البيانات محفوظة في هذا المتصفح فقط.'}</p><button class="btn sec2 sm" data-act="seedHist">إضافة بيانات تجريبية لشهر</button>`)}
+    ${panel('البيانات', `<p class="small">${S.mode === 'cloud' ? 'البيانات متاحة للمستخدمين وفق صلاحيات حساباتهم.' : 'وضع محلي: البيانات محفوظة في هذا المتصفح فقط.'}</p><button class="btn sec2 sm" data-act="seedHist">إضافة بيانات تجريبية لشهر</button>`)}
   </div><div class="savebar"><button class="btn" data-act="saveSettings">حفظ الإعدادات</button></div>`);
 };
 ACT.saveSettings = () => {
