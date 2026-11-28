@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عادات | ACL</title>
+<meta name="description" content="شركة عادات المحدودة: استشارات السلامة والصحة المهنية، والبيئة والاستدامة، والوقاية والحماية من الحريق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1214; --ink-2:#111b1e; --paper:#f4f1ea;
+  --text:#eef1ef; --muted:#a9b4b1; --line:rgba(255,255,255,.12);
+  --red:#c8202f; --green:#0e8a5f; --amber:#d99a2b; --maroon:#8e1b2e;
+  --green-l:#2fbf87; --amber-l:#f0b44a; --maroon-l:#e0566b;
+  --glass:rgba(255,255,255,.06); --glass-b:rgba(255,255,255,.14);
+  --radius:22px;
+  --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-head:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;
+  --f-lat:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#060a0b}
+body{font-family:var(--f-body);color:var(--text);background:#060a0b;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== Page shell ===== */
+.page{
+  position:relative;overflow:hidden;isolation:isolate;
+  width:min(100%,860px);margin:0 auto 28px;
+  min-height:min(1216px,calc(860px*1.414));
+  padding:64px 56px 88px;
+  background:var(--ink);
+  display:flex;flex-direction:column;
+  border-radius:4px;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+}
+.page::before{ /* blueprint grid */
+  content:"";position:absolute;inset:0;z-index:-2;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);
+}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.bg-icon{position:absolute;z-index:-1;opacity:.06;pointer-events:none;color:#fff}
+
+/* triple stripe bottom (fixed identity) */
+.stripe{position:absolute;inset:auto 0 0 0;height:12px;display:flex}
+.stripe i{flex:1}
+.stripe i:nth-child(1){background:var(--amber)} .stripe i:nth-child(2){background:var(--green)} .stripe i:nth-child(3){background:var(--red)}
+
+/* triple divider */
+.tri{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.tri i{width:46px;height:5px;border-radius:9px}
+.tri i:nth-child(1){background:var(--amber)} .tri i:nth-child(2){background:var(--green)} .tri i:nth-child(3){background:var(--red)}
+.tri.start{justify-content:flex-start}
+
+/* logo mark */
+.mark{font-family:var(--f-lat);font-weight:800;letter-spacing:-.02em;direction:ltr;display:inline-flex;line-height:1}
+.mark .a{color:var(--red)} .mark .c{color:var(--green)} .mark .l{color:var(--amber)}
+.mark-sm{font-size:30px;position:absolute;top:34px;left:44px}
+
+.folio{position:absolute;bottom:30px;left:56px;font-family:var(--f-lat);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted);direction:ltr}
+.folio-logo{position:absolute;bottom:26px;right:56px;height:46px;background:#fff;border-radius:10px;padding:4px 8px}
+.folio-logo img{height:100%;width:auto}
+
+/* type */
+.eyebrow{font-family:var(--f-lat);font-size:12.5px;font-weight:700;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;direction:ltr}
+h1,h2,h3{font-family:var(--f-head);line-height:1.45;font-weight:800}
+.h-page{font-size:clamp(34px,6vw,50px);margin-top:28px}
+.h-page small{display:block;font-family:var(--f-lat);font-size:13px;letter-spacing:.3em;font-weight:700;color:var(--muted);margin-top:6px;direction:ltr;text-align:right}
+.lead{font-size:clamp(18px,2.6vw,21px);font-weight:400;color:#dfe5e3}
+
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid var(--glass-b);border-radius:var(--radius);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.intro{padding:24px 28px;margin:26px 0 30px;border-right:5px solid var(--accent)}
+.intro p{font-size:clamp(18px,2.5vw,20.5px);line-height:1.95}
+
+/* ===== Cover / About ===== */
+.cover{text-align:center;align-items:stretch}
+.cover .mark{font-size:clamp(76px,13vw,112px);justify-content:center}
+.co-ar{font-family:var(--f-head);font-size:clamp(28px,4.6vw,38px);margin-top:16px}
+.co-en{font-family:var(--f-lat);font-weight:700;letter-spacing:.32em;font-size:13.5px;color:var(--muted);margin-top:4px}
+.about{text-align:right;margin-top:34px;padding:30px 32px}
+.about h2{font-size:28px;margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.about h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--glass-b))}
+.about p{font-size:clamp(17.5px,2.45vw,20px);line-height:2.05;color:#e6ebe9;text-align:justify}
+.sec-title{font-size:clamp(30px,5vw,42px);margin-top:40px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;text-align:right}
+.card{
+  --c:var(--amber);--cl:var(--amber-l);
+  position:relative;display:flex;flex-direction:column;padding:22px 18px 18px;border-radius:20px;
+  background:linear-gradient(170deg,color-mix(in srgb,var(--c) 34%,transparent),rgba(255,255,255,.03) 70%);
+  border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
+  overflow:hidden;
+}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.card .tag{font-family:var(--f-lat);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--cl);direction:ltr;text-align:left}
+.card h3{font-size:20px;margin:8px 0 8px;color:#fff;min-height:58px}
+.card p{font-size:16px;line-height:1.85;color:#e1e6e4;flex:1}
+.card .reg{background:#fff;border-radius:12px;height:64px;padding:6px;margin:16px 0 12px;display:flex;align-items:center;justify-content:center}
+.card .reg img{max-height:100%;width:auto}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:600;font-size:15px;padding:10px 12px;border-radius:12px;
+  background:rgba(255,255,255,.08);border:1px solid color-mix(in srgb,var(--c) 70%,#fff 0%);color:#fff;
+  transition:background .2s,transform .2s;
+}
+.btn:hover{background:var(--c);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.card.ohs{--c:var(--amber);--cl:var(--amber-l)}
+.card.env{--c:var(--green);--cl:var(--green-l)}
+.card.fire{--c:var(--maroon);--cl:var(--maroon-l)}
+
+/* ===== Specialty pages ===== */
+.spec{--accent:var(--amber);--accent-l:var(--amber-l)}
+.spec.env{--accent:var(--green);--accent-l:var(--green-l)}
+.spec.fire{--accent:var(--maroon);--accent-l:var(--maroon-l)}
+.spec .h-page{color:var(--accent-l)}
+.spec .kicker{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:6px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 16%,transparent);font-size:14px;font-weight:600;color:#fff;align-self:flex-start}
+.spec .kicker b{font-family:var(--f-lat);letter-spacing:.12em;color:var(--accent-l)}
+
+.scope{padding:28px 28px 10px}
+.scope h2{font-size:26px;margin-bottom:6px;display:flex;align-items:center;gap:14px}
+.scope h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--accent))}
+.svc{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+.svc li{list-style:none;padding:18px 0 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start}
+.svc .ic{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-l);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.svc .ic svg{width:22px;height:22px}
+.svc h3{font-size:18.5px;color:#fff;display:flex;gap:10px;align-items:baseline}
+.svc h3 em{font-style:normal;font-family:var(--f-lat);font-size:14px;font-weight:800;color:var(--accent-l)}
+.svc p{font-size:16.5px;line-height:1.85;color:#cfd7d4}
+
+.strip{margin-top:20px;padding:18px 24px;display:flex;gap:14px;align-items:center;border-right:5px solid var(--accent)}
+.strip svg{flex:none;width:30px;height:30px;color:var(--accent-l)}
+.strip p{font-size:17.5px;font-weight:500}
+.strip b{color:var(--accent-l);font-weight:700}
+
+.cats{margin-top:26px}
+.cats h2{font-size:24px;margin-bottom:14px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cat{padding:18px 16px;border-radius:18px;text-align:center;border:1px solid var(--glass-b);background:rgba(255,255,255,.05);position:relative}
+.cat .lvl{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+.cat .lvl i{width:22px;height:6px;border-radius:9px;background:rgba(255,255,255,.15)}
+.cat .lvl i.on{background:var(--green-l)}
+.cat h4{font-family:var(--f-head);font-size:17px}
+.cat strong{display:block;color:var(--green-l);font-size:16px;margin:2px 0 8px}
+.cat p{font-size:15px;line-height:1.75;color:#d3dbd8}
+.cat-note{margin-top:14px;font-size:15.5px;color:var(--muted);line-height:1.9}
+.cat-note b{color:#e8eeec;font-weight:600}
+
+/* ===== Standards ===== */
+.std-list{display:flex;flex-direction:column;gap:20px;margin-top:34px}
+.std{--c:var(--amber);--cl:var(--amber-l);display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:center;padding:26px 28px;border-right:5px solid var(--c)}
+.std.env{--c:var(--green);--cl:var(--green-l)} .std.fire{--c:var(--maroon);--cl:var(--maroon-l)}
+.std .code{font-family:var(--f-lat);font-weight:800;font-size:clamp(26px,4.4vw,36px);color:var(--cl);direction:ltr;text-align:right;letter-spacing:-.01em}
+.std h3{font-size:21px;margin-top:4px}
+.std .en{font-family:var(--f-lat);font-size:13px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px}
+.std p{font-size:16.5px;color:#d7dedb;margin-top:8px;line-height:1.9}
+.std a.ref{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;color:var(--cl);border-bottom:1px dashed currentColor}
+.badge{aspect-ratio:1;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-lat);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.badge b{font-size:24px;font-weight:800;color:#fff}
+.badge span{font-size:27px;font-weight:800;color:var(--cl);border-top:1px solid var(--glass-b);padding-top:4px;margin-top:4px}
+.badge small{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+.std-note{margin-top:22px;font-size:14.5px;color:var(--muted);text-align:center}
+
+/* ===== Contact ===== */
+.cta{font-family:var(--f-head);font-size:clamp(22px,3.6vw,30px);line-height:1.7;margin-top:46px;font-weight:700}
+.cta span{color:var(--amber-l)}
+.contact{margin-top:36px;padding:10px 30px;text-align:right}
+.contact li{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.contact li:last-child{border:0}
+.contact .ci{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--glass-b)}
+.contact .ci svg{width:22px;height:22px}
+.contact .k{font-weight:700;font-size:19px}
+.contact .v{margin-inline-start:auto;font-size:16px;color:var(--muted);direction:ltr}
+.contact .en{font-family:var(--f-lat);font-size:12px;letter-spacing:.14em;color:var(--muted);display:block;font-weight:600}
+
+/* nav dots (screen only) */
+.nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:10}
+.nav a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transition:.2s}
+.nav a:hover{background:var(--amber);transform:scale(1.3)}
+
+/* ===== Responsive ===== */
+@media (max-width:720px){
+  .page{padding:56px 16px 84px;min-height:auto;margin-bottom:14px;border-radius:0}
+  .mark-sm{top:22px;left:16px;font-size:26px}
+  .cards{grid-template-columns:1fr}
+  .card h3{min-height:0}
+  .svc{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+  .std{grid-template-columns:1fr}
+  .badge{width:130px;order:-1}
+  .scope{padding:22px 18px 6px}
+  .about{padding:24px 20px}
+  .intro{padding:20px 20px}
+  .folio{left:16px} .folio-logo{right:16px}
+  .contact{padding:6px 18px}
+  .nav{display:none}
+}
+@media (max-width:1040px){.nav{display:none}}
+
+/* ===== Print (A4) ===== */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:var(--ink)}
+  .page{width:1000px;height:1414px;min-height:0;margin:0;border-radius:0;box-shadow:none;break-after:page;padding:64px 56px 88px;zoom:.7937}
+  .nav{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .glass{backdrop-filter:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v3l2 1.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l8-8"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h8v10M11 14h10"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10M4 10h7M4 15h5"/><circle cx="16" cy="15" r="3.5"/><path d="M18.6 17.6L21 20"/></symbol>
+    <symbol id="i-helmet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17v-3a7 7 0 0114 0v3"/><path d="M10 7.5V5h4v2.5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.8-7-6.6 0-3.4 2.4-5.6 4-8.4.6 2 1.8 3 3 3.4C12 6.6 13.2 4.6 15 3c.4 3.4 4 6 4 11.2 0 3.9-3 6.8-7 6.8z"/><path d="M12 21c-1.7 0-3-1.3-3-3 0-1.6 1.4-2.6 2.2-4 .8 1 1.6 1.5 2.4 1.6.4.8.4 1.4.4 2.2 0 1.8-.9 3.2-2 3.2z"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><path d="M4 12h11M9 7l-5 5 5 5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2L9 9.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="الصفحات">
+  <a href="#about" title="من نحن"></a><a href="#ohs" title="السلامة والصحة المهنية"></a><a href="#env" title="البيئة والاستدامة"></a><a href="#fire" title="الوقاية والحماية من الحريق"></a><a href="#standards" title="المعايير الدولية"></a><a href="#contact" title="تواصل معنا"></a>
+</nav>
+
+<!-- ================= 01 ABOUT ================= -->
+<section class="page cover" id="about">
+  <span class="glow" style="width:420px;height:420px;background:var(--red);top:-160px;right:-140px;opacity:.35"></span>
+  <span class="glow" style="width:420px;height:420px;background:var(--green);top:30%;left:-200px;opacity:.3"></span>
+  <span class="glow" style="width:460px;height:460px;background:var(--amber);bottom:-200px;right:10%;opacity:.28"></span>
+
+  <div class="mark"><span class="a">A</span><span class="c">C</span><span class="l">L</span></div>
+  <h1 class="co-ar">شركة عادات المحدودة</h1>
+  <div class="co-en">ADAT COMPANY LIMITED</div>
+  <div class="tri"><i></i><i></i><i></i></div>
+
+  <div class="glass about">
+    <h2>من نحن</h2>
+    <p>شركة استشارية متخصصة تُعين المنشآت على تحويل الاشتراطات النظامية إلى ممارسة تشغيلية راسخة في السلامة والصحة المهنية والبيئة والوقاية من الحريق. ننطلق من فهم سعودي أصيل للأنظمة الوطنية، ومعرفة واسعة بالمعايير الدولية، وخبرة ميدانية يقدمها فريق من الخبراء والاستشاريين والمختصين الفنيين. ومن المصانع ومنشآت النفط والغاز والطاقة إلى المشاريع الإنشائية ومرافق النقل والبنية التحتية والمنشآت التجارية والخدمية، نقيّم الجاهزية، ونسد الفجوات، ونرافق عملاءنا في استيفاء المتطلبات وإصدار التراخيص والتصاريح وتجديدها، عبر ثلاثة تخصصات متكاملة.</p>
+  </div>
+
+  <h2 class="sec-title">تخصصاتنا الاستشارية</h2>
+  <div class="tri"><i></i><i></i><i></i></div>
+
+  <div class="cards">
+    <article class="card ohs">
+      <div class="tag">01 / OHS</div>
+      <h3>السلامة والصحة المهنية</h3>
+      <p>تقييم المخاطر، وبناء أنظمة الإدارة، والتدقيق على الامتثال، وتأهيل المنشأة للزيارات التفتيشية.</p>
+      <div class="reg"><img src="assets/ncosh.png" alt="المجلس الوطني للسلامة والصحة المهنية"></div>
+      <a class="btn" href="#ohs">تفاصيل الاستشارات<svg><use href="#i-arrow"/></svg></a>
+    </article>
+    <article class="card env">
+      <div class="tag">02 / ENV</div>
+      <h3>البيئة والاستدامة</h3>
+      <p>دراسات تقييم الأثر البيئي، والتدقيق البيئي، وإصدار التصاريح الإنشائية والتشغيلية وتجديدها.</p>
+      <div class="reg"><img src="assets/ncec.png" alt="المركز الوطني للرقابة على الالتزام البيئي"></div>
+      <a class="btn" href="#env">تفاصيل الاستشارات<svg><use href="#i-arrow"/></svg></a>
+    </article>
+    <article class="card fire">
+      <div class="tag">03 / FIRE</div>
+      <h3>الوقاية والحماية من الحريق</h3>
+      <p>تصميم المخططات الهندسية ومراجعتها، والإشراف والاستلام، واستيفاء متطلبات ترخيص السلامة.</p>
+      <div class="reg"><img src="assets/cd.png" alt="المديرية العامة للدفاع المدني"></div>
+      <a class="btn" href="#fire">تفاصيل الاستشارات<svg><use href="#i-arrow"/></svg></a>
+    </article>
+  </div>
+  <div class="stripe"><i></i><i></i><i></i></div>
+</section>
+
+<!-- ================= 02 OHS ================= -->
+<section class="page spec" id="ohs">
+  <span class="glow" style="width:520px;height:520px;background:var(--amber);top:-200px;left:-160px;opacity:.32"></span>
+  <svg class="bg-icon" style="width:520px;height:520px;bottom:-60px;left:-80px"><use href="#i-helmet"/></svg>
+  <div class="mark mark-sm"><span class="a">A</span><span class="c">C</span><span class="l">L</span></div>
+
+  <h1 class="h-page">استشارات السلامة<br>والصحة المهنية<small>OCCUPATIONAL HEALTH &amp; SAFETY</small></h1>
+  <div class="tri start"><i></i><i></i><i></i></div>
+
+  <div class="glass intro"><p>نُمكّن المنشآت من بناء منظومة سلامة وصحة مهنية قابلة للقياس، تحمي العاملين والأصول، وتؤهلها لاستيفاء المتطلبات النظامية واجتياز الزيارات التفتيشية.</p></div>
+
+  <div class="glass scope">
+    <h2>نطاق الخدمات الاستشارية</h2>
+    <ul class="svc">
+      <li><span class="ic"><svg><use href="#i-search"/></svg></span><h3><em>01</em>الدراسات وتقييم المخاطر</h3><p>دراسة الوضع الراهن، وتحديد المخاطر المهنية وتقييمها، ودراسة أثر السلامة والصحة المهنية.</p></li>
+      <li><span class="ic"><svg><use href="#i-layers"/></svg></span><h3><em>02</em>أنظمة الإدارة والإجراءات</h3><p>بناء نظم إدارة السلامة والصحة المهنية، وتطوير السياسات وإجراءات العمل الآمن.</p></li>
+      <li><span class="ic"><svg><use href="#i-check"/></svg></span><h3><em>03</em>التدقيق والامتثال</h3><p>التدقيق على نظم الإدارة ومتطلبات الامتثال، وتحديد الفجوات وخطط المعالجة.</p></li>
+      <li><span class="ic"><svg><use href="#i-alert"/></svg></span><h3><em>04</em>التحقيق في الحوادث</h3><p>التحقيق في الحوادث وإصابات العمل والأمراض المهنية، وتحليل أسبابها الجذرية لمنع تكرارها.</p></li>
+      <li><span class="ic"><svg><use href="#i-chart"/></svg></span><h3><em>05</em>قياس الأداء والتطوير التنظيمي</h3><p>بناء الأهداف ومؤشرات الأداء، وتقديم الحلول التنظيمية وتحديد المسؤوليات.</p></li>
+      <li><span class="ic"><svg><use href="#i-users"/></svg></span><h3><em>06</em>الاحتياجات التدريبية</h3><p>تحليل الاحتياجات التدريبية، وتحديد متطلبات التأهيل المهني للعاملين.</p></li>
+    </ul>
+  </div>
+
+  <div class="glass strip"><svg><use href="#i-key"/></svg><p><b>جاهزية الامتثال:</b> إعداد الوثائق والسجلات، وتقييم جاهزية المنشأة للزيارات التفتيشية.</p></div>
+
+  <div class="folio">ACL / 02</div>
+  <div class="folio-logo"><img src="assets/ncosh.png" alt="المجلس الوطني للسلامة والصحة المهنية"></div>
+  <div class="stripe"><i></i><i></i><i></i></div>
+</section>
+
+<!-- ================= 03 ENV ================= -->
+<section class="page spec env" id="env">
+  <span class="glow" style="width:520px;height:520px;background:var(--green);top:-200px;left:-160px;opacity:.35"></span>
+  <svg class="bg-icon" style="width:520px;height:520px;bottom:-40px;left:-90px"><use href="#i-leaf"/></svg>
+  <div class="mark mark-sm"><span class="a">A</span><span class="c">C</span><span class="l">L</span></div>
+
+  <h1 class="h-page">استشارات البيئة<br>والاستدامة<small>ENVIRONMENT &amp; SUSTAINABILITY</small></h1>
+  <div class="tri start"><i></i><i></i><i></i></div>
+
+  <div class="glass intro"><p>ندعم المنشآت في إصدار التصاريح البيئية الإنشائية والتشغيلية وتجديدها وتعديلها، ونرسّخ التزامها البيئي، ونرفع كفاءة أدائها البيئي وفق الاشتراطات النظامية.</p></div>
+
+  <div class="glass scope">
+    <h2>نطاق الخدمات الاستشارية</h2>
+    <ul class="svc">
+      <li><span class="ic"><svg><use href="#i-doc"/></svg></span><h3><em>01</em>دراسات تقييم الأثر البيئي</h3><p>استمارة التصنيف البيئي، وتقرير النطاق، ودراسات تقييم الأثر البيئي حسب فئة النشاط.</p></li>
+      <li><span class="ic"><svg><use href="#i-check"/></svg></span><h3><em>02</em>التدقيق والالتزام البيئي</h3><p>دراسات التدقيق البيئي لتجديد التصاريح، وتقييم الالتزام بالاشتراطات وإعداد الخطط التصحيحية.</p></li>
+      <li><span class="ic"><svg><use href="#i-layers"/></svg></span><h3><em>03</em>خطط الإدارة البيئية</h3><p>إعداد خطط الإدارة البيئية ومتابعة تطبيقها خلال مرحلتي الإنشاء والتشغيل.</p></li>
+      <li><span class="ic"><svg><use href="#i-pulse"/></svg></span><h3><em>04</em>التقارير والمراقبة الذاتية</h3><p>إعداد تقارير المراقبة الذاتية والتقارير البيئية الدورية المطلوبة نظامًا.</p></li>
+      <li><span class="ic"><svg><use href="#i-leaf"/></svg></span><h3><em>05</em>إعادة التأهيل البيئي</h3><p>إعداد خطط إعادة تأهيل المواقع المتدهورة بيئيًا ومتابعة تنفيذها.</p></li>
+      <li><span class="ic"><svg><use href="#i-recycle"/></svg></span><h3><em>06</em>الاستدامة والأداء البيئي</h3><p>برامج كفاءة الموارد وخفض الانبعاثات وإدارة النفايات وتحسين الأداء البيئي.</p></li>
+    </ul>
+  </div>
+
+  <div class="cats">
+    <h2>تصنيف الأنشطة ومتطلبات التصاريح</h2>
+    <div class="cat-grid">
+      <div class="cat"><div class="lvl"><i class="on"></i><i></i><i></i></div><h4>الفئة الأولى</h4><strong>تأثير منخفض</strong><p>خطة الإدارة البيئية، وخطة إعادة التأهيل عند الاقتضاء.</p></div>
+      <div class="cat"><div class="lvl"><i class="on"></i><i class="on"></i><i></i></div><h4>الفئة الثانية</h4><strong>تأثير متوسط</strong><p>دراسة تقييم الأثر البيئي للفئة الثانية.</p></div>
+      <div class="cat"><div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></div><h4>الفئة الثالثة</h4><strong>تأثير مرتفع</strong><p>تقرير النطاق، ودراسة تقييم الأثر البيئي للفئة الثالثة.</p></div>
+    </div>
+    <p class="cat-note">يسبق <b>التصريحُ الإنشائي</b> أعمالَ الإنشاء، و<b>التشغيلي</b> بدءَ التشغيل، ويتطلب تجديد التصريح التشغيلي للفئتين الثانية والثالثة دراسة تدقيق بيئي.</p>
+  </div>
+
+  <div class="folio">ACL / 03</div>
+  <div class="folio-logo"><img src="assets/ncec.png" alt="المركز الوطني للرقابة على الالتزام البيئي"></div>
+  <div class="stripe"><i></i><i></i><i></i></div>
+</section>
+
+<!-- ================= 04 FIRE ================= -->
+<section class="page spec fire" id="fire">
+  <span class="glow" style="width:540px;height:540px;background:var(--maroon);top:-200px;left:-160px;opacity:.5"></span>
+  <span class="glow" style="width:320px;height:320px;background:var(--red);bottom:-120px;right:-80px;opacity:.25"></span>
+  <svg class="bg-icon" style="width:520px;height:520px;bottom:-40px;left:-90px"><use href="#i-flame"/></svg>
+  <div class="mark mark-sm"><span class="a">A</span><span class="c">C</span><span class="l">L</span></div>
+
+  <h1 class="h-page">استشارات الوقاية<br>والحماية من الحريق<small>FIRE PREVENTION &amp; PROTECTION</small></h1>
+  <div class="tri start"><i></i><i></i><i></i></div>
+
+  <div class="glass intro"><p>نحمي الأرواح والممتلكات بحلول هندسية مطابقة لكود البناء السعودي واشتراطات الوقاية من الحريق، ونؤهل المنشآت لاستيفاء المتطلبات الهندسية والفنية اللازمة لإصدار ترخيص السلامة وتجديده.</p></div>
+
+  <div class="glass scope">
+    <h2>نطاق الخدمات الاستشارية</h2>
+    <ul class="svc">
+      <li><span class="ic"><svg><use href="#i-blueprint"/></svg></span><h3><em>01</em>تصميم المخططات الهندسية</h3><p>تصميم مخططات أنظمة الوقاية والحماية من الحريق وفق كود البناء السعودي SBC 801.</p></li>
+      <li><span class="ic"><svg><use href="#i-review"/></svg></span><h3><em>02</em>مراجعة المخططات وتدقيقها</h3><p>تدقيق المخططات الهندسية ومراجعتها واعتمادها وفق الكود والاشتراطات.</p></li>
+      <li><span class="ic"><svg><use href="#i-helmet"/></svg></span><h3><em>03</em>الإشراف الهندسي</h3><p>الإشراف على تنفيذ الأنظمة بواسطة الشركات المعتمدة ووفق المخططات المعتمدة.</p></li>
+      <li><span class="ic"><svg><use href="#i-check"/></svg></span><h3><em>04</em>الاستلام الهندسي</h3><p>استلام أنظمة الوقاية والحماية من الحريق في المشاريع المنفذة والتحقق من جاهزيتها.</p></li>
+      <li><span class="ic"><svg><use href="#i-alert"/></svg></span><h3><em>05</em>تقييم المخاطر وتقارير الجاهزية</h3><p>تحليل مخاطر الحريق وتقييمها، وإعداد التقارير الفنية لجاهزية أنظمة المباني القائمة.</p></li>
+      <li><span class="ic"><svg><use href="#i-exit"/></svg></span><h3><em>06</em>خطط الإخلاء والطوارئ</h3><p>إعداد خطط الإخلاء والاستجابة للطوارئ في المنشآت العامة والخاصة.</p></li>
+    </ul>
+  </div>
+
+  <div class="glass strip"><svg><use href="#i-key"/></svg><p><b>ترخيص السلامة:</b> مراجعة جاهزية المنشأة واستكمال متطلبات الإصدار والتجديد.</p></div>
+
+  <div class="folio">ACL / 04</div>
+  <div class="folio-logo"><img src="assets/cd.png" alt="المديرية العامة للدفاع المدني"></div>
+  <div class="stripe"><i></i><i></i><i></i></div>
+</section>
+
+<!-- ================= 05 STANDARDS ================= -->
+<section class="page" id="standards">
+  <span class="glow" style="width:380px;height:380px;background:var(--amber);top:-120px;right:-120px;opacity:.25"></span>
+  <span class="glow" style="width:380px;height:380px;background:var(--green);top:40%;left:-180px;opacity:.22"></span>
+  <span class="glow" style="width:380px;height:380px;background:var(--maroon);bottom:-140px;right:20%;opacity:.35"></span>
+  <svg class="bg-icon" style="width:560px;height:560px;top:120px;left:-120px"><use href="#i-globe"/></svg>
+  <div class="mark mark-sm"><span class="a">A</span><span class="c">C</span><span class="l">L</span></div>
+
+  <h1 class="h-page" style="text-align:center">المعايير الدولية<small style="text-align:center">INTERNATIONAL STANDARDS</small></h1>
+  <div class="tri"><i></i><i></i><i></i></div>
+
+  <div class="std-list">
+    <article class="glass std">
+      <div>
+        <div class="code">ISO 45001:2018</div>
+        <h3>أنظمة إدارة السلامة والصحة المهنية</h3>
+        <div class="en">Occupational health and safety management systems</div>
+        <p>إطار دولي لإدارة المخاطر المهنية ومنع الإصابات والأمراض، نستند إليه في بناء أنظمة الإدارة والتدقيق عليها.</p>
+        <a class="ref" href="https://www.iso.org/standard/63787.html" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-link"/></svg>المرجع الرسمي للمعيار</a>
+      </div>
+      <div class="badge"><b>ISO</b><span>45001</span><small>2018</small></div>
+    </article>
+
+    <article class="glass std env">
+      <div>
+        <div class="code">ISO 14001:2026</div>
+        <h3>أنظمة الإدارة البيئية</h3>
+        <div class="en">Environmental management systems</div>
+        <p>إطار دولي لإدارة الجوانب البيئية والالتزامات النظامية، نستند إليه في خطط الإدارة البيئية وبرامج تحسين الأداء.</p>
+        <a class="ref" href="https://www.iso.org/iso-14001-environmental-management.html" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-link"/></svg>المرجع الرسمي للمعيار</a>
+      </div>
+      <div class="badge"><b>ISO</b><span>14001</span><small>2026</small></div>
+    </article>
+
+    <article class="glass std fire">
+      <div>
+        <div class="code">NFPA</div>
+        <h3>أكواد ومعايير الوقاية والحماية من الحريق</h3>
+        <div class="en">National Fire Protection Association</div>
+        <p>أكواد ومعايير دولية للوقاية من الحريق، منها NFPA 101 لسلامة الأرواح، نستعين بها مرجعًا مكمّلًا لكود البناء السعودي.</p>
+        <a class="ref" href="https://www.nfpa.org/101" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-link"/></svg>المرجع الرسمي للمعيار</a>
+      </div>
+      <div class="badge"><b>NFPA</b><span>101</span><small>LIFE SAFETY</small></div>
+    </article>
+  </div>
+  <div class="stripe"><i></i><i></i><i></i></div>
+</section>
+
+<!-- ================= 06 CONTACT ================= -->
+<section class="page cover" id="contact">
+  <span class="glow" style="width:420px;height:420px;background:var(--red);top:-160px;left:-140px;opacity:.32"></span>
+  <span class="glow" style="width:420px;height:420px;background:var(--green);top:45%;right:-200px;opacity:.28"></span>
+  <span class="glow" style="width:460px;height:460px;background:var(--amber);bottom:-220px;left:15%;opacity:.28"></span>
+
+  <div class="mark"><span class="a">A</span><span class="c">C</span><span class="l">L</span></div>
+  <h1 class="co-ar">شركة عادات المحدودة</h1>
+  <div class="co-en">ADAT COMPANY LIMITED</div>
+  <div class="tri"><i></i><i></i><i></i></div>
+
+  <p class="cta">لطلب الخدمات الاستشارية<br><span>والعروض الفنية والمالية</span>، يسعدنا تواصلكم.</p>
+
+  <h2 class="sec-title" style="margin-top:34px">تواصل معنا</h2>
+
+  <ul class="glass contact">
+    <li><span class="ci" style="color:var(--green-l)"><svg><use href="#i-wa"/></svg></span><div><div class="k">واتساب</div><span class="en">WHATSAPP</span></div><span class="v">—</span></li>
+    <li><span class="ci" style="color:var(--amber-l)"><svg><use href="#i-mail"/></svg></span><div><div class="k">البريد الإلكتروني</div><span class="en">EMAIL</span></div><span class="v">—</span></li>
+    <li><span class="ci" style="color:var(--maroon-l)"><svg><use href="#i-globe"/></svg></span><div><div class="k">الموقع الإلكتروني</div><span class="en">WEBSITE</span></div><span class="v">—</span></li>
+    <li><span class="ci" style="color:#fff"><svg><use href="#i-pin"/></svg></span><div><div class="k">الموقع</div><span class="en">LOCATION</span></div><span class="v" style="direction:rtl">الرياض، المملكة العربية السعودية</span></li>
+  </ul>
+  <div class="stripe"><i></i><i></i><i></i></div>
+</section>
+
+</body>
+</html>
