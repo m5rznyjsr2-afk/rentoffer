@@ -1597,7 +1597,7 @@ function reviewLicense(u, ok, reason, expiry) {
   const d = licOf(u); if (!d) return { err: 'العميل ما أضاف رخصة' };
   const c = d.check || {};
   patch('users', u.id, { docs: { license: d.license, check: licCheck(ok ? 'valid' : 'invalid', { by: 'admin', expiry: ok && expiry !== undefined ? expiry : c.expiry, name: c.name, reason: ok ? null : (reason || 'رخصة القيادة غير مقبولة') }), id: null, type: null, at: d.at || T() } });
-  notify(u.id, ok ? 'تم فحص رخصتك' : 'رخصتك تحتاج تحديث', ok ? 'راجعت الإدارة رخصة القيادة ووثّقتها.' : `${reason || 'رخصة القيادة غير مقبولة'}. ارفع صورة جديدة من حسابك.`, { t: 'license' });
+  notify(u.id, ok ? 'تم فحص رخصتك' : 'رخصتك تحتاج تحديث', ok ? 'راجعت الإدارة صورة رخصة القيادة وبياناتها. لا يُعد ذلك تحققًا من أصالة المستند.' : `${reason || 'رخصة القيادة غير مقبولة'}. ارفع صورة جديدة من حسابك.`, { t: 'license' });
   return { ok: true };
 }
 const bookingOfReq = rq => rq.bookingId ? get('bookings', rq.bookingId) : null;
@@ -2277,7 +2277,7 @@ const licChip = u => { const s = LIC_ST[licState(u)]; return `<span class="chip 
 function licLine(u) {
   const st = licState(u), c = (licOf(u) || {}).check || {};
   const exp = c.expiry ? `، تنتهي ${fDate(c.expiry)}` : '';
-  if (st === 'valid') return `${ic('check', 16)}<span>رخصة سارية${exp}. ${c.by === 'admin' ? 'وثّقتها الإدارة' : 'تمت قراءة بيانات الرخصة آليًا'}.</span>`;
+  if (st === 'valid') return `${ic('check', 16)}<span>تاريخ الانتهاء المقروء سارٍ${exp}. ${c.by === 'admin' ? 'راجعت الإدارة بيانات الصورة' : 'تمت قراءة بيانات الرخصة آليًا'}.</span>`;
   if (st === 'review') return `${ic('clock', 16)}<span>بانتظار تحقق الإدارة${exp}.</span>`;
   if (st === 'expired') return `${ic('info', 16)}<span>الرخصة منتهية من ${fDate(c.expiry)}.</span>`;
   if (st === 'invalid') return `${ic('info', 16)}<span>${esc(c.reason || 'الرخصة غير مقبولة')}.</span>`;
@@ -3623,7 +3623,7 @@ VIEW['c.pay'] = p => {
     ${rows([['المدة', durTxt(rq.pickupAt, rq.returnAt)], ['الاستلام', fDT(rq.pickupAt)], ['السعر اليومي', money(dailyOf(car, rq))], ['الإجمالي', money(car.price)], ['مقدم الحجز، يُدفع الآن', `<b>${money(car.deposit)}</b>`, 'hl'], ['المتبقي للمكتب عند الاستلام', money(car.remaining)]])}</div>
     <h3 class="h3">وسيلة الدفع</h3>
     <div class="paym" role="radiogroup">${[['mada', 'مدى', 'card'], ['card', 'بطاقة ائتمانية', 'card'], ['applepay', 'Apple Pay', 'wallet']].map(([k, l, i]) => `<button role="radio" aria-checked="${m === k}" class="${m === k ? 'on' : ''}" data-act="setf" data-k="pay.m" data-v="${k}">${ic(i)}<b>${l}</b></button>`).join('')}</div>
-    <p class="hint">تتم معالجة بيانات بطاقتك عبر بوابة الدفع.</p>
+    <p class="hint">هذه تجربة محاكاة فقط. لا تدخل أي بيانات دفع حقيقية، ولا يُخصم أي مبلغ.</p>
     <div class="card"><h3 class="h3">سياسة الإلغاء</h3><p class="small">${esc(cfg().cancelPolicy)}</p>${checkbox('pay.agree', 'قرأت سياسة الإلغاء وأوافق عليها')}</div>`,
     foot: `<button class="btn" data-act="payNow" data-r="${rq.id}">${ic('card', 18)} ادفع ${money(car.deposit)}</button>` });
 };
@@ -3639,26 +3639,18 @@ function gateway(rqId, m) {
   ui.gw = { rq: rqId, m };
   const head = `<div class="gw-h">${ic(m === 'applepay' ? 'wallet' : 'card')}<b>${m === 'applepay' ? 'Apple Pay' : 'بوابة الدفع'}</b><span class="chip t-mute">تجريبية</span></div><div class="gw-amt"><small>${esc(cfg().appName)} · مقدم الحجز</small><b>${money(car.deposit)}</b></div>`;
   const onClose = () => { const g = ui.gw; if (g) { payFailed(get('requests', g.rq)); ui.gw = null; } };
-  if (m === 'applepay') openSheet(`<div class="gw">${head}<button class="btn ap" data-act="gwPay">${ic('wallet', 18)} ادفع باستخدام Apple Pay</button><button class="btn ghost" data-act="gwCancel">إلغاء</button></div>`, '', { onClose });
-  else openSheet(`<div class="gw">${head}<div class="field"><label for="gwNo">رقم البطاقة${m === 'mada' ? ' (مدى)' : ''}</label><input class="in" id="gwNo" inputmode="numeric" dir="ltr" placeholder="4000 0000 0000 0001" autocomplete="cc-number"></div><div class="g2"><div class="field"><label for="gwExp">تاريخ الانتهاء</label><input class="in" id="gwExp" inputmode="numeric" dir="ltr" placeholder="MM/YY" autocomplete="cc-exp"></div><div class="field"><label for="gwCvv">رمز الأمان</label><input class="in" id="gwCvv" inputmode="numeric" dir="ltr" placeholder="123" maxlength="4" autocomplete="cc-csc"></div></div><p class="hint">للتجربة: أي رقم بطاقة ينجح، والرقم الذي ينتهي بـ 0002 يُرفض.</p><button class="btn" data-act="gwPay">ادفع ${money(car.deposit)}</button><button class="btn ghost" data-act="gwCancel">إلغاء</button></div>`, '', { onClose });
+  openSheet(`<div class="gw">${head}<p class="note">محاكاة الدفع فقط. لن يتم خصم أي مبلغ، ولا تحتاج إلى إدخال بيانات البطاقة.</p><button class="btn" data-act="gwPay" data-result="success">محاكاة دفع ناجح</button><button class="btn sec2" data-act="gwPay" data-result="failure">محاكاة دفع مرفوض</button><button class="btn ghost" data-act="gwCancel">إلغاء</button></div>`, '', { onClose });
 }
 ACT.gwCancel = () => closeSheet();
-ACT.gwPay = async () => {
-  const g = ui.gw; if (!g) return;
-  let fail = false;
-  if (g.m !== 'applepay') {
-    const no = enDigits(($('#gwNo') || {}).value || '').replace(/\D/g, ''), ex = enDigits(($('#gwExp') || {}).value || ''), cv = enDigits(($('#gwCvv') || {}).value || '').replace(/\D/g, '');
-    if (no.length < 12) return toast('اكتب رقم البطاقة', 'bad');
-    if (!/^\s*(0[1-9]|1[0-2])\s*\/?\s*\d{2}\s*$/.test(ex)) return toast('اكتب تاريخ الانتهاء بصيغة MM/YY', 'bad');
-    if (cv.length < 3) return toast('اكتب رمز الأمان', 'bad');
-    fail = /0002$/.test(no);
-  }
-  openSheet(`<div class="gw center"><span class="spin" aria-hidden="true"></span><h3>جارٍ معالجة الدفع…</h3><p class="muted">لا تغلق الصفحة</p></div>`, '', { lock: true });
+ACT.gwPay = async d => {
+  const g = ui.gw; if (!g || !['success', 'failure'].includes(d.result)) return;
+  const fail = d.result === 'failure';
+  openSheet(`<div class="gw center"><span class="spin" aria-hidden="true"></span><h3>جارٍ محاكاة الدفع…</h3><p class="muted">لا تغلق الصفحة</p></div>`, '', { lock: true });
   await sleep(1400);
   const u = me(), rq = get('requests', g.rq);
-  if (fail) { payFailed(rq); openSheet(`<div class="gw center">${ic('x', 40)}<h3>فشل الدفع</h3><p class="muted">رفضت بوابة الدفع العملية. يمكنك إعادة المحاولة قبل انتهاء مهلة الدفع.</p><button class="btn" data-act="gwRetry">إعادة المحاولة</button><button class="btn ghost" data-act="closeSheet">إغلاق</button></div>`); return; }
+  if (fail) { payFailed(rq); openSheet(`<div class="gw center">${ic('x', 40)}<h3>فشل الدفع</h3><p class="muted">تمت محاكاة رفض عملية الدفع. يمكنك إعادة المحاولة قبل انتهاء مهلة الدفع.</p><button class="btn" data-act="gwRetry">إعادة المحاولة</button><button class="btn ghost" data-act="closeSheet">إغلاق</button></div>`); return; }
   const r = paySucceeded(u, rq, g.m); ui.gw = null;
-  if (r.orphan) { openSheet(`<div class="gw center">${ic('info', 40)}<h3>السيارة لم تعد متاحة</h3><p class="muted">تم استلام الدفعة دون اكتمال الحجز. سيُسترد المبلغ كاملًا.</p><button class="btn" data-act="closeSheet">حسنًا</button></div>`); return reset('c.home'); }
+  if (r.orphan) { openSheet(`<div class="gw center">${ic('info', 40)}<h3>السيارة لم تعد متاحة</h3><p class="muted">في المحاكاة، لم يكتمل الحجز وسُجّل استرداد معلق. لم يُخصم مبلغ حقيقي.</p><button class="btn" data-act="closeSheet">حسنًا</button></div>`); return reset('c.home'); }
   closeSheet(); clearD('pay');
   ui.stack = [{ n: 'c.home', p: {} }]; ui.r = { n: 'c.booking', p: { id: r.bookingId, fresh: 1 } }; render(true);
 };
@@ -4304,7 +4296,7 @@ VIEW['a.customer'] = p => {
   return ashell(esc(u.name), `<div class="g-detail">
     ${panel('بيانات العميل', `<div class="chips-row">${u.deleted ? chip('closed', 'محذوف') : chip(u.status === 'suspended' ? 'suspended' : 'active')}</div>${rows([['الجوال', `<span dir="ltr">${esc(u.phone || '—')}</span>`], ['الإيميل', u.email ? `<span dir="ltr">${esc(u.email)}</span>${u.emailVerified ? ' ✓' : ' (غير مفعّل)'}` : '—'], ['تاريخ التسجيل', fShort(u.createdAt)], ['الطلبات', reqs.length], ['الحجوزات', bks.length]])}${u.deleted ? '' : `<button class="btn ${u.status === 'suspended' ? '' : 'bad'}" data-act="toggleUser" data-id="${u.id}">${u.status === 'suspended' ? 'تفعيل العميل' : 'إيقاف العميل'}</button>`}`)}
     ${panel('سجل العميل عند المكاتب', trustCard(u.id, 'كما تشوفه المكاتب'))}
-    ${panel('رخصة القيادة', `<div class="chips-row">${licChip(u)}</div>${licBlock(u)}${licOf(u) && !u.deleted ? `<div class="row2">${licState(u) !== 'invalid' ? `<button class="btn bad" data-act="licRej" data-id="${u.id}">رفض الرخصة</button>` : ''}${licState(u) !== 'valid' ? `<button class="btn" data-act="licOk" data-id="${u.id}">${ic('check', 18)} توثيق الرخصة</button>` : ''}</div>` : ''}`)}
+    ${panel('رخصة القيادة', `<div class="chips-row">${licChip(u)}</div>${licBlock(u)}${licOf(u) && !u.deleted ? `<div class="row2">${licState(u) !== 'invalid' ? `<button class="btn bad" data-act="licRej" data-id="${u.id}">رفض الرخصة</button>` : ''}${licState(u) !== 'valid' ? `<button class="btn" data-act="licOk" data-id="${u.id}">${ic('check', 18)} مراجعة الرخصة</button>` : ''}</div>` : ''}`)}
     ${panel('الطلبات', table(['رقم', 'التاريخ', 'المدينة', 'النوع', 'الحالة'], reqs.map(r => ({ attrs: `class="click" data-act="go" data-r="a.request" data-id="${r.id}"`, cells: [r.no, fShort(r.createdAt), esc(cityName(r.cityId)), esc(kindName(r)), rqChip(r)] }))))}
     ${panel('الحجوزات', table(['رقم', 'المكتب', 'السيارة', 'الاستلام', 'الحالة'], bks.map(b => ({ attrs: `class="click" data-act="go" data-r="a.booking" data-id="${b.id}"`, cells: [b.no, nameOf(b.officeId), esc(carName(b.car.modelId, b.car.year)), fShortDT(b.pickupAt), chip(bkSt(b))] }))))}
   </div>`, backBtn);
@@ -4313,13 +4305,13 @@ VIEW['a.customer'] = p => {
 ACT.licOk = d => {
   const c = (licOf(userOf(d.id)) || {}).check || {};
   setD('lo.exp', c.expiry && c.expiry > T() ? dateIn(c.expiry) : '');
-  openSheet(`<h3>توثيق الرخصة</h3><p class="muted">تأكدت إن الرخصة سارية وباسم العميل؟ يوصله إشعار بالتوثيق.</p>${fld('تاريخ انتهاء الرخصة', inp('lo.exp', { type: 'date', attrs: `min="${dateIn(T())}" dir="ltr"` }), 'من الرخصة نفسها، عشان ما يحجز بعد ما تنتهي')}<div class="row2"><button class="btn sec2" data-act="closeSheet">رجوع</button><button class="btn" data-act="licOkGo" data-id="${d.id}">${ic('check', 18)} توثيق</button></div>`);
+  openSheet(`<h3>مراجعة بيانات الرخصة</h3><p class="muted">راجع وضوح الصورة والاسم وتاريخ الانتهاء. هذه المراجعة ليست تحققًا من أصالة الرخصة.</p>${fld('تاريخ انتهاء الرخصة', inp('lo.exp', { type: 'date', attrs: `min="${dateIn(T())}" dir="ltr"` }), 'من الرخصة نفسها، عشان ما يحجز بعد ما تنتهي')}<div class="row2"><button class="btn sec2" data-act="closeSheet">رجوع</button><button class="btn" data-act="licOkGo" data-id="${d.id}">${ic('check', 18)} اعتماد المراجعة</button></div>`);
 };
 ACT.licOkGo = d => {
   const exp = fromDate(D('lo.exp', ''), true);
   if (!exp) return toast('اكتب تاريخ انتهاء الرخصة', 'bad');
   if (exp < T()) return toast('التاريخ المكتوب منتهي', 'bad');
-  if (res(reviewLicense(userOf(d.id), true, null, exp), 'تم توثيق الرخصة')) { clearD('lo'); closeSheet(); }
+  if (res(reviewLicense(userOf(d.id), true, null, exp), 'تمت مراجعة بيانات الرخصة')) { clearD('lo'); closeSheet(); }
 };
 const LIC_REJ = [['exp', 'الرخصة منتهية'], ['blur', 'الصورة غير واضحة'], ['notlic', 'الصورة ما هي رخصة قيادة'], ['name', 'الرخصة باسم شخص آخر']];
 ACT.licRej = d => openSheet(`<h3>رفض الرخصة</h3><p class="muted">يوصل العميل إشعار بالسبب، وما يقدر يحجز لين يرفع رخصة سارية.</p><div class="radios">${LIC_REJ.map(([k, l]) => `<button class="radio-b" data-act="licRejGo" data-id="${d.id}" data-r="${esc(l)}"><span class="grow">${l}</span>${ic('chev', 18)}</button>`).join('')}</div><button class="btn sec2" data-act="closeSheet">رجوع</button>`);
