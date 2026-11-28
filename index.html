@@ -3555,7 +3555,7 @@ VIEW['c.account'] = () => {
 ACT.saveName = () => { const u = me(), n = (D('ac.name', '') || '').trim(); if (n.length < 3) return toast('اكتب اسمك', 'bad'); patch('users', u.id, { name: n }); toast('تم حفظ الاسم', 'ok'); };
 ACT.delAcc = () => {
   const u = me();
-  confirmBox('حذف الحساب', 'يمكنك طلب حذف حسابك وبياناتك وفق سياسة الخصوصية.', 'حذف الحساب', () => {
+  confirmBox('حذف الحساب', 'يُحذف حسابك وبياناتك وفق سياسة الخصوصية.', 'حذف الحساب', () => {
     const r = u.role === 'office' ? deleteOffice(u) : deleteCustomer(u);
     if (res(r, 'تم حذف الحساب')) { setSession(null); ui.d = {}; reset('welcome'); }
   }, true);
