@@ -2431,11 +2431,12 @@ Object.assign(ACT, {
 // Everything AI shows only where the page can ask Claude (`sample`); voice only where `dictation` exists.
 const AI = { s: null, dict: null, ok: false, see: false, listening: false, target: null };
 async function initAI() {
-  if (!(window.claude && typeof window.claude.use === 'function')) return;
-  try { AI.s = await window.claude.use('sample'); } catch (e) { AI.s = null; }
-  AI.ok = !!AI.s;
-  if (AI.s && typeof AI.s.limits === 'function') { try { const l = await AI.s.limits(); AI.see = !!(l && l.images); } catch (e) { AI.see = false; } }
-  try { AI.dict = await window.claude.use('dictation'); } catch (e) { AI.dict = null; }
+  if (window.claude && typeof window.claude.use === 'function') {
+    try { AI.s = await window.claude.use('sample'); } catch (e) { AI.s = null; }
+    AI.ok = !!AI.s;
+    if (AI.s && typeof AI.s.limits === 'function') { try { const l = await AI.s.limits(); AI.see = !!(l && l.images); } catch (e) { AI.see = false; } }
+    try { AI.dict = await window.claude.use('dictation'); } catch (e) { AI.dict = null; }
+  } else { AI.demo = true; AI.ok = true; AI.see = false; AI.dict = webDictation(); } // public link: demo engine
   if (AI.dict) {
     try {
       AI.dict.onPartial(({ text }) => { const t = AI.target; if (!t) return; const el = $('#' + t.id); if (el) el.value = (t.base + ' ' + text).trim(); });
@@ -2455,11 +2456,224 @@ function aiFail(e) {
   if (c === 'not_granted') { AI.ok = false; changed(); return toast('ما سُمح للتطبيق باستخدام الذكاء الاصطناعي', 'bad'); }
   toast(c === 'rate_limited' ? 'الذكاء الاصطناعي مشغول الحين، جرّب بعد شوي' : 'تعذر الحصول على رد، جرّب مرة ثانية', 'bad');
 }
-async function aiJSON(prompt, tier = 'quick') {
+async function aiJSON(prompt, tier = 'quick', demo = null) {
+  if (AI.demo) { await sleep(600 + Math.random() * 700); try { return demo ? demo() : null; } catch (e) { console.warn(e); return null; } }
   if (!AI.s) return null;
   try { const v = await AI.s.json(prompt, { modelTier: tier }); return v && typeof v === 'object' ? v : null; }
   catch (e) { aiFail(e); return null; }
 }
+// ----- RentOffer AI demo mode: outside Claude (the public link) the same AI features run on a local engine -----
+// It reads the app's own data and calls the same tools as the real assistant, so cards, requests and offers behave the same.
+// Every answer is labelled as a demo. Inside Claude the real model is used and none of this runs.
+const DEMO_AR = s => String(s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْـ]/g, '');
+const dnorm = s => DEMO_AR(enDigits(s)).toLowerCase();
+const dhas = (t, w) => t.includes(DEMO_AR(w).toLowerCase());
+const DEMO_NUM = { 'واحد': 1, 'يومين': 2, 'اثنين': 2, 'ثنين': 2, 'ثلاث': 3, 'ثلاثه': 3, 'اربع': 4, 'اربعه': 4, 'خمس': 5, 'خمسه': 5, 'ست': 6, 'سته': 6, 'سبع': 7, 'سبعه': 7, 'ثمان': 8, 'ثمانيه': 8, 'تسع': 9, 'تسعه': 9, 'عشر': 10, 'عشره': 10 };
+const DEMO_WD = [['الاحد', 0], ['الاثنين', 1], ['الثلاثاء', 2], ['الاربعاء', 3], ['الخميس', 4], ['الجمعه', 5], ['السبت', 6]];
+const DEMO_MON = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+function demoFindModel(t) {
+  let best = null;
+  activeModels().forEach(m => {
+    const b = brand(m.brandId), names = [m.name, b ? b.name + ' ' + m.name : ''].filter(Boolean).map(dnorm);
+    names.forEach(n => { if (n.length >= 2 && t.includes(n) && (!best || n.length > best.len)) best = { m, len: n.length }; });
+  });
+  if (!best) return null;
+  const ym = t.match(/20[2-3]\d/), yrs = (best.m.years || []).map(Number);
+  const y = ym && yrs.includes(+ym[0]) ? +ym[0] : Math.max.apply(null, yrs.length ? yrs : [2025]);
+  return { modelId: best.m.id, year: y };
+}
+// free Saudi Arabic text -> the same request shape the real model returns
+function demoParseRequest(q) {
+  const t = ' ' + dnorm(q).replace(/[،,.!?؟]/g, ' ') + ' ', now = T();
+  let cityId = null, areaId = null, district = null;
+  activeCities().forEach(c => { const n = dnorm(c.name), bare = n.replace(/^ال/, ''); if (t.includes(n) || (bare.length > 2 && t.includes(' ' + bare))) cityId = cityId || c.id; });
+  if (cityId) {
+    const ar = cityAreas(cityId);
+    if (dhas(t, 'مطار')) { const a = ar.find(x => x.kind === 'airport'); if (a) areaId = a.id; }
+    if (!areaId) ar.forEach(a => (a.districts || []).forEach(dn => { if (!district && t.includes(dnorm(normDist(dn)))) { areaId = a.id; district = dn; } }));
+    if (!areaId) ar.forEach(a => { const n = dnorm(a.name); if (!areaId && n.length > 2 && t.includes(n)) areaId = a.id; });
+  }
+  // day
+  let day = null;
+  if (dhas(t, 'بعد بكره') || dhas(t, 'بعد بكرة') || dhas(t, 'بعد غد')) day = 2;
+  else if (/ (بكره|بكرا|باكر|غدا|غدوه|الغد) /.test(t)) day = 1;
+  else if (/ (اليوم|الحين|الليله) /.test(t)) day = 0;
+  if (day == null) DEMO_WD.forEach(([n, wd]) => { if (day == null && t.includes(n)) { let k = (wd - kd(now).wd + 7) % 7; if (k === 0) k = 7; day = k; } });
+  let pick = null;
+  const dm = t.match(/(\d{1,2})\s*(يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر)/);
+  // time
+  let hr = 10, mi = 0;
+  const tm = t.match(/الساعه\s*(\d{1,2})(?::(\d{2}))?/);
+  if (tm) { hr = +tm[1]; mi = +(tm[2] || 0) >= 30 ? 30 : 0; if (/(مساء|المسا|بالليل|الليل|العصر|المغرب| م )/.test(t) && hr < 12) hr += 12; }
+  else if (/(الفجر)/.test(t)) hr = 6; else if (/(الصبح|صباح|الصباح)/.test(t)) hr = 9; else if (/(الظهر)/.test(t)) hr = 13; else if (/(العصر)/.test(t)) hr = 16; else if (/(المغرب)/.test(t)) hr = 18; else if (/(الليل|بالليل|مساء|المسا|العشا)/.test(t)) hr = 21;
+  if (dm) { const k = kd(now), mo = DEMO_MON.indexOf(dm[2]); let yy = k.y; if (mo < k.m || (mo === k.m && +dm[1] < k.d)) yy++; pick = Date.UTC(yy, mo, +dm[1], hr, mi) - KSA; }
+  else if (day != null) pick = dayStart(now) + day * DAY + hr * HOUR + mi * MIN;
+  if (pick != null && pick <= now + 30 * MIN) pick += DAY;
+  // duration
+  let days = null;
+  const dd = t.match(/(\d+)\s*(يوم|ايام|ليالي|ليله)/);
+  if (dd) days = +dd[1];
+  else if (dhas(t, 'اسبوعين')) days = 14; else if (dhas(t, 'اسبوع')) days = 7; else if (dhas(t, 'شهرين')) days = 60; else if (dhas(t, 'شهر')) days = 30;
+  else if (dhas(t, 'يومين')) days = 2;
+  else Object.keys(DEMO_NUM).forEach(w => { if (days == null && new RegExp(`${w}\\s*(ايام|يوم|ليالي)`).test(t)) days = DEMO_NUM[w]; });
+  if (days == null && / (يوم واحد|ليوم|لمده يوم|ليوم واحد) /.test(t)) days = 1;
+  const ret = pick != null && days ? pick + days * DAY : null;
+  const mdl = demoFindModel(t);
+  const v = { cityId, areaId, district, pickup: pick != null ? toInput(pick) : null, return: ret != null ? toInput(ret) : null, kind: mdl ? 'specific' : 'cheapest', modelId: mdl ? mdl.modelId : null, year: mdl ? mdl.year : null };
+  const miss = [!cityId && 'المدينة', pick == null && 'موعد الاستلام', !days && 'المدة'].filter(Boolean);
+  const got = [cityId && cityName(cityId), areaId && areaLabel(cityId, areaId, district), pick != null && fDT(pick), days && plural(days, 'يوم واحد', 'يومين', 'أيام', 'يومًا'), mdl ? carName(mdl.modelId, mdl.year) : (cityId || pick != null ? 'أرخص سعر' : '')].filter(Boolean);
+  v.reply = got.length ? `فهمت: ${got.join('، ')}.${miss.length ? ` باقي ${miss.join(' و')}.` : ' راجع الطلب وأرسله.'}` : 'وضّح لي المدينة وموعد الاستلام والمدة، مثل: الرياض بكرة الصبح 3 أيام.';
+  v._miss = miss;
+  return v;
+}
+// best value among offers (same rules the real advisor is given)
+function demoScore(rq, list) {
+  const prices = list.map(x => x.car.price), lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
+  return list.map((x, i) => {
+    const r = officeRating(x.of.officeId);
+    let s = hi > lo ? (1 - (x.car.price - lo) / (hi - lo)) * 50 : 50;
+    if (x.car.ins === 'full') s += 15;
+    if (x.of.km === 0) s += 8; else if (x.of.km >= 300) s += 4;
+    if (x.of.delivery === 0) s += 6; else if (x.of.delivery != null) s += 2;
+    if (r.n) s += (r.avg - 3) * 6 + Math.min(r.n, 10) * 0.5;
+    return { i, x, s, r };
+  }).sort((a, b) => b.s - a.s);
+}
+function demoWhy(rq, p, list) {
+  const cheapest = list.reduce((a, b) => (b.car.price < a.car.price ? b : a));
+  const bits = [];
+  if (p.x === cheapest) bits.push('أرخص سعر بين العروض');
+  else bits.push(`أغلى من الأرخص بـ ${money(p.x.car.price - cheapest.car.price)} بس`);
+  if (p.x.car.ins === 'full') bits.push('تأمينه شامل');
+  if (p.x.of.km === 0) bits.push('كيلومتراته مفتوحة');
+  if (p.x.of.delivery === 0) bits.push('توصيله مجاني');
+  if (p.r.n) bits.push(`وتقييم المكتب ${p.r.avg} من 5`);
+  return bits.join('، ') + '.';
+}
+function demoAdvise(rq, cars) {
+  const sc = demoScore(rq, cars), p = sc[0];
+  const cheapest = sc.slice().sort((a, b) => a.x.car.price - b.x.car.price)[0];
+  const alt = cheapest.i !== p.i ? cheapest : sc[1];
+  return { pick: p.i + 1, why: demoWhy(rq, p, cars), alt: alt ? alt.i + 1 : null, altWhy: alt ? (alt === cheapest ? 'لو يهمك السعر أول، هذا أرخص خيار.' : 'خيار قريب لو ما ناسبك الأول.') : null };
+}
+function demoPrice(o, rq, x, modelId, year) {
+  const ms = marketStats(modelId, +year, rq.cityId, o.id), st = officeStats(o.id), base = (model(modelId) || {}).price || 200;
+  let ref = ms ? (ms.won || ms.mid) : base;
+  const why = [];
+  if (x.ins === 'third') { ref *= 0.9; why.push('التأمين ضد الغير أرخص بحوالي 10%'); }
+  if (daysOf(rq) >= 7) { ref *= 0.95; why.push('المدة طويلة فنزّلنا 5%'); }
+  if (st.winRate != null && st.winRate < 30) { ref *= 0.95; why.push('نسبة فوزك منخفضة'); }
+  if (ms && ms.won) why.unshift(`قريب من متوسط العروض الفائزة (${ms.won} ريال)`); else if (ms) why.unshift(`حول متوسط السوق (${ms.mid} ريال)`); else why.unshift('سعر مرجعي لهذي الفئة');
+  return { daily: Math.max(5, Math.round(ref / 5) * 5), why: why.slice(0, 2).join('، ') };
+}
+function demoNotes(o, f) {
+  const km = f.kmMode === 'open' ? 'كيلومترات مفتوحة' : f.kmMode === 'limit' && num(f.km) > 0 ? `${num(f.km)} كم يوميًا` : '';
+  const dl = f.dlMode === 'free' ? 'وتوصيل مجاني لموقعك' : f.dlMode === 'fee' ? 'ونقدر نوصلها لموقعك' : 'واستلام سريع من الفرع';
+  return ['سيارات نظيفة وجاهزة بصيانة دورية', km, dl, 'ودعم على الطريق طوال المدة'].filter(Boolean).join('، ') + '.';
+}
+function demoTips(o) {
+  const st = officeStats(o.id), lost = lostGaps(o.id), tips = [];
+  if (lost.n) tips.push(`خسرت ${plural(lost.n, 'طلب واحد', 'طلبين', 'طلبات', 'طلبًا')} وسعرك أعلى من الفائز بمتوسط ${lost.gap}%. جرّب تنزل قريب من متوسط السوق اللي يطلع لك وقت التسعير.`);
+  if (st.reply != null && st.reply > 20) tips.push(`ترد على الطلبات بعد ${st.reply} دقيقة تقريبًا. العروض اللي توصل أول ربع ساعة فرصتها أعلى، فعّل الإشعارات ورد أسرع.`);
+  if (!st.reviews || st.rating < 4) tips.push(st.reviews ? `تقييمك ${st.rating}. الالتزام بموعد التسليم ونظافة السيارة يرفعه بسرعة.` : 'ما عندك تقييمات للحين. أول حجوزات خلها مثالية عشان يبدأ تقييمك قوي.');
+  if ((o.types || []).length < 6) tips.push(`مسجل عندك ${(o.types || []).length} سيارات بس. كل سيارة تضيفها توصلك طلبات «سيارة محددة» أكثر.`);
+  tips.push('أضف ملاحظة واضحة في عرضك عن الجاهزية والتوصيل، العملاء يقارنون التفاصيل مو السعر بس.');
+  tips.push('التأمين الشامل يرفع ترتيب عرضك في ترشيح رنت أوفر للعملاء.');
+  return tips.slice(0, 3);
+}
+// ---- the chat assistant, demo engine ----
+function demoTool(tools, name, args) { const t = tools.find(x => x.name === name); if (!t) return { err: 'غير متاح' }; try { return t.execute(args || {}); } catch (e) { return { err: e.message || String(e) }; } }
+function demoLatestOpen(u) { return all('requests').filter(r => r.customerId === u.id && rqSt(r) === 'open').sort((a, b) => b.createdAt - a.createdAt)[0] || null; }
+async function demoChat(u, c, text, tools) {
+  await sleep(500 + Math.random() * 600);
+  const t = ' ' + dnorm(text).replace(/[،,.!?؟]/g, ' ') + ' ', num0 = (t.match(/\d{4,}/) || [])[0], n1 = (t.match(/(?:رقم|العرض|السياره|الخيار)\s*(\d{1,2})\b/) || t.match(/ (\d{1,2}) /) || [])[1];
+  if (u.role === 'office') {
+    if (/(اعتذر|ارفض)/.test(t)) { const p = demoTool(tools, 'list_pending'); const rq = num0 || (Array.isArray(p) && p[0] && p[0].requestNo); if (!rq) return 'ما فيه سيارات تنتظر تأكيدك الحين.'; const r = demoTool(tools, 'propose_decline', { requestNo: +rq }); return r.err || 'جهزت لك بطاقة الاعتذار، اضغط «اعتذار» لو متأكد.'; }
+    if (/(اكد|تاكيد|تنتظر)/.test(t)) {
+      const p = demoTool(tools, 'list_pending');
+      if (!Array.isArray(p) || !p.length) return 'ما فيه سيارات تنتظر تأكيدك الحين.';
+      if (/ اكد/.test(t) || num0) { const rq = num0 || p[0].requestNo; const r = demoTool(tools, 'propose_confirm', { requestNo: +rq }); return r.err || `جهزت تأكيد الطلب ${rq}. باقي ${p[0].minutesLeft} دقيقة، اضغط «تأكيد».`; }
+      return p.map(x => `• الطلب ${x.requestNo}: ${x.car} لـ ${x.customer}، الاستلام ${x.pickup}. باقي **${x.minutesLeft} دقيقة**.`).join('\n') + '\nقل «أكد» وأجهز لك البطاقة.';
+    }
+    if (/(ارسل|قدم|سو)\s*(لي\s*)?عرض/.test(t)) {
+      const inc = demoTool(tools, 'list_incoming'); if (!Array.isArray(inc) || !inc.length) return 'ما فيه طلبات جديدة تقدر ترسل عليها عرض الحين.';
+      const target = (num0 && inc.find(x => String(x.requestNo) === num0)) || inc[0], rq = rqByNoFor(u, target.requestNo);
+      const fleet = (u.types || []).filter(x => rq.kind !== 'specific' || (x.modelId === rq.modelId && +x.year === +rq.year));
+      if (!fleet.length) return 'ما عندك سيارة مسجلة تناسب هذا الطلب.';
+      const pickT = demoFindModel(t), f0 = (pickT && fleet.find(x => x.modelId === pickT.modelId)) || fleet[0];
+      const pr = demoPrice(u, rq, { ins: 'full' }, f0.modelId, f0.year);
+      const r = demoTool(tools, 'propose_offer', { requestNo: target.requestNo, cars: [{ modelId: f0.modelId, year: +f0.year, ins: 'full', dailyPrice: pr.daily }], notes: demoNotes(u, { kmMode: 'limit', km: 300, dlMode: '' }), kmPerDay: 300 });
+      return r.err || `جهزت عرض على الطلب ${target.requestNo}: ${carName(f0.modelId, f0.year)} بـ ${money(pr.daily)} لليوم (${pr.why}). عدّل بالكلام لو تبي، أو اضغط «أرسل العرض».`;
+    }
+    if (/(سعر|سوق|كم)/.test(t)) {
+      const m = demoFindModel(t); if (!m) return 'قل لي الموديل والسنة، مثل: كم سعر السوق لكامري 2025؟';
+      const r = demoTool(tools, 'market_price', { modelId: m.modelId, year: m.year });
+      return r.perDay ? `سعر السوق لـ ${carName(m.modelId, m.year)} في ${cityName(u.cityId)} لليوم:\n• الأقل ${r.perDay.low} ريال\n• المتوسط **${r.perDay.mid} ريال**\n• الأعلى ${r.perDay.high} ريال${r.perDay.won ? `\n• متوسط العروض الفائزة ${r.perDay.won} ريال` : ''}\nأنصحك بحدود **${r.suggestedDaily} ريال** عشان تنافس.` : `ما فيه بيانات سوق كافية لـ ${carName(m.modelId, m.year)}. السعر المرجعي حوالي ${r.referencePerDay} ريال لليوم.`;
+    }
+    if (/(اداء|تحليل|فرص|نصايح|نصائح|انصحني|ازيد|اكسب|مبيعات)/.test(t)) {
+      const st = officeStats(u.id);
+      return `أداءك آخر 30 يوم:\n• عروض مرسلة ${st.sent}، فزت بـ ${st.won}${st.winRate != null ? ` (نسبة الفوز ${st.winRate}%)` : ''}\n• سرعة الرد ${st.reply != null ? st.reply + ' دقيقة' : 'غير معروفة'}\n• التقييم ${st.rating ? st.rating + ' من 5' : 'لا يوجد'}\n\n**فرص التحسين:**\n` + demoTips(u).map(x => '• ' + x).join('\n');
+    }
+    if (/(حجوزات|حجز|استلام)/.test(t)) { const b = demoTool(tools, 'list_bookings'); return Array.isArray(b) && b.length ? b.map(x => `• ${x.bookingNo}: ${x.car} لـ ${x.customer}، الاستلام ${x.pickup}، تحصّل ${money(x.collectAtPickup)}`).join('\n') : 'ما عندك حجوزات قادمة.'; }
+    if (/(طلبات|جديد|طلب)/.test(t)) { const inc = demoTool(tools, 'list_incoming'); return Array.isArray(inc) && inc.length ? inc.slice(0, 5).map(x => `• الطلب ${x.requestNo}: ${x.type}، الاستلام ${x.pickup}، ${plural(x.days, 'يوم واحد', 'يومين', 'أيام', 'يومًا')}`).join('\n') + '\nقل «أرسل عرض على الطلب …» وأجهزه لك بسعر مقترح.' : 'ما فيه طلبات جديدة الحين.'; }
+    return 'أقدر أعرض لك الطلبات الجديدة، أقترح سعر من السوق، أجهز عرض وأرسله، أأكد السيارات اللي تنتظرك، وأحلل أداءك. وش تبي؟';
+  }
+  // customer
+  if (/(سياس|استرداد|استرجاع|ترجع فلوس|يرجع المقدم)/.test(t)) return cfg().cancelPolicy;
+  if (/(الغ|كنسل)/.test(t) && /طلب/.test(t)) { const rq = num0 ? rqByNoFor(u, num0) : demoLatestOpen(u); if (!rq) return 'ما عندك طلب مفتوح.'; const r = demoTool(tools, 'propose_cancel_request', { requestNo: rq.no }); return r.err || 'جهزت لك بطاقة إلغاء الطلب، اضغط «إلغاء الطلب» لو متأكد.'; }
+  const open = demoLatestOpen(u);
+  if (open && n1 && /(اختار|ابي|ابغي|احجز|اخذ|خذ)/.test(t) && !/(ايام|يوم)/.test(t)) { const r = demoTool(tools, 'propose_accept', { requestNo: open.no, carIndex: +n1 }); return r.err || 'جهزت لك بطاقة اختيار السيارة، اضغط «اختر السيارة».'; }
+  if (/(ساعدني|انسب|افضل|رشح|تنصح|احسن)/.test(t)) {
+    if (!open) return 'ما عندك طلب مفتوح. قل لي المدينة والموعد والمدة وأرسل لك طلب.';
+    const cars = carsOf(open).filter(x => ofSt(x.of) === 'sent' && officeOpen(userOf(x.of.officeId)));
+    if (cars.length < 2) return cars.length ? 'وصلك عرض واحد بس للحين، انتظر شوي تجيك عروض ثانية وأقارن لك.' : 'لسا ما وصلت عروض على طلبك، بنبهك أول ما توصل.';
+    const a = demoAdvise(open, cars), p = cars[a.pick - 1], all2 = carsOf(open), idx = all2.indexOf(p) + 1;
+    demoTool(tools, 'propose_accept', { requestNo: open.no, carIndex: idx });
+    return `ترشيح رنت أوفر: **${carName(p.car.modelId, p.car.year)}** بـ ${money(dailyOf(p.car, open))} لليوم (الإجمالي ${money(p.car.price)}).\n${a.why}${a.alt ? `\nالبديل: ${carName(cars[a.alt - 1].car.modelId, cars[a.alt - 1].car.year)}، ${a.altWhy}` : ''}`;
+  }
+  if (/عروض/.test(t)) {
+    if (!open) return 'ما عندك طلب مفتوح الحين.';
+    const r = demoTool(tools, 'list_offers', { requestNo: open.no });
+    if (r.err || !r.cars.length) return 'لسا ما وصلت عروض على طلبك، بنبهك أول ما توصل.';
+    return `على طلبك ${open.no} وصلك ${plural(r.cars.length, 'عرض واحد', 'عرضين', 'عروض', 'عرضًا')}، أرخصها:\n` + r.cars.slice(0, 3).map(x => `${x.carIndex}) ${x.car}، ${money(x.perDay)} لليوم (الإجمالي ${money(x.totalPrice)})، تأمين ${x.insurance}، ${x.rating}`).join('\n') + '\nقل «ساعدني أختار» أو «أبي رقم 1».';
+  }
+  if (/(حجوزات|حجزي|حجز)/.test(t)) { const b = demoTool(tools, 'list_my_bookings'); return Array.isArray(b) && b.length ? b.slice(0, 4).map(x => `• ${x.bookingNo}: ${x.car}، ${x.status}، الاستلام ${x.pickup}`).join('\n') : 'ما عندك حجوزات.'; }
+  if (/(طلباتي|طلبي)/.test(t) && !/(ابي|ابغي|احتاج)/.test(t)) { const r = demoTool(tools, 'list_my_requests'); return Array.isArray(r) && r.length ? r.slice(0, 4).map(x => `• ${x.requestNo}: ${x.type} في ${x.city}، ${x.status}${x.offers ? `، ${x.offers} عروض أرخصها ${money(x.lowest)}` : ''}`).join('\n') : 'ما عندك طلبات.'; }
+  // new request in conversation (keeps what was understood across messages)
+  const v = demoParseRequest(text), d0 = c.draft || {};
+  const draft = { cityId: v.cityId || d0.cityId, areaId: v.areaId || d0.areaId, district: v.district || d0.district, pickup: v.pickup || d0.pickup, kind: v.modelId ? 'specific' : (d0.kind || 'cheapest'), modelId: v.modelId || d0.modelId, year: v.year || d0.year, days: null };
+  const dur = v.pickup && v.return ? Math.round((fromInput(v.return) - fromInput(v.pickup)) / DAY) : null;
+  const durOnly = (() => { const x = demoParseRequest('بكرة ' + text); return x.return && x.pickup ? Math.round((fromInput(x.return) - fromInput(x.pickup)) / DAY) : null; })();
+  draft.days = dur || durOnly || d0.days || null;
+  const touched = v.cityId || v.pickup || v.modelId || durOnly;
+  if (!touched && !c.draft) return 'أقدر أرسل لك طلب بكلامك، أوريك العروض، أرشح لك أنسب عرض، وأشرح سياسة الإلغاء. مثال: «أبي سيارة في الرياض بكرة الصبح 3 أيام».';
+  c.draft = draft;
+  const miss = [!draft.cityId && 'وش المدينة؟', !draft.pickup && 'متى الاستلام؟', !draft.days && 'كم يوم تبيها؟'].filter(Boolean);
+  if (miss.length) return miss.join(' ');
+  const p = fromInput(draft.pickup), r = demoTool(tools, 'propose_request', { cityId: draft.cityId, areaId: draft.areaId || undefined, district: draft.district || undefined, pickup: draft.pickup, return: toInput(p + draft.days * DAY), kind: draft.kind, modelId: draft.modelId || undefined, year: draft.year || undefined });
+  c.draft = null;
+  return r.err ? r.err : 'جهزت لك الطلب في البطاقة تحت، راجعه واضغط «أرسل الطلب» ويوصل للمكاتب.';
+}
+// voice outside Claude: the browser's own speech recognition, where it exists (Chrome, Safari)
+function webDictation() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+  let rec = null, cb = { p: () => { }, f: () => { }, s: () => { } };
+  return {
+    onPartial: f => { cb.p = f; }, onFinal: f => { cb.f = f; }, onState: f => { cb.s = f; },
+    start: () => new Promise((res, rej) => {
+      try {
+        rec = new SR(); rec.lang = 'ar-SA'; rec.interimResults = true; rec.continuous = false;
+        rec.onstart = () => { cb.s({ state: 'listening' }); res(); };
+        rec.onresult = e => { let fin = '', part = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) fin += r[0].transcript; else part += r[0].transcript; } if (part) cb.p({ text: part }); if (fin) cb.f({ text: fin }); };
+        rec.onerror = e => { cb.s({ state: 'idle' }); if (e.error === 'not-allowed') rej({ code: 'not_granted' }); };
+        rec.onend = () => cb.s({ state: 'idle' });
+        rec.start();
+      } catch (e) { rej(e); }
+    }),
+    stop: () => { try { rec && rec.stop(); } catch (e) { /* stopped */ } return Promise.resolve(); }
+  };
+}
+
 // ----- driving licence check: is it a licence, readable, not expired, the account holder's -----
 function dataBlob(d) {
   const i = d.indexOf(','), head = d.slice(0, i), body = d.slice(i + 1), mime = (head.match(/^data:([^;,]+)/) || [])[1] || 'image/jpeg';
@@ -2492,7 +2706,7 @@ async function aiCheckLicense(fileId, name) {
   return { state: 'valid', by: 'ai', expiry: exp, name: onLic };
 }
 const aiNow = () => `${fFull(T())}، الساعة ${fTime(T())} بتوقيت السعودية (بصيغة الإدخال ${toInput(T())})`;
-const aiTag = (label = 'ذكاء اصطناعي') => `<span class="ai-tag">${ic('ai', 14)}${label}</span>`;
+const aiTag = label => `<span class="ai-tag">${ic('ai', 14)}${label || (AI.demo ? 'RentOffer AI · تجريبي' : 'ذكاء اصطناعي')}</span>`;
 function micBtn(k, inputId, after) {
   if (!AI.dict) return '';
   const on = AI.listening && AI.target && AI.target.k === k;
@@ -2536,7 +2750,7 @@ ${areas}
 - لا تخمّن مدينة ما ذُكرت (null).
 - إذا ذكر المطار أو منطقة أو حيًا فحدد areaId من القائمة، والحي في district كما هو في القائمة. وإلا areaId = null.
 أعد JSON فقط بهذا الشكل:
-{"cityId": string|null, "areaId": string|null, "district": string|null, "pickup": string|null, "return": string|null, "kind": "cheapest"|"specific", "modelId": string|null, "year": number|null, "reply": "جملة قصيرة جدًا بالعامية السعودية تلخص اللي فهمته أو تسأل عن الناقص"}`);
+{"cityId": string|null, "areaId": string|null, "district": string|null, "pickup": string|null, "return": string|null, "kind": "cheapest"|"specific", "modelId": string|null, "year": number|null, "reply": "جملة قصيرة جدًا بالعامية السعودية تلخص اللي فهمته أو تسأل عن الناقص"}`, 'quick', () => demoParseRequest(q));
   if (v) applyAIRequest(v);
 });
 function applyAIRequest(v) {
@@ -2572,7 +2786,7 @@ ACT.aiAdvise = (d, el) => busy(el, async () => {
   const v = await aiJSON(`أنت مستشار حيادي في تطبيق تأجير سيارات. ساعد العميل يختار أفضل قيمة (مو بالضرورة الأرخص) بين هذه العروض لمدة ${durTxt(rq.pickupAt, rq.returnAt)}:
 ${list}
 وازن بين السعر، والتأمين (الشامل أفضل من ضد الغير)، والكيلومترات المفتوحة، والتوصيل، وتقييم المكتب وعدد تقييماته.
-أعد JSON فقط: {"pick": رقم العرض, "why": "سبب مختصر بالعامية السعودية لا يزيد عن 25 كلمة", "alt": رقم بديل أو null, "altWhy": "متى يكون البديل أنسب، مختصر" أو null}`);
+أعد JSON فقط: {"pick": رقم العرض, "why": "سبب مختصر بالعامية السعودية لا يزيد عن 25 كلمة", "alt": رقم بديل أو null, "altWhy": "متى يكون البديل أنسب، مختصر" أو null}`, 'quick', () => demoAdvise(rq, cars));
   if (!v) return;
   const p = cars[(+v.pick || 0) - 1]; if (!p) return toast('ما قدرت أحدد اقتراح، جرّب مرة ثانية', 'bad');
   const alt = v.alt && +v.alt !== +v.pick ? cars[+v.alt - 1] : null;
@@ -2595,7 +2809,7 @@ ACT.aiPrice = (d, el) => busy(el, async () => {
 ${ms ? `أسعار السوق لنفس السيارة تقريبًا (لليوم): الأقل ${ms.low}، المتوسط ${ms.mid}، الأعلى ${ms.high}${ms.won ? `، ومتوسط العروض الفائزة ${ms.won}` : ''} (من ${ms.n} عرض).` : `لا توجد بيانات سوق كافية، والسعر المرجعي اليومي لهذه الفئة حوالي ${base} ريال.`}
 تقييم المكتب: ${st.rating ? st.rating + ' من 5' : 'جديد'}، نسبة فوزه: ${st.winRate == null ? 'غير معروفة' : st.winRate + '%'}.
 التأمين ضد الغير عادةً أرخص بحوالي 10%. قرّب السعر لأقرب 5 ريال.
-أعد JSON فقط: {"daily": السعر اليومي المقترح كرقم, "why": "سبب مختصر جدًا بالعامية لا يزيد عن 18 كلمة"}`);
+أعد JSON فقط: {"daily": السعر اليومي المقترح كرقم, "why": "سبب مختصر جدًا بالعامية لا يزيد عن 18 كلمة"}`, 'quick', () => demoPrice(o, rq, x, modelId, year));
   if (!v || !(+v.daily > 0)) return;
   let daily = Math.round(+v.daily / 5) * 5;
   const ref = ms ? ms.mid : base;
@@ -2610,7 +2824,7 @@ ACT.aiNotes = (d, el) => busy(el, async () => {
   const v = await aiJSON(`اكتب ملاحظات عرض قصيرة ومهنية (أقل من 170 حرف) من مكتب تأجير سيارات في ${cityName(o.cityId)} موجهة للعميل.
 السيارات: ${cars.join('، ') || 'حسب الطلب'}. الكيلومترات: ${kmLabel(f)}. ${delLabel(f)}.
 ركّز على ما يطمّن العميل مثل النظافة والجاهزية ومرونة الاستلام. ممنوع ذكر اسم المكتب أو أي رقم أو جوال أو واتساب أو رابط أو وسيلة تواصل، وممنوع ذكر أسعار أو وعود غير مذكورة.
-أعد JSON فقط: {"notes": "النص"}`);
+أعد JSON فقط: {"notes": "النص"}`, 'quick', () => ({ notes: demoNotes(o, f) }));
   if (!v || !v.notes) return;
   let n = String(v.notes).replace(/\s+/g, ' ').trim().slice(0, 240);
   if (CONTACT_RE.test(enDigits(n))) n = n.split(/[،.]/).filter(p => p.trim() && !CONTACT_RE.test(enDigits(p))).join('، ').trim();
@@ -2631,7 +2845,7 @@ ACT.aiTips = (d, el) => busy(el, async () => {
 بيانات المكتب لآخر 30 يوم: عروض مرسلة ${st.sent}، فاز منها ${st.won}، نسبة الفوز ${st.winRate == null ? 'غير معروفة' : st.winRate + '%'}، سرعة الرد الوسيطة ${st.reply == null ? 'غير معروفة' : st.reply + ' دقيقة'}، التقييم ${st.rating || 'لا يوجد'} (${st.reviews} تقييم)، أنواع السيارات المسجلة ${(o.types || []).length}.
 ${lost.n ? `في ${lost.n} طلب خسرها كان سعره أعلى من السعر الفائز بمتوسط ${lost.gap}%.` : ''}
 أعطه 3 نصائح عملية قصيرة ومحددة، بالعامية السعودية.
-أعد JSON فقط: {"tips": ["...", "...", "..."]}`);
+أعد JSON فقط: {"tips": ["...", "...", "..."]}`, 'quick', () => ({ tips: demoTips(o) }));
   if (!v || !Array.isArray(v.tips)) return;
   ui.tips = { uid: o.id, list: v.tips.slice(0, 3).map(x => String(x).slice(0, 220)) };
   render();
@@ -2654,8 +2868,8 @@ VIEW.chat = () => {
     return `<div class="msg ${m.role === 'user' ? 'me' : 'bot'}" data-key="${m.id}"><span>${fmtMsg(m.text)}</span><time>${fTime(m.at)}</time></div>`;
   };
   const sugg = (off ? O_SUGG : C_SUGG).map(s => `<button data-act="chatSend" data-q="${esc(s)}">${esc(s)}</button>`).join('');
-  return `<div class="app chatv"><header class="bar chat-h"><button class="iconbtn" data-act="back" aria-label="رجوع">${ic('back')}</button><span class="chat-av">${LOGO}</span><div class="grow"><b>مساعد ${esc(cfg().appName)}</b><small>${aiOn() ? (c.busy ? 'يكتب…' : 'مساعد رنت أوفر الذكي') : 'غير متاح خارج Claude'}</small></div></header>
-  <main class="content chat-log" id="sc"><div class="chat-day">${aiTag('نفس المساعد اللي بيرد على رقم الواتساب')}</div><div class="msg bot" data-key="hello"><span>${hello}</span></div>${items.map(msg).join('')}${c.busy ? '<div class="msg bot typing" id="chat-live" data-key="live"><span class="dots"><i></i><i></i><i></i></span></div>' : ''}</main>
+  return `<div class="app chatv"><header class="bar chat-h"><button class="iconbtn" data-act="back" aria-label="رجوع">${ic('back')}</button><span class="chat-av">${LOGO}</span><div class="grow"><b>مساعد ${esc(cfg().appName)}</b><small>${aiOn() ? (c.busy ? 'يكتب…' : AI.demo ? 'نسخة تجريبية (محاكاة)' : 'مساعد رنت أوفر الذكي') : 'غير متاح خارج Claude'}</small></div></header>
+  <main class="content chat-log" id="sc"><div class="chat-day">${aiTag(AI.demo ? 'نسخة عرض: الردود محاكاة من بيانات التطبيق' : 'نفس المساعد اللي بيرد على رقم الواتساب')}</div><div class="msg bot" data-key="hello"><span>${hello}</span></div>${items.map(msg).join('')}${c.busy ? '<div class="msg bot typing" id="chat-live" data-key="live"><span class="dots"><i></i><i></i><i></i></span></div>' : ''}</main>
   <div class="chat-in">${c.msgs.length < 2 ? `<div class="chat-sugg">${sugg}</div>` : ''}<div class="chat-row"><input class="in" id="chatq" data-k="chat.q" value="${esc(D('chat.q', ''))}" placeholder="اكتب رسالتك…" enterkeyhint="send" autocomplete="off">${micBtn('chat.q', 'chatq', 'chatSend')}<button class="sendb" data-act="chatSend" aria-label="إرسال"${c.busy ? ' disabled' : ''}>${ic('send', 20)}</button></div></div></div>`;
 };
 function chatCard(m) {
@@ -2688,6 +2902,12 @@ async function runChat(c) {
   convo[0].content = chatSystem(u) + '\n\n---\n' + convo[0].content;
   c.run = [];
   let live = '';
+  if (AI.demo) {
+    try { const last = c.msgs.filter(m => m.role === 'user').slice(-1)[0], tx = await demoChat(u, c, last ? last.text : '', off ? officeTools(u, c) : customerTools(u, c)); if (tx) c.msgs.push({ id: rid('m'), role: 'bot', text: tx, at: T() }); }
+    catch (e) { console.warn(e); c.msgs.push({ id: rid('m'), role: 'bot', text: 'صار خطأ بسيط، جرّب ترسل مرة ثانية.', at: T() }); }
+    (c.run || []).forEach(m => { m.at = T(); c.msgs.push(m); });
+    c.run = null; c.busy = false; return render();
+  }
   try {
     const r = await AI.s(convo, {
       tools: off ? officeTools(u, c) : customerTools(u, c), modelTier: 'default', cache: false,
