@@ -3131,8 +3131,8 @@ VIEW.welcome = () => {
       <h1 class="big">استأجر سيارتك<br><em>بأرخص سعر</em></h1>
       <p class="lead">المكاتب تتنافس على طلبك، وأنت تختار.</p>
       <div class="stackb">
-        <button class="btn" data-act="go" data-r="nafath">اطلب سيارتك ${fwdIc()}</button>
-        <button class="btn ghost" data-act="go" data-r="nafath">عندك حساب؟ سجّل دخولك عبر نفاذ</button>
+        <button class="btn" data-act="go" data-r="nafath">سجّل الآن واطلب سيارتك ${fwdIc()}</button>
+        <button class="btn ghost" data-act="go" data-r="login">عندك حساب؟ سجّل دخولك</button>
       </div>
       <div class="demo">
         <div class="demo-g"><button data-act="demo" data-as="customer">${ic('user')}<b>جرّب رنت أوفر</b><span>أرسل طلب واستقبل العروض بحساب تجريبي</span>${ic('chev', 18)}</button></div>
@@ -3238,7 +3238,7 @@ VIEW.login = p => {
   return shell({ title: biz ? 'دخول المكاتب' : 'تسجيل الدخول', body: `
   ${biz ? `<div class="card slim biz-note">${ic('building', 20)}<span>ادخل برقم الجوال المسجل لمكتبك، ولكل فرع رقمه.</span></div>` : ''}
   ${fld('رقم الجوال', inp('lg.phone', { type: 'tel', mode: 'tel', ph: '05xxxxxxxx', attrs: 'autocomplete="tel" dir="ltr"' }), 'يوصلك رمز التحقق برسالة نصية')}
-  ${miss ? `<div class="note warn">${ic('info', 18)}<span>الرقم ${esc(miss)} غير مسجل.</span></div>${biz ? `<button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button>` : `<button class="btn sec2" data-act="go" data-r="nafath">أنشئ حسابك عبر نفاذ</button>`}` : ''}
+  ${miss ? `<div class="note warn">${ic('info', 18)}<span>الرقم ${esc(miss)} غير مسجل.</span></div>${biz ? `<button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button>` : `<button class="btn sec2" data-act="go" data-r="nafath">سجّل الآن عبر نفاذ</button>`}` : ''}
   <button class="btn" data-act="login">إرسال رمز التحقق</button>` });
 };
 ACT.login = () => {
@@ -3306,12 +3306,12 @@ function signupNafath(f) {
   put('users', id, { role: 'customer', name: f.name, phone: f.phone, nid: f.nid, dob: f.dob, job: f.job || null, photo: f.photo || null, status: 'active', createdAt: T(), docs: nfDocs(f.licExpiry, f.name), agreedAt: T(), via: 'nafath' });
   return { id };
 }
-VIEW.nafath = () => shell({ title: 'الدخول عبر نفاذ', body: `
-  <div class="nf-card">${ic('shield', 30)}<div><b>النفاذ الوطني الموحد</b><small>سجّل دخولك بهويتك، ونأخذ بياناتك وحالة رخصة القيادة من نفاذ مباشرة. ما تحتاج تعبّي بيانات ولا ترفع صور.</small></div></div>
+VIEW.nafath = () => shell({ title: 'التسجيل عبر نفاذ', body: `
+  <div class="nf-card">${ic('shield', 30)}<div><b>النفاذ الوطني الموحد</b><small>تتحقق هويتك مرة وحدة بس وقت التسجيل، ونأخذ بياناتك وحالة رخصة القيادة من نفاذ. بعدها تدخل برقم جوالك.</small></div></div>
   ${fld('رقم الهوية الوطنية أو الإقامة', inp('nf.nid', { mode: 'numeric', ph: '10 أرقام', attrs: 'maxlength="10" dir="ltr" autocomplete="off"' }))}
-  <button class="btn" data-act="nafathGo">${ic('shield', 18)} الدخول عبر نفاذ</button>
+  <button class="btn" data-act="nafathGo">${ic('shield', 18)} التحقق عبر نفاذ</button>
   <p class="hint center">نسخة تجريبية: موافقة تطبيق نفاذ والبيانات محاكاة.</p>
-  <button class="link center" data-act="go" data-r="login">عندك حساب برقم الجوال؟ سجّل دخولك</button>` });
+  <button class="link center" data-act="go" data-r="login">عندك حساب؟ سجّل دخولك</button>` });
 ACT.nafathGo = () => {
   const nid = enDigits(D('nf.nid', '')).replace(/\D/g, '');
   if (!/^[12]\d{9}$/.test(nid)) return toast('اكتب رقم هوية أو إقامة صحيح (10 أرقام يبدأ بـ 1 أو 2)', 'bad');
@@ -3319,7 +3319,7 @@ ACT.nafathGo = () => {
 };
 VIEW['nafath.wait'] = () => {
   const n = ui.nf; if (!n) return VIEW.nafath();
-  return shell({ title: 'الدخول عبر نفاذ', body: `
+  return shell({ title: 'التسجيل عبر نفاذ', body: `
   <div class="nf-wait"><small>افتح تطبيق نفاذ في جوالك واختر الرقم</small><b dir="ltr">${n.code}</b><span class="muted">ينتهي الطلب خلال <span data-cd="${n.sent + 60000}" data-end="انتهى، أعد المحاولة"></span></span></div>
   <div class="note">${ic('info', 18)}<span>نسخة تجريبية: اضغط الزر تحت كأنك وافقت في تطبيق نفاذ.</span></div>
   <button class="btn" data-act="nafathOk">${ic('check', 18)} وافقت في تطبيق نفاذ</button>
@@ -3329,11 +3329,7 @@ ACT.nafathOk = (d, el) => busy(el, async () => {
   const n = ui.nf; if (!n) return;
   if (T() > n.sent + 60000) { toast('انتهت مهلة الطلب، أعد المحاولة', 'bad'); return back(); }
   await sleep(700);
-  const u = byNid(n.nid);
-  if (u) {
-    if (u.status === 'suspended') return reset('suspended');
-    setSession({ t: 'u', id: u.id }); ui.nf = null; clearD('nf'); toast(`أهلًا ${firstName(u.name)}`, 'ok'); return reset();
-  }
+  if (byNid(n.nid)) { ui.nf = null; clearD('nf'); toast('هويتك مسجلة عندنا، سجّل دخولك برقم جوالك', 'bad'); return reset('login'); }
   n.data = nafathData(n.nid); go('nafath.done');
 });
 VIEW['nafath.done'] = () => {
@@ -3342,8 +3338,8 @@ VIEW['nafath.done'] = () => {
   return shell({ title: 'إنشاء حسابك', body: `
   <div class="card success">${ic('check', 26)}<div class="grow"><h3>تم التحقق عبر نفاذ</h3><p>هذي بياناتك من نفاذ، ما تقدر تعدّلها هنا.</p></div></div>
   <div class="card">${rows([['الاسم', esc(v.name)], ['تاريخ الميلاد', esc(v.dob)], ['العمر', esc(ageTxt({ dob: v.dob }))], ['الجنسية', esc(v.nationality)], ['رخصة القيادة', `<span class="lic-l valid">${ic('check', 14)} سارية حتى ${fDate(exp)}</span>`]])}</div>
-  ${fld('رقم الجوال', inp('nf.phone', { type: 'tel', mode: 'tel', ph: '05xxxxxxxx', attrs: 'autocomplete="tel" dir="ltr"' }), 'للتواصل مع المكتب بعد الحجز، ويوصلك رمز تحقق')}
-  ${fld('الوظيفة', inp('nf.job', { ph: 'مثال: مهندس، معلم، طالب', attrs: 'autocomplete="organization-title"' }))}
+  ${fld('رقم الجوال', inp('nf.phone', { type: 'tel', mode: 'tel', ph: '05xxxxxxxx', attrs: 'autocomplete="tel" dir="ltr"' }), 'تدخل فيه حسابك بعدين، ويوصلك رمز تحقق')}
+  ${fld('الوظيفة أو جهة العمل', inp('nf.job', { ph: 'مثال: مهندس في أرامكو، معلم، طالب', attrs: 'autocomplete="organization-title"' }))}
   ${upl('nf.photo', 'صورتك الشخصية (اختياري)')}
   ${checkbox('nf.agree', `أوافق على <a href="#" data-act="static" data-k="terms">الشروط والأحكام</a> و<a href="#" data-act="static" data-k="privacy">سياسة الخصوصية</a>`)}`,
   foot: `<button class="btn" data-act="nafathSignup">إنشاء الحساب ${fwdIc()}</button>` });
@@ -3352,7 +3348,7 @@ ACT.nafathSignup = () => {
   const n = ui.nf; if (!n || !n.data) return;
   const phone = normPhone(D('nf.phone')), job = (D('nf.job', '') || '').trim().slice(0, 40);
   if (!phone) return toast('اكتب رقم جوال سعودي صحيح يبدأ بـ 05', 'bad');
-  if (job.length < 2) return toast('اكتب وظيفتك', 'bad');
+  if (job.length < 2) return toast('اكتب وظيفتك أو جهة عملك', 'bad');
   if (ageOf({ dob: n.data.dob }) < 18) return toast('لازم يكون عمرك 18 سنة أو أكثر', 'bad');
   if (!D('nf.agree')) return toast('وافق على الشروط والأحكام وسياسة الخصوصية', 'bad');
   if (byPhone(phone)) return toast('رقم الجوال مسجل بحساب ثاني', 'bad');
@@ -3369,7 +3365,7 @@ ACT.photoDel = () => { patch('users', me().id, { photo: null }); clearD('pf'); c
 ACT.licRefresh = (d, el) => busy(el, async () => {
   const u = me(); await sleep(800);
   const nd = u.nid ? nafathData(u.nid) : null, exp = Math.max((licOf(u) && licOf(u).check.expiry) || 0, nd ? nd.licExpiry : 0, T() + 2 * 365 * DAY);
-  patch('users', u.id, { docs: nfDocs(exp, u.name) }); toast('تم تحديث بيانات الرخصة من نفاذ', 'ok'); render();
+  patch('users', u.id, { docs: nfDocs(exp, u.name) }); toast('تم تحديث حالة الرخصة', 'ok'); render();
 });
 
 // ----- static pages -----
@@ -3385,7 +3381,7 @@ VIEW.static = p => {
       ['وش يصير بعد ما أختار سيارة؟', `ينقفل طلبك عن باقي المكاتب، ويؤكد المكتب السيارة خلال ${nMin(c.confirmMins)}، بعدها تدفع المقدم خلال ${nMin(c.payMins)}. لو ما أكد المكتب خلال المهلة يرجع طلبك مفتوح وتختار من العروض الثانية.`],
       ['أقدر ألغي الحجز؟', c.cancelPolicy],
       ['ليش المكتب يشوف ملفي قبل ما يقبل؟', 'لأن المكتب هو اللي يسلّمك سيارته، فيشوف اسمك وصورتك وعمرك ووظيفتك ورخصتك وحجوزاتك المكتملة وتقييم المكاتب لك. الالتزام بالموعد وإرجاع السيارة نظيفة يخلّي قبولك أسرع وعروضك أكثر.'],
-      ['وش المطلوب للتسجيل؟', 'تسجّل دخولك عبر نفاذ، ونأخذ اسمك وتاريخ ميلادك وحالة رخصة القيادة منه. تضيف بس رقم جوالك ووظيفتك، والصورة الشخصية اختيارية.'],
+      ['وش المطلوب للتسجيل؟', 'تسجّل مرة وحدة عبر نفاذ، ونأخذ منه اسمك وتاريخ ميلادك وحالة رخصة القيادة. تضيف رقم جوالك ووظيفتك أو جهة عملك، والصورة الشخصية اختيارية. وبعدها تدخل برقم جوالك ورمز التحقق بس.'],
       ['كم يستقبل طلبي عروض؟', `يستقبل عروض لمدة ${c.offersHrs} ساعة أو لين توصله ${c.maxOffers} عروض، ولا يتجاوز موعد الاستلام. بعدها تختار من العروض اللي وصلتك.`],
       ['ليش ما أقدر أختار بعض العروض؟', 'بعض المكاتب لها أوقات لتأكيد الحجوزات. إذا كان المكتب خارج أوقاته يظهر على عرضه وقت التأكيد، وتقدر تختاره وقتها أو تختار من مكتب متاح الحين.'],
       ['لازم أضيف إيميل؟', 'لا، الإيميل اختياري. تقدر تضيفه وتفعّله من حسابك متى ما حبيت إذا تبي توصلك الإشعارات عليه.'],
@@ -3729,10 +3725,10 @@ function nfLicView(p) {
   const u = me(), next = p && p.next, ex = (licOf(u).check || {}).expiry, rqN = next ? get('requests', next.r) : null;
   const expSoon = !!(rqN && ex && ex < rqN.returnAt), bad = licState(u) === 'expired' || expSoon;
   return shell({ title: 'رخصة القيادة', body: `
-    <div class="nf-card">${ic('shield', 30)}<div><b>من النفاذ الوطني الموحد</b><small>بيانات رخصتك تجي من نفاذ مباشرة، ما تحتاج ترفع صورتها.</small></div></div>
+    <div class="nf-card">${ic('shield', 30)}<div><b>تم التحقق وقت التسجيل</b><small>أخذنا حالة رخصتك وقت تسجيلك عبر نفاذ، ما تحتاج ترفع صورتها.</small></div></div>
     <p class="lic-l ${licState(u)}">${licLine(u)}</p>
-    ${bad ? `<div class="note warn">${ic('info', 18)}<span>${expSoon ? 'رخصتك تنتهي قبل نهاية مدة الإيجار.' : 'رخصتك منتهية.'} جدّدها من أبشر، ثم اضغط تحديث.</span></div>` : ''}
-    <button class="btn sec2" data-act="licRefresh">${ic('repeat', 18)} تحديث البيانات من نفاذ</button>`,
+    ${bad ? `<div class="note warn">${ic('info', 18)}<span>${expSoon ? 'رخصتك تنتهي قبل نهاية مدة الإيجار.' : 'رخصتك منتهية.'} جدّدها من أبشر، ثم اضغط تحديث حالة الرخصة.</span></div>` : ''}
+    <button class="btn sec2" data-act="licRefresh">${ic('repeat', 18)} تحديث حالة الرخصة</button>`,
     foot: next && !bad ? `<button class="btn" data-act="licDone" data-next='${esc(JSON.stringify(next))}'>متابعة الحجز</button>` : '' });
 }
 ACT.openLic = () => { clearD('lc'); go('c.license'); };
