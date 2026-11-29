@@ -193,6 +193,9 @@ input[type=datetime-local].in,input[type=date].in{min-height:48px;text-align:sta
 .cuhead{display:flex;align-items:center;gap:10px;margin:10px 0 2px}.cuhead .grow{display:grid;gap:2px}.cuhead b{font-size:15.5px}.cu-meta{display:block;font-size:13.5px;font-weight:600;color:var(--ink2)}.cuhead .oc-av,.tcard .oc-av{width:52px;height:52px;border-radius:16px}
 .offer.shut{opacity:.72}.dp-durs.win{margin-bottom:12px}
 .biz-tag{margin:2px 0 4px;font:800 18px/1.4 var(--fd);color:#fff}
+.nf-card{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--brand-soft);color:var(--ink);margin-bottom:14px}.nf-card>.ic{color:var(--brand2)}.nf-card b{display:block;font-size:16px}.nf-card small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.6}
+.nf-wait{display:grid;justify-items:center;gap:6px;text-align:center;padding:22px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:14px}.nf-wait b{font:800 64px/1.1 var(--fd);color:var(--brand2);letter-spacing:.04em}
+.prof-av.ph{padding:0;overflow:hidden}.prof-av.ph img{width:100%;height:100%;object-fit:cover}
 .oc-av.ph{padding:0;overflow:hidden}.oc-av.ph img{width:100%;height:100%;object-fit:cover}.age{font-size:13.5px;font-weight:600;color:var(--mute)}
 .plate{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:7px;overflow:hidden;background:#fff;color:#111;font-weight:700;font-size:17px;line-height:1;direction:ltr}
 .plate i{width:12px;background:linear-gradient(var(--brand),var(--brand) 60%,#fff 60%)}
@@ -1027,8 +1030,8 @@ const SEED_SETTINGS = {
   officeTerms: 'يلتزم المكتب بصحة بيانات السجل التجاري وترخيص مزاولة نشاط تأجير السيارات، وبالسعر اليومي الذي يعرضه، ويُحسب الإجمالي للعميل حسب عدد الأيام. تصل للمكتب الطلبات في المناطق التي يحددها في حسابه، ومعها اسم العميل وصورته وعمره. إذا اختار العميل سيارة من عرضه يؤكد خلال المهلة المحددة، وإذا ما أكد يُغلق عرضه على الطلب. إذا ألغى المكتب الحجز بعد الدفع يُرد للعميل مقدم الحجز كاملًا، وإذا ألغى العميل أو ما حضر يتحول المقدم كامل للمكتب. يُمنع كتابة اسم المكتب أو أي وسيلة تواصل في العروض، ويظهر اسم المكتب وجواله للعميل وجوال العميل للمكتب بعد الدفع. العقد والتسليم والتمديد ومبلغ الضمان وأي رسوم إضافية بين المكتب والعميل مباشرة.',
   pages: {
     about: 'منصة تربط العملاء بمكاتب تأجير السيارات المعتمدة. ترسل طلبك بالمدينة ومكان الاستلام وموعدي الاستلام والإرجاع، فتتنافس المكاتب التي تخدم المكان بعروضها بالسعر اليومي، ويحسب التطبيق الإجمالي للمدة. تختار الأنسب وتحجزه بدفع مقدم بسيط داخل التطبيق، ثم تكمل مع المكتب عبر واتساب.',
-    terms: 'باستخدامك التطبيق توافق على تقديم بيانات صحيحة ورفع رخصة قيادة سارية باسمك. السعر اليومي المعروض نهائي، والإجمالي يُحسب للمدة كاملة بنوع التأمين وطريقة الاستلام أو التوصيل والكيلومترات المذكورة في العرض. يتم عقد التأجير وفحص السيارة وتسليمها واستلامها مع المكتب مباشرة خارج التطبيق. يحق للإدارة إيقاف أي حساب يخالف هذه الشروط.',
-    privacy: 'لا نحفظ بيانات البطاقات البنكية. يُفحص رقم جوالك برمز تحقق، وتُفحص صورة رخصة القيادة آليًا للتأكد من سريانها. يظهر اسمك وصورتك وعمرك ووظيفتك مع طلبك للمكاتب اللي يوصلها الطلب، وتظهر رخصتك للمكتب اللي تختار سيارته. رقم جوالك ما يظهر للمكتب إلا بعد الدفع، واسم المكتب وجواله يظهر لك بعد الدفع. كل المواعيد بتوقيت المملكة العربية السعودية.'
+    terms: 'باستخدامك التطبيق توافق على تقديم بيانات صحيحة وأن تكون رخصة قيادتك سارية. السعر اليومي المعروض نهائي، والإجمالي يُحسب للمدة كاملة بنوع التأمين وطريقة الاستلام أو التوصيل والكيلومترات المذكورة في العرض. يتم عقد التأجير وفحص السيارة وتسليمها واستلامها مع المكتب مباشرة خارج التطبيق. يحق للإدارة إيقاف أي حساب يخالف هذه الشروط.',
+    privacy: 'لا نحفظ بيانات البطاقات البنكية. تتحقق هويتك عبر النفاذ الوطني الموحد، ونأخذ منه اسمك وتاريخ ميلادك وحالة رخصة القيادة، ويُفحص رقم جوالك برمز تحقق. يظهر اسمك وصورتك وعمرك ووظيفتك مع طلبك للمكاتب اللي يوصلها الطلب، وتظهر رخصتك للمكتب اللي تختار سيارته. رقم جوالك ما يظهر للمكتب إلا بعد الدفع، واسم المكتب وجواله يظهر لك بعد الدفع. كل المواعيد بتوقيت المملكة العربية السعودية.'
   },
   contact: { phone: '0560816666', email: 'info@uoctc.com', whatsapp: '0560816666' }
 };
@@ -1539,7 +1542,7 @@ async function writeSeedCloud(withHistory, onProgress) {
 }
 
 // ===== logic.js — rules of the marketplace =====
-const RULES_V = 2, RULES_NEW = { confirmMins: 5, minDep: 50, maxDep: 0, graceHrs: 4, cancelPolicy: 'مقدم الحجز هو عمولة المنصة ويُخصم من سعر السيارة، والمتبقي تدفعه للمكتب عند الاستلام. إذا ألغى المكتب الحجز يرجع لك المقدم كامل. إذا ألغيت أنت الحجز أو ما حضرت للاستلام يتحول المقدم كامل للمكتب. الاسترداد يوصل خلال 1 إلى 3 أيام عمل لبطاقات مدى، و7 إلى 14 يوم عمل للبطاقات الائتمانية.', officeTerms: 'يلتزم المكتب بصحة بيانات السجل التجاري وترخيص مزاولة نشاط تأجير السيارات، وبالسعر اليومي الذي يعرضه، ويُحسب الإجمالي للعميل حسب عدد الأيام. تصل للمكتب الطلبات في المناطق التي يحددها في حسابه، ومعها اسم العميل وصورته وعمره. إذا اختار العميل سيارة من عرضه يؤكد خلال المهلة المحددة، وإذا ما أكد يُغلق عرضه على الطلب. إذا ألغى المكتب الحجز بعد الدفع يُرد للعميل مقدم الحجز كاملًا، وإذا ألغى العميل أو ما حضر يتحول المقدم كامل للمكتب. يُمنع كتابة اسم المكتب أو أي وسيلة تواصل في العروض، ويظهر اسم المكتب وجواله للعميل وجوال العميل للمكتب بعد الدفع. العقد والتسليم والتمديد ومبلغ الضمان وأي رسوم إضافية بين المكتب والعميل مباشرة.' }, PRIVACY_NEW = 'لا نحفظ بيانات البطاقات البنكية. يُفحص رقم جوالك برمز تحقق، وتُفحص صورة رخصة القيادة آليًا للتأكد من سريانها. يظهر اسمك وصورتك وعمرك ووظيفتك مع طلبك للمكاتب اللي يوصلها الطلب، وتظهر رخصتك للمكتب اللي تختار سيارته. رقم جوالك ما يظهر للمكتب إلا بعد الدفع، واسم المكتب وجواله يظهر لك بعد الدفع. كل المواعيد بتوقيت المملكة العربية السعودية.';
+const RULES_V = 2, RULES_NEW = { confirmMins: 5, minDep: 50, maxDep: 0, graceHrs: 4, cancelPolicy: 'مقدم الحجز هو عمولة المنصة ويُخصم من سعر السيارة، والمتبقي تدفعه للمكتب عند الاستلام. إذا ألغى المكتب الحجز يرجع لك المقدم كامل. إذا ألغيت أنت الحجز أو ما حضرت للاستلام يتحول المقدم كامل للمكتب. الاسترداد يوصل خلال 1 إلى 3 أيام عمل لبطاقات مدى، و7 إلى 14 يوم عمل للبطاقات الائتمانية.', officeTerms: 'يلتزم المكتب بصحة بيانات السجل التجاري وترخيص مزاولة نشاط تأجير السيارات، وبالسعر اليومي الذي يعرضه، ويُحسب الإجمالي للعميل حسب عدد الأيام. تصل للمكتب الطلبات في المناطق التي يحددها في حسابه، ومعها اسم العميل وصورته وعمره. إذا اختار العميل سيارة من عرضه يؤكد خلال المهلة المحددة، وإذا ما أكد يُغلق عرضه على الطلب. إذا ألغى المكتب الحجز بعد الدفع يُرد للعميل مقدم الحجز كاملًا، وإذا ألغى العميل أو ما حضر يتحول المقدم كامل للمكتب. يُمنع كتابة اسم المكتب أو أي وسيلة تواصل في العروض، ويظهر اسم المكتب وجواله للعميل وجوال العميل للمكتب بعد الدفع. العقد والتسليم والتمديد ومبلغ الضمان وأي رسوم إضافية بين المكتب والعميل مباشرة.' }, PRIVACY_NEW = 'لا نحفظ بيانات البطاقات البنكية. تتحقق هويتك عبر النفاذ الوطني الموحد، ونأخذ منه اسمك وتاريخ ميلادك وحالة رخصة القيادة، ويُفحص رقم جوالك برمز تحقق. يظهر اسمك وصورتك وعمرك ووظيفتك مع طلبك للمكاتب اللي يوصلها الطلب، وتظهر رخصتك للمكتب اللي تختار سيارته. رقم جوالك ما يظهر للمكتب إلا بعد الدفع، واسم المكتب وجواله يظهر لك بعد الدفع. كل المواعيد بتوقيت المملكة العربية السعودية.';
 const cfg = () => { const c = S.cache.config || {}, old = !(c.rulesV >= RULES_V); return Object.assign({}, SEED_SETTINGS, c, old ? RULES_NEW : {}, { pages: Object.assign({}, SEED_SETTINGS.pages, c.pages || {}, old ? { privacy: PRIVACY_NEW } : {}), contact: Object.assign({}, SEED_SETTINGS.contact, c.contact && c.contact.phone !== '0555550100' && c.contact.email !== 'support@example.sa' ? c.contact : {}) }); };
 const city = id => get('cities', id);
 const cityName = id => (city(id) || {}).name || '—';
@@ -1613,7 +1616,8 @@ const liveOffers = rq => offersOf(rq.id).filter(o => ['sent', 'paused', 'await_c
 function carsOf(rq) { const out = []; liveOffers(rq).forEach(o => (o.cars || []).forEach(c => out.push({ of: o, car: c }))); return out.sort((a, b) => a.car.price - b.car.price); }
 // ----- driving licence: the only customer document -----
 // docs = { license: fileId, check: { state: 'valid'|'review'|'invalid', by: 'ai'|'admin'|'manual', expiry, name, reason, at }, at }
-const licOf = u => (u && u.docs && u.docs.license) ? u.docs : null;
+const licOf = u => (u && u.docs && (u.docs.license || (u.docs.check && u.docs.check.by === 'nafath'))) ? u.docs : null;
+const nfLic = u => { const d = licOf(u); return !!(d && d.check && d.check.by === 'nafath'); };
 function licState(u) {
   const d = licOf(u); if (!d) return 'none';
   const c = d.check || {};
@@ -2318,13 +2322,13 @@ const licChip = u => { const s = LIC_ST[licState(u)]; return `<span class="chip 
 function licLine(u) {
   const st = licState(u), c = (licOf(u) || {}).check || {};
   const exp = c.expiry ? `، تنتهي ${fDate(c.expiry)}` : '';
-  if (st === 'valid') return `${ic('check', 16)}<span>رخصة سارية${exp}. ${c.by === 'admin' ? 'وثّقتها الإدارة' : 'تمت قراءة بيانات الرخصة آليًا'}.</span>`;
+  if (st === 'valid') return `${ic('check', 16)}<span>رخصة سارية${exp}. ${c.by === 'nafath' ? 'تم التحقق عبر نفاذ' : c.by === 'admin' ? 'وثّقتها الإدارة' : 'تمت قراءة بيانات الرخصة آليًا'}.</span>`;
   if (st === 'review') return `${ic('clock', 16)}<span>بانتظار تحقق الإدارة${exp}.</span>`;
   if (st === 'expired') return `${ic('info', 16)}<span>الرخصة منتهية من ${fDate(c.expiry)}.</span>`;
   if (st === 'invalid') return `${ic('info', 16)}<span>${esc(c.reason || 'الرخصة غير مقبولة')}.</span>`;
   return `${ic('info', 16)}<span>ما أضاف رخصة قيادة.</span>`;
 }
-const licBlock = u => `${docImgs([['رخصة القيادة', (licOf(u) || {}).license]])}<p class="lic-l ${licState(u)}">${licLine(u)}</p>`;
+const licBlock = u => nfLic(u) ? `<p class="lic-l ${licState(u)}">${licLine(u)}</p>` : `${docImgs([['رخصة القيادة', (licOf(u) || {}).license]])}<p class="lic-l ${licState(u)}">${licLine(u)}</p>`;
 function docImgs(list) { return `<div class="docs">${list.map(([lab, f]) => `<figure>${f ? `<button class="docbtn" data-act="zoom" data-f="${esc(f)}"><img data-file="${esc(f)}" alt="${esc(lab)}"></button>` : `<span class="nodoc">${ic('doc', 28)}<small>لا توجد صورة</small></span>`}<figcaption>${lab}</figcaption></figure>`).join('')}</div>`; }
 
 // ----- sheets & toasts -----
@@ -3127,8 +3131,8 @@ VIEW.welcome = () => {
       <h1 class="big">استأجر سيارتك<br><em>بأرخص سعر</em></h1>
       <p class="lead">المكاتب تتنافس على طلبك، وأنت تختار.</p>
       <div class="stackb">
-        <button class="btn" data-act="go" data-r="signup.c">اطلب سيارتك ${fwdIc()}</button>
-        <button class="btn ghost" data-act="go" data-r="login">عندك حساب؟ سجّل دخولك</button>
+        <button class="btn" data-act="go" data-r="nafath">اطلب سيارتك ${fwdIc()}</button>
+        <button class="btn ghost" data-act="go" data-r="nafath">عندك حساب؟ سجّل دخولك عبر نفاذ</button>
       </div>
       <div class="demo">
         <div class="demo-g"><button data-act="demo" data-as="customer">${ic('user')}<b>جرّب رنت أوفر</b><span>أرسل طلب واستقبل العروض بحساب تجريبي</span>${ic('chev', 18)}</button></div>
@@ -3234,7 +3238,7 @@ VIEW.login = p => {
   return shell({ title: biz ? 'دخول المكاتب' : 'تسجيل الدخول', body: `
   ${biz ? `<div class="card slim biz-note">${ic('building', 20)}<span>ادخل برقم الجوال المسجل لمكتبك، ولكل فرع رقمه.</span></div>` : ''}
   ${fld('رقم الجوال', inp('lg.phone', { type: 'tel', mode: 'tel', ph: '05xxxxxxxx', attrs: 'autocomplete="tel" dir="ltr"' }), 'يوصلك رمز التحقق برسالة نصية')}
-  ${miss ? `<div class="note warn">${ic('info', 18)}<span>الرقم ${esc(miss)} غير مسجل.</span></div>${biz ? `<button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button>` : `<button class="btn sec2" data-act="go" data-r="signup.c">أنشئ حساب جديد</button>`}` : ''}
+  ${miss ? `<div class="note warn">${ic('info', 18)}<span>الرقم ${esc(miss)} غير مسجل.</span></div>${biz ? `<button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button>` : `<button class="btn sec2" data-act="go" data-r="nafath">أنشئ حسابك عبر نفاذ</button>`}` : ''}
   <button class="btn" data-act="login">إرسال رمز التحقق</button>` });
 };
 ACT.login = () => {
@@ -3260,6 +3264,9 @@ ACT.verifyOtp = () => {
   if (o.kind === 'signupC') {
     const r = signupCustomer(o.name, o.phone, o.dob, o.job); if (r.err) return toast('الرقم مسجل مسبقًا، سجّل الدخول', 'bad');
     setSession({ t: 'u', id: r.id }); clearD('sc'); ui.otp = null; toast('تم تأكيد رقم جوالك', 'ok'); reset('c.license', { signup: 1 });
+  } else if (o.kind === 'signupN') {
+    const r = signupNafath(o.form); if (r.err) return toast(r.err === 'nid' ? 'هويتك مسجلة بحساب، سجّل دخولك عبر نفاذ' : 'الرقم مسجل مسبقًا', 'bad');
+    setSession({ t: 'u', id: r.id }); clearD('nf'); ui.nf = null; ui.otp = null; toast('أهلًا بك، اكتمل تسجيلك', 'ok'); reset();
   } else if (o.kind === 'signupO') {
     const r = signupOffice(o.form); if (r.err) return toast('الرقم مسجل مسبقًا، سجّل الدخول', 'bad');
     setSession({ t: 'u', id: r.id }); clearD('so'); ui.otp = null; reset('o.status');
@@ -3277,6 +3284,94 @@ VIEW.suspended = () => {
   <button class="btn ghost" data-act="home">العودة للبداية</button>` });
 };
 
+
+// ----- sign in with Nafath (demo): identity, birth date and driving-licence status come from Nafath; photo is optional -----
+// The real service needs an approved integration (Nafath for identity, and a licensed data provider for the licence).
+// Here the approval in the Nafath app is simulated and the returned data is generated from the ID number.
+const NF_FIRST = ['عبدالله', 'محمد', 'فيصل', 'سعود', 'خالد', 'تركي', 'نواف', 'سلطان', 'ماجد', 'بندر'];
+const NF_FATHER = ['سعد', 'ناصر', 'علي', 'إبراهيم', 'عبدالعزيز', 'حمد', 'سليمان', 'فهد'];
+const NF_FAMILY = ['العتيبي', 'القحطاني', 'الشهري', 'الدوسري', 'الحربي', 'الغامدي', 'المطيري', 'الزهراني', 'العنزي', 'السبيعي'];
+const nfHash = (s, n) => { let h = 7; String(s).split('').forEach(c => { h = (h * 31 + c.charCodeAt(0)) % 100003; }); return h % n; };
+function nafathData(nid) {
+  const k = kd(T()), age = 21 + nfHash(nid + 'a', 30), m = 1 + nfHash(nid + 'm', 12), d = 1 + nfHash(nid + 'd', 28);
+  const name = `${NF_FIRST[nfHash(nid, NF_FIRST.length)]} ${NF_FATHER[nfHash(nid + 'f', NF_FATHER.length)]} ${NF_FAMILY[nfHash(nid + 'l', NF_FAMILY.length)]}`;
+  return { nid, name, dob: `${k.y - age}-${pad(m)}-${pad(d)}`, licExpiry: dayStart(T()) + (300 + nfHash(nid + 'x', 1500)) * DAY, nationality: String(nid).charAt(0) === '1' ? 'سعودي' : 'مقيم' };
+}
+const byNid = nid => all('users').find(u => !u.deleted && u.role === 'customer' && u.nid === nid);
+const nfDocs = (expiry, name) => ({ license: null, check: { state: 'valid', by: 'nafath', expiry, name: name || null, reason: null, at: T() }, id: null, type: null, at: T() });
+function signupNafath(f) {
+  if (byPhone(f.phone)) return { err: 'exists' };
+  if (byNid(f.nid)) return { err: 'nid' };
+  const id = rid('u');
+  put('users', id, { role: 'customer', name: f.name, phone: f.phone, nid: f.nid, dob: f.dob, job: f.job || null, photo: f.photo || null, status: 'active', createdAt: T(), docs: nfDocs(f.licExpiry, f.name), agreedAt: T(), via: 'nafath' });
+  return { id };
+}
+VIEW.nafath = () => shell({ title: 'الدخول عبر نفاذ', body: `
+  <div class="nf-card">${ic('shield', 30)}<div><b>النفاذ الوطني الموحد</b><small>سجّل دخولك بهويتك، ونأخذ بياناتك وحالة رخصة القيادة من نفاذ مباشرة. ما تحتاج تعبّي بيانات ولا ترفع صور.</small></div></div>
+  ${fld('رقم الهوية الوطنية أو الإقامة', inp('nf.nid', { mode: 'numeric', ph: '10 أرقام', attrs: 'maxlength="10" dir="ltr" autocomplete="off"' }))}
+  <button class="btn" data-act="nafathGo">${ic('shield', 18)} الدخول عبر نفاذ</button>
+  <p class="hint center">نسخة تجريبية: موافقة تطبيق نفاذ والبيانات محاكاة.</p>
+  <button class="link center" data-act="go" data-r="login">عندك حساب برقم الجوال؟ سجّل دخولك</button>` });
+ACT.nafathGo = () => {
+  const nid = enDigits(D('nf.nid', '')).replace(/\D/g, '');
+  if (!/^[12]\d{9}$/.test(nid)) return toast('اكتب رقم هوية أو إقامة صحيح (10 أرقام يبدأ بـ 1 أو 2)', 'bad');
+  ui.nf = { nid, code: 10 + Math.floor(Math.random() * 90), sent: T() }; go('nafath.wait');
+};
+VIEW['nafath.wait'] = () => {
+  const n = ui.nf; if (!n) return VIEW.nafath();
+  return shell({ title: 'الدخول عبر نفاذ', body: `
+  <div class="nf-wait"><small>افتح تطبيق نفاذ في جوالك واختر الرقم</small><b dir="ltr">${n.code}</b><span class="muted">ينتهي الطلب خلال <span data-cd="${n.sent + 60000}" data-end="انتهى، أعد المحاولة"></span></span></div>
+  <div class="note">${ic('info', 18)}<span>نسخة تجريبية: اضغط الزر تحت كأنك وافقت في تطبيق نفاذ.</span></div>
+  <button class="btn" data-act="nafathOk">${ic('check', 18)} وافقت في تطبيق نفاذ</button>
+  <button class="btn ghost" data-act="back">إلغاء</button>` });
+};
+ACT.nafathOk = (d, el) => busy(el, async () => {
+  const n = ui.nf; if (!n) return;
+  if (T() > n.sent + 60000) { toast('انتهت مهلة الطلب، أعد المحاولة', 'bad'); return back(); }
+  await sleep(700);
+  const u = byNid(n.nid);
+  if (u) {
+    if (u.status === 'suspended') return reset('suspended');
+    setSession({ t: 'u', id: u.id }); ui.nf = null; clearD('nf'); toast(`أهلًا ${firstName(u.name)}`, 'ok'); return reset();
+  }
+  n.data = nafathData(n.nid); go('nafath.done');
+});
+VIEW['nafath.done'] = () => {
+  const n = ui.nf; if (!n || !n.data) return VIEW.nafath();
+  const v = n.data, exp = v.licExpiry;
+  return shell({ title: 'إنشاء حسابك', body: `
+  <div class="card success">${ic('check', 26)}<div class="grow"><h3>تم التحقق عبر نفاذ</h3><p>هذي بياناتك من نفاذ، ما تقدر تعدّلها هنا.</p></div></div>
+  <div class="card">${rows([['الاسم', esc(v.name)], ['تاريخ الميلاد', esc(v.dob)], ['العمر', esc(ageTxt({ dob: v.dob }))], ['الجنسية', esc(v.nationality)], ['رخصة القيادة', `<span class="lic-l valid">${ic('check', 14)} سارية حتى ${fDate(exp)}</span>`]])}</div>
+  ${fld('رقم الجوال', inp('nf.phone', { type: 'tel', mode: 'tel', ph: '05xxxxxxxx', attrs: 'autocomplete="tel" dir="ltr"' }), 'للتواصل مع المكتب بعد الحجز، ويوصلك رمز تحقق')}
+  ${fld('الوظيفة', inp('nf.job', { ph: 'مثال: مهندس، معلم، طالب', attrs: 'autocomplete="organization-title"' }))}
+  ${upl('nf.photo', 'صورتك الشخصية (اختياري)')}
+  ${checkbox('nf.agree', `أوافق على <a href="#" data-act="static" data-k="terms">الشروط والأحكام</a> و<a href="#" data-act="static" data-k="privacy">سياسة الخصوصية</a>`)}`,
+  foot: `<button class="btn" data-act="nafathSignup">إنشاء الحساب ${fwdIc()}</button>` });
+};
+ACT.nafathSignup = () => {
+  const n = ui.nf; if (!n || !n.data) return;
+  const phone = normPhone(D('nf.phone')), job = (D('nf.job', '') || '').trim().slice(0, 40);
+  if (!phone) return toast('اكتب رقم جوال سعودي صحيح يبدأ بـ 05', 'bad');
+  if (job.length < 2) return toast('اكتب وظيفتك', 'bad');
+  if (ageOf({ dob: n.data.dob }) < 18) return toast('لازم يكون عمرك 18 سنة أو أكثر', 'bad');
+  if (!D('nf.agree')) return toast('وافق على الشروط والأحكام وسياسة الخصوصية', 'bad');
+  if (byPhone(phone)) return toast('رقم الجوال مسجل بحساب ثاني', 'bad');
+  sendOtp({ kind: 'signupN', phone, form: Object.assign({}, n.data, { phone, job, photo: D('nf.photo') || null }) });
+};
+// personal photo: optional, from the account page
+function photoSheet() {
+  const u = me(); if (!D('pf.loaded')) setD('pf', { loaded: true, photo: u.photo || null });
+  return `<h3>صورتي الشخصية</h3><p class="muted">اختياري. تظهر للمكاتب مع طلبك بدل الحرف الأول من اسمك.</p>${upl('pf.photo', 'صورتك الشخصية')}<div class="row2">${u.photo ? `<button class="btn danger-ghost" data-act="photoDel">حذف الصورة</button>` : `<button class="btn sec2" data-act="closeSheet">لاحقًا</button>`}<button class="btn" data-act="photoSave">حفظ</button></div>`;
+}
+ACT.photoSheet = () => { clearD('pf'); openSheet(photoSheet()); };
+ACT.photoSave = () => { const f = D('pf.photo'); if (!f) return toast('اختر صورة', 'bad'); patch('users', me().id, { photo: f }); clearD('pf'); closeSheet(); toast('تم حفظ صورتك', 'ok'); };
+ACT.photoDel = () => { patch('users', me().id, { photo: null }); clearD('pf'); closeSheet(); toast('حُذفت الصورة'); };
+ACT.licRefresh = (d, el) => busy(el, async () => {
+  const u = me(); await sleep(800);
+  const nd = u.nid ? nafathData(u.nid) : null, exp = Math.max((licOf(u) && licOf(u).check.expiry) || 0, nd ? nd.licExpiry : 0, T() + 2 * 365 * DAY);
+  patch('users', u.id, { docs: nfDocs(exp, u.name) }); toast('تم تحديث بيانات الرخصة من نفاذ', 'ok'); render();
+});
+
 // ----- static pages -----
 const STATIC_T = { faq: 'الأسئلة الشائعة', about: 'عن رنت أوفر', contact: 'اتصل بنا', terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', cancel: 'سياسة الإلغاء', officeTerms: 'شروط المكاتب' };
 VIEW.static = p => {
@@ -3290,7 +3385,7 @@ VIEW.static = p => {
       ['وش يصير بعد ما أختار سيارة؟', `ينقفل طلبك عن باقي المكاتب، ويؤكد المكتب السيارة خلال ${nMin(c.confirmMins)}، بعدها تدفع المقدم خلال ${nMin(c.payMins)}. لو ما أكد المكتب خلال المهلة يرجع طلبك مفتوح وتختار من العروض الثانية.`],
       ['أقدر ألغي الحجز؟', c.cancelPolicy],
       ['ليش المكتب يشوف ملفي قبل ما يقبل؟', 'لأن المكتب هو اللي يسلّمك سيارته، فيشوف اسمك وصورتك وعمرك ووظيفتك ورخصتك وحجوزاتك المكتملة وتقييم المكاتب لك. الالتزام بالموعد وإرجاع السيارة نظيفة يخلّي قبولك أسرع وعروضك أكثر.'],
-      ['وش المطلوب للتسجيل؟', 'الاسم ورقم الجوال وتاريخ الميلاد والوظيفة ورخصة القيادة والصورة الشخصية.'],
+      ['وش المطلوب للتسجيل؟', 'تسجّل دخولك عبر نفاذ، ونأخذ اسمك وتاريخ ميلادك وحالة رخصة القيادة منه. تضيف بس رقم جوالك ووظيفتك، والصورة الشخصية اختيارية.'],
       ['كم يستقبل طلبي عروض؟', `يستقبل عروض لمدة ${c.offersHrs} ساعة أو لين توصله ${c.maxOffers} عروض، ولا يتجاوز موعد الاستلام. بعدها تختار من العروض اللي وصلتك.`],
       ['ليش ما أقدر أختار بعض العروض؟', 'بعض المكاتب لها أوقات لتأكيد الحجوزات. إذا كان المكتب خارج أوقاته يظهر على عرضه وقت التأكيد، وتقدر تختاره وقتها أو تختار من مكتب متاح الحين.'],
       ['لازم أضيف إيميل؟', 'لا، الإيميل اختياري. تقدر تضيفه وتفعّله من حسابك متى ما حبيت إذا تبي توصلك الإشعارات عليه.'],
@@ -3601,6 +3696,7 @@ ACT.accept = d => needNotif(() => {
 
 // ----- driving licence: the last signup step, and later from the account -----
 VIEW['c.license'] = p => {
+  if (nfLic(me())) return nfLicView(p);
   const u = me(), cur = licOf(u), st = licState(u), signup = !!(p && p.signup), next = p && p.next;
   if (!D('lc.loaded')) setD('lc', { loaded: true, file: cur ? cur.license : null, photo: u.photo || null, res: null, name: u.name });
   const file = D('lc.file'), busyNow = D('lc.busy'), r0 = D('lc.res'), res = r0 && r0.file === file ? r0 : null;
@@ -3629,6 +3725,16 @@ VIEW['c.license'] = p => {
     ${signup ? `<button class="link center" data-act="logout">تسجيل الخروج</button>` : ''}`, foot });
 };
 VIEW['c.docs'] = p => VIEW['c.license'](p);
+function nfLicView(p) {
+  const u = me(), next = p && p.next, ex = (licOf(u).check || {}).expiry, rqN = next ? get('requests', next.r) : null;
+  const expSoon = !!(rqN && ex && ex < rqN.returnAt), bad = licState(u) === 'expired' || expSoon;
+  return shell({ title: 'رخصة القيادة', body: `
+    <div class="nf-card">${ic('shield', 30)}<div><b>من النفاذ الوطني الموحد</b><small>بيانات رخصتك تجي من نفاذ مباشرة، ما تحتاج ترفع صورتها.</small></div></div>
+    <p class="lic-l ${licState(u)}">${licLine(u)}</p>
+    ${bad ? `<div class="note warn">${ic('info', 18)}<span>${expSoon ? 'رخصتك تنتهي قبل نهاية مدة الإيجار.' : 'رخصتك منتهية.'} جدّدها من أبشر، ثم اضغط تحديث.</span></div>` : ''}
+    <button class="btn sec2" data-act="licRefresh">${ic('repeat', 18)} تحديث البيانات من نفاذ</button>`,
+    foot: next && !bad ? `<button class="btn" data-act="licDone" data-next='${esc(JSON.stringify(next))}'>متابعة الحجز</button>` : '' });
+}
 ACT.openLic = () => { clearD('lc'); go('c.license'); };
 ACT.licCheck = (d, el) => busy(el, async () => {
   const u = me(), file = D('lc.file'); if (!file) return toast('صوّر رخصة القيادة أول', 'bad');
@@ -3644,7 +3750,6 @@ ACT.licCheck = (d, el) => busy(el, async () => {
 ACT.licManual = () => { const f = D('lc.file'); if (!f) return; setLicense(me(), f, licCheck('review', { by: 'manual' })); setD('lc.res', { state: 'review', file: f }); render(); };
 ACT.licDone = d => {
   const ph = D('lc.photo');
-  if (!ph && !(me() || {}).photo) return toast('أضف صورتك الشخصية', 'bad');
   if (ph && ph !== me().photo) patch('users', me().id, { photo: ph });
   clearD('lc');
   if (d.next) {
@@ -3871,11 +3976,11 @@ VIEW['c.account'] = () => {
   if (D('ac.name') === undefined) setD('ac.name', u.name);
   const bs = all('bookings').filter(b => b.customerId === u.id), saved = bs.filter(b => b.status !== 'cancelled').reduce((a, b) => a + (b.saved || 0), 0);
   return shell({ title: 'حسابي', backBtn: false, tabs: 'c', body: `
-    <div class="card prof"><span class="prof-av">${esc((u.name || '؟').trim().charAt(0))}</span><div class="grow"><b>${esc(u.name)}</b><small dir="ltr">${esc(u.phone)}</small></div></div>
+    <div class="card prof"><button class="prof-av${photoOf(u) ? ' ph' : ''}" data-act="photoSheet" aria-label="صورتي الشخصية">${photoOf(u) ? `<img data-file="${esc(photoOf(u))}" alt="">` : esc((u.name || '؟').trim().charAt(0))}</button><div class="grow"><b>${esc(u.name)}</b><small dir="ltr">${esc(u.phone)}</small></div></div>
     <div class="card mine-trust"><div class="lbl-row"><b>ملفك عند المكاتب</b>${trustLine(u.id)}</div><p class="hint">المكتب يشوف ملفك قبل ما يقبل حجزك: حجوزاتك المكتملة وتقييم المكاتب لك. الالتزام بالموعد يخلّي قبولك أسرع.</p></div>
     <div class="kstrip"><div><b>${bs.length}</b><small>حجوزات</small></div><div><b>${saved > 0 ? numFmt(saved) : '—'}</b><small>ريال وفّرتها</small></div><div><b>${all('reviews').filter(r => r.customerId === u.id).length}</b><small>تقييمات</small></div></div>
-    <div class="card">${fld('الاسم', inp('ac.name'))}<button class="btn sec2 sm" data-act="saveName">حفظ الاسم</button></div>
-    <div class="menu"><button data-act="openLic"><span>${ic('idc', 20)} رخصة القيادة</span><span class="muted">${licChip(u)} ${ic('chev', 18)}</span></button><button data-act="emailSheet"><span>${ic('mail', 20)} البريد الإلكتروني</span><span class="muted">${u.email && u.emailVerified ? `<span class="em-v" dir="ltr">${esc(u.email)}</span>` : 'اختياري'} ${ic('chev', 18)}</span></button>${aiOn() ? `<button data-act="go" data-r="chat"><span>${ic('chat', 20)} مساعد ${esc(cfg().appName)}</span>${ic('chev', 18)}</button>` : ''}<button data-act="static" data-k="faq"><span>${ic('help', 20)} الأسئلة الشائعة</span>${ic('chev', 18)}</button></div>
+    ${u.via === 'nafath' ? `<p class="hint">${ic('shield', 14)} اسمك وتاريخ ميلادك من نفاذ، وما تتعدل من التطبيق.</p>` : `<div class="card">${fld('الاسم', inp('ac.name'))}<button class="btn sec2 sm" data-act="saveName">حفظ الاسم</button></div>`}
+    <div class="menu"><button data-act="photoSheet"><span>${ic('user', 20)} صورتي الشخصية</span><span class="muted">${u.photo ? 'تغيير' : 'اختياري'} ${ic('chev', 18)}</span></button><button data-act="openLic"><span>${ic('idc', 20)} رخصة القيادة</span><span class="muted">${licChip(u)} ${ic('chev', 18)}</span></button><button data-act="emailSheet"><span>${ic('mail', 20)} البريد الإلكتروني</span><span class="muted">${u.email && u.emailVerified ? `<span class="em-v" dir="ltr">${esc(u.email)}</span>` : 'اختياري'} ${ic('chev', 18)}</span></button>${aiOn() ? `<button data-act="go" data-r="chat"><span>${ic('chat', 20)} مساعد ${esc(cfg().appName)}</span>${ic('chev', 18)}</button>` : ''}<button data-act="static" data-k="faq"><span>${ic('help', 20)} الأسئلة الشائعة</span>${ic('chev', 18)}</button></div>
     ${STATIC_LINKS}
     <div class="menu"><button data-act="logout"><span>${ic('logout', 20)} تسجيل الخروج</span></button><button class="danger" data-act="delAcc"><span>${ic('trash', 20)} حذف الحساب</span></button></div>` });
 };
@@ -4351,7 +4456,7 @@ VIEW['a.customer'] = p => {
   return ashell(esc(u.name), `<div class="g-detail">
     ${panel('بيانات العميل', `<div class="chips-row">${u.deleted ? chip('closed', 'محذوف') : chip(u.status === 'suspended' ? 'suspended' : 'active')}</div>${rows([['الجوال', `<span dir="ltr">${esc(u.phone || '—')}</span>`], ['الإيميل', u.email ? `<span dir="ltr">${esc(u.email)}</span>${u.emailVerified ? ' ✓' : ' (غير مفعّل)'}` : '—'], ['تاريخ التسجيل', fShort(u.createdAt)], ['الطلبات', reqs.length], ['الحجوزات', bks.length]])}${u.deleted ? '' : `<button class="btn ${u.status === 'suspended' ? '' : 'bad'}" data-act="toggleUser" data-id="${u.id}">${u.status === 'suspended' ? 'تفعيل العميل' : 'إيقاف العميل'}</button>`}`)}
     ${panel('سجل العميل عند المكاتب', trustCard(u.id, 'كما تشوفه المكاتب'))}
-    ${panel('رخصة القيادة', `<div class="chips-row">${licChip(u)}</div>${licBlock(u)}${licOf(u) && !u.deleted ? `<div class="row2">${licState(u) !== 'invalid' ? `<button class="btn bad" data-act="licRej" data-id="${u.id}">رفض الرخصة</button>` : ''}${licState(u) !== 'valid' ? `<button class="btn" data-act="licOk" data-id="${u.id}">${ic('check', 18)} اعتماد الرخصة</button>` : ''}</div>` : ''}`)}
+    ${panel('رخصة القيادة', `<div class="chips-row">${licChip(u)}</div>${licBlock(u)}${licOf(u) && !u.deleted && !nfLic(u) ? `<div class="row2">${licState(u) !== 'invalid' ? `<button class="btn bad" data-act="licRej" data-id="${u.id}">رفض الرخصة</button>` : ''}${licState(u) !== 'valid' ? `<button class="btn" data-act="licOk" data-id="${u.id}">${ic('check', 18)} اعتماد الرخصة</button>` : ''}</div>` : ''}`)}
     ${panel('الطلبات', table(['رقم', 'التاريخ', 'المدينة', 'النوع', 'الحالة'], reqs.map(r => ({ attrs: `class="click" data-act="go" data-r="a.request" data-id="${r.id}"`, cells: [r.no, fShort(r.createdAt), esc(cityName(r.cityId)), esc(kindName(r)), rqChip(r)] }))))}
     ${panel('الحجوزات', table(['رقم', 'المكتب', 'السيارة', 'الاستلام', 'الحالة'], bks.map(b => ({ attrs: `class="click" data-act="go" data-r="a.booking" data-id="${b.id}"`, cells: [b.no, nameOf(b.officeId), esc(carName(b.car.modelId, b.car.year)), fShortDT(b.pickupAt), chip(bkSt(b))] }))))}
   </div>`, backBtn);
