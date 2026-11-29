@@ -3116,9 +3116,9 @@ VIEW.welcome = () => {
   return `<div class="app welcome"><main class="content" id="sc">${banner()}
     <div class="hero"><img class="welcome-photo" src="${BRAND_ASSETS['hero-main']}" alt="أربع فئات من السيارات أمام أفق الرياض" fetchpriority="high"><button class="biz-top" data-act="go" data-r="biz" aria-label="دخول المكاتب">${ic('building', 18)}<span class="bt-l">دخول المكاتب</span><span class="bt-s" aria-hidden="true">للمكاتب</span></button><span class="brand" data-act="brandTap" data-rep>${FULL_BRAND}</span></div>
     <div class="wl">
-      <div class="welcome-kicker">مستقبل التأجير</div>
-      <h1 class="big">قارن العروض<br><em>واحجز بوضوح</em></h1>
-      <p class="lead">منصة سعودية للوساطة الرقمية تربط العملاء بشركات تأجير السيارات بأسلوب حديث مدعوم بالذكاء الاصطناعي.</p>
+      <div class="welcome-kicker">طلب واحد. عروض متعددة.</div>
+      <h1 class="big">ليش تدور؟<br><em>خلّهم يتنافسون.</em></h1>
+      <p class="lead">مكاتب التأجير ترسل لك عروضها، والاختيار لك.</p>
       <div class="stackb">
         <button class="btn" data-act="go" data-r="signup.c">اطلب سيارتك ${fwdIc()}</button>
         <button class="btn ghost" data-act="go" data-r="login">عندك حساب؟ سجّل دخولك</button>
@@ -3128,7 +3128,7 @@ VIEW.welcome = () => {
         <p class="hint">بيانات تجريبية، والدفع ورمز التحقق تجريبيان.</p>
       </div>
       <ul class="wl-pts"><li>${ic('bolt', 20)}عروض من مكاتب التأجير في منطقتك</li><li>${ic('tag', 20)}أسعار واضحة قبل الحجز</li><li>${ic('star', 20)}تقييمات من عملاء سبق لهم الحجز</li></ul>
-      <section class="ro-how" aria-label="كيف تعمل المنصة؟"><h2>كيف تعمل المنصة؟</h2><div class="ro-how-grid"><article class="ro-how-card"><img src="${BRAND_ASSETS['how-1-request']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">01</span><h3>أنشئ طلبك</h3><p>حدد المدينة وموقع الاستلام ومدة التأجير ونوع الطلب.</p></div></article><article class="ro-how-card"><img src="${BRAND_ASSETS['how-2-offers']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">02</span><h3>استقبل العروض</h3><p>تصلك عروض شركات التأجير التي تخدم المنطقة المحددة.</p></div></article><article class="ro-how-card"><img src="${BRAND_ASSETS['how-3-compare']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">03</span><h3>قارن واختر</h3><p>قارن السعر اليومي والتأمين والكيلومترات ومقدم الحجز.</p></div></article><article class="ro-how-card"><img src="${BRAND_ASSETS['how-4-book']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">04</span><h3>أكد الحجز</h3><p>بعد تأكيد توفر السيارة من المكتب، ادفع مقدم الحجز وتواصل معه لترتيب الاستلام.</p></div></article></div></section>
+      <section class="ro-how" aria-label="كيف يشتغل رنت أوفر؟"><h2>كيف يشتغل رنت أوفر؟</h2><div class="ro-how-grid"><article class="ro-how-card"><img src="${BRAND_ASSETS['how-1-request']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">01</span><h3>اطلب سيارتك</h3><p>حدد المدينة ومكان الاستلام والموعد، واختر أرخص سعر أو سيارة محددة.</p></div></article><article class="ro-how-card"><img src="${BRAND_ASSETS['how-2-offers']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">02</span><h3>توصلك العروض</h3><p>مكاتب التأجير اللي تخدم منطقتك تتنافس وترسل لك عروضها.</p></div></article><article class="ro-how-card"><img src="${BRAND_ASSETS['how-3-compare']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">03</span><h3>قارن واختر</h3><p>قارن السعر اليومي والتأمين والكيلومترات وتقييم المكتب، واختر اللي يناسبك.</p></div></article><article class="ro-how-card"><img src="${BRAND_ASSETS['how-4-book']}" alt="" loading="lazy"><div class="ro-how-copy"><span class="ro-step-no">04</span><h3>احجز واستلم</h3><p>يأكد المكتب توفر السيارة، تدفع مقدم الحجز، وتستلم سيارتك وتدفع المتبقي للمكتب.</p></div></article></div></section>
       <nav class="links"><button data-act="static" data-k="about">عن رنت أوفر</button><button data-act="static" data-k="terms">الشروط والأحكام</button><button data-act="static" data-k="privacy">سياسة الخصوصية</button><button data-act="static" data-k="contact">اتصل بنا</button></nav>
     </div></main></div>`;
 };
@@ -3137,7 +3137,7 @@ ACT.brandTap = () => { const t = Date.now(); ui.bt = (ui.bt || []).filter(x => t
 
 // ----- rental companies portal -----
 VIEW.biz = () => shell({ title: 'مكاتب التأجير', body: `
-  <div class="card biz-hero ro-biz-hero"><img class="ro-biz-photo" src="${BRAND_ASSETS['business-hero']}" alt="مدير مكتب تأجير سيارات يتابع مؤشرات الأداء" loading="lazy"><div class="ro-biz-copy">${FULL_BRAND}<h2 class="h2">رنت أوفر للأعمال</h2><p class="biz-tag">بوابة أعمال مصممة لشركات التأجير</p><p class="muted">استقبل الطلبات، جهّز العروض بسرعة، وتابع الأداء دون الحاجة لتغيير أنظمتك الحالية.</p></div></div>
+  <div class="card biz-hero ro-biz-hero"><img class="ro-biz-photo" src="${BRAND_ASSETS['business-hero']}" alt="مدير مكتب تأجير سيارات يتابع مؤشرات الأداء" loading="lazy"><div class="ro-biz-copy">${FULL_BRAND}<h2 class="h2">رنت أوفر للأعمال</h2><p class="biz-tag">عندك سيارات؟ عندنا عملاء.</p><p class="muted">فرص تأجير جديدة، بدون اشتراك شهري وبدون تغيير طريقة عملك.</p></div></div>
   <div class="stackb"><button class="btn" data-act="go" data-r="login" data-id="office">دخول المكاتب</button><button class="btn sec2" data-act="go" data-r="signup.o">سجّل مكتبك</button></div>
   <ul class="wl-pts biz-pts"><li>${ic('users', 20)}تعرّف على عميلك قبل تأكيد الحجز</li><li>${ic('tag', 20)}أنت تسعّر، ونحن نحسب</li><li>${ic('money', 20)}تحصّل مستحقاتك مباشرة، بدون اشتراك شهري</li><li>${ic('route', 20)}أنت تحدد نطاق خدماتك</li></ul>
   <div class="demo"><div class="demo-g"><button data-act="demo" data-as="office">${ic('building')}<b>جرّب كمكتب</b><span>استقبل الطلبات وأرسل العروض بحساب تجريبي</span>${ic('chev', 18)}</button></div></div>` });
