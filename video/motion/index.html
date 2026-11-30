@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رنت أوفر | فيديو تعريفي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ind:#3d3fd1; --vio:#6d5cf6; --navy:#16154a; --navy2:#22207a;
+  --sky:#eef0ff; --ink:#1b1a3f; --body:#4a4a6a; --muted:#8a8aa8; --green:#14a06b;
+  --fh:"Readex Pro",sans-serif; --fb:"IBM Plex Sans Arabic",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:var(--fb);color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(1200px 900px at 85% 0%,#4a43e8 0%,transparent 60%),
+             radial-gradient(1000px 900px at 0% 100%,#5a3fd6 0%,transparent 55%),
+             linear-gradient(180deg,#1a1860 0%,#121046 100%)}
+#stage::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:44px 44px}
+.scene{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:200px 80px 150px}
+.h{font-family:var(--fh);font-weight:700;color:#fff;text-align:center;line-height:1.35}
+.kick{font-family:var(--fh);font-weight:500;font-size:30px;color:#c9c5ff;letter-spacing:.02em;text-align:center;margin-bottom:14px}
+.h1{font-size:76px}
+.h2{font-size:64px}
+.sub{font-size:36px;color:#dcdcff;text-align:center;line-height:1.7;margin-top:22px}
+.card{background:#fff;border-radius:34px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);color:#fff;font-family:var(--fh);font-size:30px;font-weight:500}
+.chip svg{width:34px;height:34px}
+
+/* persistent */
+#toplogo{position:absolute;top:70px;left:50%;margin-left:-170px;width:340px;opacity:0;filter:brightness(0) invert(1)}
+#prog{position:absolute;left:80px;right:80px;bottom:80px;height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+#prog i{position:absolute;inset:0;background:linear-gradient(90deg,#8f86ff,#fff);transform-origin:right;transform:scaleX(0)}
+
+/* S1 intro */
+#s1{padding:0}
+#s1 .bg{position:absolute;inset:0;background:url(a/bg.jpg) center/cover}
+#s1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.0) 0%,rgba(255,255,255,0) 55%,rgba(18,16,70,.35) 100%)}
+#s1 .box{position:relative;margin-top:-560px;display:flex;flex-direction:column;align-items:center}
+#s1 .logo{width:620px}
+#s1 .line{width:120px;height:6px;border-radius:9px;background:var(--ind);margin:46px 0 40px}
+#s1 .t1{font-family:var(--fh);font-weight:700;font-size:84px;color:var(--ink);line-height:1.3;text-align:center}
+#s1 .t1 b{color:var(--ind);font-weight:700}
+#s1 .t2{font-size:40px;color:var(--ink);text-align:center;line-height:1.7;margin-top:34px;font-weight:600}
+
+/* S2 concept */
+.nodes{position:relative;width:920px;height:760px;margin-top:70px}
+.node{position:absolute;width:300px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.node .ic{width:200px;height:200px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 24px 50px -16px rgba(0,0,0,.5)}
+.node .ic svg{width:96px;height:96px;color:var(--ind)}
+.node span{font-family:var(--fh);font-size:40px;font-weight:600;color:#fff}
+.n1{right:0;top:40px} .n2{left:0;top:40px}
+.hub{position:absolute;left:50%;top:420px;margin-left:-190px;width:380px;height:190px;border-radius:40px;background:linear-gradient(135deg,var(--ind),var(--vio));display:grid;place-items:center;box-shadow:0 0 0 14px rgba(109,92,246,.25),0 30px 70px -10px rgba(0,0,0,.6)}
+.hub img{width:300px;filter:brightness(0) invert(1)}
+.wire{position:absolute;height:6px;border-radius:6px;background:linear-gradient(90deg,#fff,#8f86ff);top:330px;width:250px}
+.w1{right:200px;transform-origin:right;rotate:-38deg}
+.w2{left:200px;transform-origin:left;rotate:38deg}
+
+/* S3 phone */
+.phone{position:relative;margin-top:50px;width:640px;height:1180px;border-radius:72px;background:#0d0c2e;padding:22px;box-shadow:0 50px 90px -20px rgba(0,0,0,.7),inset 0 0 0 3px rgba(255,255,255,.12)}
+.screen{width:100%;height:100%;border-radius:54px;background:var(--sky);overflow:hidden;padding:70px 30px 30px;position:relative}
+.notch{position:absolute;top:18px;left:50%;margin-left:-80px;width:160px;height:36px;border-radius:20px;background:#0d0c2e}
+.req{background:#fff;border-radius:28px;padding:26px 28px;box-shadow:0 12px 30px -16px rgba(30,27,94,.35)}
+.req .t{font-family:var(--fh);font-weight:600;font-size:30px;color:var(--ink);margin-bottom:14px}
+.req .row{display:flex;gap:12px;flex-wrap:wrap}
+.req .row span{font-size:24px;background:var(--sky);color:var(--ind);padding:8px 18px;border-radius:999px;font-weight:600}
+.send{margin-top:18px;height:70px;border-radius:20px;background:linear-gradient(135deg,var(--ind),var(--vio));color:#fff;font-family:var(--fh);font-size:28px;font-weight:600;display:grid;place-items:center}
+.otitle{font-family:var(--fh);font-weight:600;font-size:28px;color:var(--ink);margin:30px 6px 16px;display:flex;justify-content:space-between;align-items:center}
+.otitle em{font-style:normal;font-size:22px;color:var(--green);background:#e3f6ee;padding:6px 14px;border-radius:999px}
+.offer{display:flex;align-items:center;gap:18px;background:#fff;border-radius:24px;padding:14px 18px;margin-bottom:14px;box-shadow:0 10px 26px -16px rgba(30,27,94,.35);border:3px solid transparent}
+.offer img{width:150px;height:90px;object-fit:contain}
+.offer .i{flex:1}
+.offer .n{font-family:var(--fh);font-weight:600;font-size:28px}
+.offer .c{font-size:22px;color:var(--muted)}
+.offer .p{font-family:var(--fh);font-weight:700;font-size:40px;color:var(--ind)}
+.offer .p small{font-size:20px;color:var(--muted);font-weight:500;margin-right:4px}
+.offer.best{border-color:var(--green)}
+.badge{position:absolute;top:-16px;left:18px;background:var(--green);color:#fff;font-size:20px;font-weight:600;padding:4px 14px;border-radius:999px}
+.note-pill{margin-top:44px}
+
+/* S4 two ways */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:34px;width:100%;margin-top:70px}
+.way{padding:36px 28px 30px}
+.way h3{font-family:var(--fh);font-size:40px;font-weight:700;text-align:center;color:#fff;background:linear-gradient(135deg,var(--ind),var(--vio));border-radius:20px;padding:12px 0;margin-bottom:24px}
+.way .li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1.5px solid #ececf6}
+.way .li:last-child{border:0}
+.way .li img{width:170px;height:100px;object-fit:contain}
+.way .li b{font-family:var(--fh);font-size:28px;font-weight:600;flex:1}
+.way .li span{font-family:var(--fh);font-size:32px;font-weight:700;color:var(--ind)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid4 div{background:var(--sky);border-radius:20px;padding:10px 6px 12px;text-align:center}
+.grid4 img{width:100%;height:130px;object-fit:contain;mix-blend-mode:multiply}
+.grid4 b{font-family:var(--fh);font-size:24px;font-weight:600}
+.way .cap{font-size:26px;color:var(--muted);text-align:center;margin-top:18px}
+
+/* S5/S6 timelines */
+.timer{font-family:var(--fh);font-weight:700;font-size:120px;color:#fff;direction:ltr;margin-top:30px;letter-spacing:.04em}
+.tl{position:relative;width:100%;margin-top:40px}
+.tl .rail{position:absolute;right:58px;top:30px;bottom:30px;width:6px;border-radius:6px;background:rgba(255,255,255,.18)}
+.tl .fill{position:absolute;right:58px;top:30px;bottom:30px;width:6px;border-radius:6px;background:linear-gradient(180deg,#fff,#8f86ff);transform-origin:top}
+.step{position:relative;display:flex;align-items:center;gap:34px;margin-bottom:30px}
+.step .dot{flex:none;width:122px;height:122px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--fh);font-weight:700;font-size:40px;color:var(--ind);box-shadow:0 0 0 10px rgba(255,255,255,.12)}
+.step .dot svg{width:56px;height:56px}
+.step .tx{flex:1;padding:26px 34px}
+.step .tx b{display:block;font-family:var(--fh);font-size:40px;font-weight:700;color:var(--ink)}
+.step .tx span{font-size:30px;color:var(--body)}
+.foot-chip{margin-top:20px}
+
+/* S7/S8 benefits */
+.ben{width:100%;margin-top:56px;display:flex;flex-direction:column;gap:22px}
+.bi{display:flex;align-items:center;gap:28px;padding:28px 34px}
+.bi .ic{flex:none;width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,var(--ind),var(--vio));display:grid;place-items:center;color:#fff}
+.bi .ic svg{width:50px;height:50px}
+.bi b{display:block;font-family:var(--fh);font-size:38px;font-weight:700}
+.bi span{font-size:28px;color:var(--body);line-height:1.6}
+
+/* S9 money */
+.total{margin-top:60px;text-align:center}
+.total .num{font-family:var(--fh);font-weight:700;font-size:150px;color:#fff;line-height:1}
+.total .num small{font-size:52px;margin-right:12px;color:#c9c5ff}
+.total .lab{font-size:32px;color:#dcdcff;margin-top:14px}
+.bar{position:relative;width:100%;height:96px;border-radius:24px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:56px;display:flex}
+.bar .p90{width:90%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:40px;color:var(--navy);transform-origin:right}
+.bar .p10{width:10%;background:#8f86ff;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:30px;color:#fff;transform-origin:right}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;width:100%;margin-top:40px}
+.split .card{padding:36px 28px;text-align:center}
+.split h4{font-family:var(--fh);font-size:34px;font-weight:700;color:var(--ind)}
+.split .v{font-family:var(--fh);font-size:84px;font-weight:700;margin:6px 0}
+.split .v small{font-size:32px;color:var(--muted)}
+.split p{font-size:27px;color:var(--body);line-height:1.6}
+.disclaimer{font-size:26px;color:#b9b6ea;margin-top:30px}
+
+/* S10 CTA */
+#s10 .lg{width:560px;filter:brightness(0) invert(1);margin-top:40px}
+#s10 .h1{margin-top:70px}
+.qrbox{margin-top:60px;padding:30px;border-radius:40px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:16px}
+.qrbox img{width:330px}
+.qrbox span{font-family:var(--fh);font-size:28px;font-weight:600;color:var(--navy);direction:ltr}
+.cta2{margin-top:56px;font-family:var(--fh);font-size:46px;font-weight:600;color:#fff;text-align:center;line-height:1.6}
+.cta2 b{color:#bdb6ff}
+.beta{font-size:24px;color:#a9a6e0;margin-top:30px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></symbol>
+  <symbol id="bld" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h17M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
+  <symbol id="cmp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M15 15l2 2 3-4"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L3 10.5l7 3 3 7L21 3z"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5"/></symbol>
+  <symbol id="money" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 006 0L5 7zM19 7l-3 6a3 3 0 006 0l-3-6z"/></symbol>
+ </defs>
+</svg>
+
+<img id="toplogo" src="a/logo.png" alt="">
+<div id="prog"><i></i></div>
+
+<!-- S1 -->
+<section class="scene" id="s1" data-start="0" data-end="7">
+  <div class="bg" data-a="kb" data-t="0" data-d="7.5"></div>
+  <div class="shade"></div>
+  <div class="box">
+    <img class="logo" src="a/logo.png" data-a="pop" data-t=".4" data-d="1">
+    <div class="line" data-a="grow" data-t="1.2" data-d=".6"></div>
+    <div class="t1" data-a="fadeUp" data-t="1.6">رؤية جديدة لسوق<br><b>تأجير السيارات</b></div>
+    <div class="t2" data-a="fadeUp" data-t="2.8">منصة سعودية للوساطة الرقمية</div>
+  </div>
+</section>
+
+<!-- S2 -->
+<section class="scene" id="s2" data-start="7" data-end="15">
+  <div class="kick" data-a="fadeUp" data-t=".2">ما هي رنت أوفر؟</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4">منصة تجمع العملاء<br>وشركات التأجير</div>
+  <div class="nodes">
+    <div class="node n1" data-a="pop" data-t="1.3"><div class="ic"><svg><use href="#user"/></svg></div><span>العملاء</span></div>
+    <div class="node n2" data-a="pop" data-t="1.7"><div class="ic"><svg><use href="#bld"/></svg></div><span>شركات التأجير</span></div>
+    <div class="wire w1" data-a="grow" data-t="2.4" data-d=".7"></div>
+    <div class="wire w2" data-a="growL" data-t="2.6" data-d=".7"></div>
+    <div class="hub" data-a="pop" data-t="3.2" data-d=".9"><img src="a/logo.png"></div>
+  </div>
+  <div class="chip" data-a="fadeUp" data-t="4.4"><svg><use href="#spark"/></svg>بأسلوب حديث مدعوم بالذكاء الاصطناعي</div>
+</section>
+
+<!-- S3 -->
+<section class="scene" id="s3" data-start="15" data-end="28">
+  <div class="kick" data-a="fadeUp" data-t=".2">كيف تعمل المنصة؟</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4" style="font-size:58px">طلب واحد.. وعروض تصلك</div>
+  <div class="phone" data-a="fadeUp" data-t=".9" data-d=".9">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="req" data-a="fadeUp" data-t="1.6">
+        <div class="t">طلب تأجير جديد</div>
+        <div class="row"><span>الرياض</span><span>3 أيام</span><span>أرخص سعر</span></div>
+        <div class="send" data-a="pulse" data-t="2.8" data-d=".6">إرسال الطلب</div>
+      </div>
+      <div class="otitle" data-a="fadeIn" data-t="3.8">العروض الواصلة <em data-a="fadeIn" data-t="6.6">خلال لحظات</em></div>
+      <div class="offer" data-a="slideR" data-t="4.3"><img src="a/accent.jpg"><div class="i"><div class="n">أكسنت</div><div class="c">شركة أ</div></div><div class="p">80<small>ريال</small></div></div>
+      <div class="offer" data-a="slideR" data-t="5.0"><img src="a/pegas.jpg"><div class="i"><div class="n">بيجاس</div><div class="c">شركة ب</div></div><div class="p">85<small>ريال</small></div></div>
+      <div class="offer" data-a="slideR" data-t="5.7"><img src="a/elantra.jpg"><div class="i"><div class="n">إلنترا</div><div class="c">شركة ج</div></div><div class="p">100<small>ريال</small></div></div>
+      <div class="offer best" style="position:relative" data-a="pop" data-t="8.2"><span class="badge">اختيارك</span><img src="a/accent.jpg"><div class="i"><div class="n">تم اختيار العرض</div><div class="c">بانتظار تأكيد الشركة</div></div><div class="p" style="color:var(--green)"><svg style="width:48px;height:48px"><use href="#check"/></svg></div></div>
+    </div>
+  </div>
+  <div class="chip note-pill" data-a="fadeUp" data-t="9.4">كل شركة تقدّم عرضها دون أن ترى عروض المنافسين</div>
+</section>
+
+<!-- S4 -->
+<section class="scene" id="s4" data-start="28" data-end="37">
+  <div class="kick" data-a="fadeUp" data-t=".2">خيارات التأجير</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4">اطلب بطريقتين</div>
+  <div class="ways">
+    <div class="card way" data-a="slideR" data-t="1.1" data-d=".8">
+      <h3>أرخص سعر</h3>
+      <div class="li" data-a="fadeIn" data-t="1.9"><img src="a/accent.jpg"><b>أكسنت</b><span>80</span></div>
+      <div class="li" data-a="fadeIn" data-t="2.2"><img src="a/pegas.jpg"><b>بيجاس</b><span>85</span></div>
+      <div class="li" data-a="fadeIn" data-t="2.5"><img src="a/elantra.jpg"><b>إلنترا</b><span>100</span></div>
+      <div class="cap">أسعار يومية توضيحية</div>
+    </div>
+    <div class="card way" data-a="slideL" data-t="3.6" data-d=".8">
+      <h3>سيارة محددة</h3>
+      <div class="grid4">
+        <div data-a="pop" data-t="4.3"><img src="a/small.jpg"><b>الصغيرة</b></div>
+        <div data-a="pop" data-t="4.5"><img src="a/mid.jpg"><b>المتوسطة</b></div>
+        <div data-a="pop" data-t="4.7"><img src="a/large.jpg"><b>الكبيرة</b></div>
+        <div data-a="pop" data-t="4.9"><img src="a/lux.jpg"><b>الفارهة</b></div>
+      </div>
+      <div class="cap">اختر الفئة التي تناسبك</div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 -->
+<section class="scene" id="s5" data-start="37" data-end="48">
+  <div class="kick" data-a="fadeUp" data-t=".2">رحلة العميل</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4">حجز خلال دقائق</div>
+  <div class="timer" data-timer="300" data-t="1.2" data-d="7.5">00:00</div>
+  <div class="tl">
+    <div class="rail"></div><div class="fill" data-a="growY" data-t="1.2" data-d="7.5"></div>
+    <div class="step" data-a="slideR" data-t="1.3"><div class="dot"><svg><use href="#pin"/></svg></div><div class="card tx"><b>إنشاء الطلب</b><span>تحديد الموقع والمدة ونوع الطلب.</span></div></div>
+    <div class="step" data-a="slideR" data-t="2.8"><div class="dot"><svg><use href="#layers"/></svg></div><div class="card tx"><b>استقبال العروض</b><span>عروض من شركات التأجير المناسبة.</span></div></div>
+    <div class="step" data-a="slideR" data-t="4.3"><div class="dot"><svg><use href="#cmp"/></svg></div><div class="card tx"><b>اختيار العرض</b><span>مقارنة العروض واختيار الأنسب.</span></div></div>
+    <div class="step" data-a="slideR" data-t="5.8"><div class="dot"><svg><use href="#check"/></svg></div><div class="card tx"><b>التحقق من التوفر</b><span>الشركة تؤكد توفر السيارة.</span></div></div>
+    <div class="step" data-a="slideR" data-t="7.3"><div class="dot"><svg><use href="#card"/></svg></div><div class="card tx"><b>تأكيد الحجز</b><span>دفع عربون الحجز.</span></div></div>
+  </div>
+  <div class="chip foot-chip" data-a="fadeUp" data-t="8.8"><svg><use href="#spark"/></svg>مساعد ذكي يقارن العروض ويرشّح أفضل قيمة</div>
+</section>
+
+<!-- S6 -->
+<section class="scene" id="s6" data-start="48" data-end="59">
+  <div class="kick" data-a="fadeUp" data-t=".2">رحلة شركات التأجير</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4">طلبات حقيقية تصلك مباشرة</div>
+  <div class="tl" style="margin-top:70px">
+    <div class="rail"></div><div class="fill" data-a="growY" data-t="1.2" data-d="7"></div>
+    <div class="step" data-a="slideR" data-t="1.3"><div class="dot">01</div><div class="card tx"><b>استقبال لحظي</b><span>طلبات ضمن نطاق خدماتك وسياراتك المتوفرة.</span></div></div>
+    <div class="step" data-a="slideR" data-t="2.8"><div class="dot">02</div><div class="card tx"><b>مراجعة ملف العميل</b><span>البيانات والرخصة والتقييمات قبل العرض.</span></div></div>
+    <div class="step" data-a="slideR" data-t="4.3"><div class="dot">03</div><div class="card tx"><b>التسعير الذكي</b><span>السعر والتأمين والتوصيل بدعم الذكاء الاصطناعي.</span></div></div>
+    <div class="step" data-a="slideR" data-t="5.8"><div class="dot">04</div><div class="card tx"><b>تقديم العرض</b><span>دون الاطلاع على عروض المنافسين.</span></div></div>
+    <div class="step" data-a="slideR" data-t="7.3"><div class="dot">05</div><div class="card tx"><b>تأكيد الحجز</b><span>تأكيد التوفر قبل دفع العربون.</span></div></div>
+  </div>
+  <div class="chip foot-chip" data-a="fadeUp" data-t="8.8">دون ربط أنظمة شركتك بالمنصة</div>
+</section>
+
+<!-- S7 -->
+<section class="scene" id="s7" data-start="59" data-end="71">
+  <div class="kick" data-a="fadeUp" data-t=".2">لشركات التأجير</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4">ماذا تكسب شركتك؟</div>
+  <div class="ben">
+    <div class="card bi" data-a="slideR" data-t="1.2"><div class="ic"><svg><use href="#target"/></svg></div><div><b>الوصول المباشر إلى الطلب</b><span>طلبات فعلية بدل انتظار العملاء.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="2.6"><div class="ic"><svg><use href="#id"/></svg></div><div><b>وضوح ملف العميل</b><span>الرخصة والتقييمات وسجل الحجوزات قبل العرض.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="4.0"><div class="ic"><svg><use href="#tag"/></svg></div><div><b>استقلالية التسعير</b><span>أسعارك وشروطك أنت، دون تدخل المنصة.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="5.4"><div class="ic"><svg><use href="#money"/></svg></div><div><b>الاستقلالية المالية</b><span>يدفع العميل المبلغ المتبقي لك مباشرة.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="6.8"><div class="ic"><svg><use href="#doc"/></svg></div><div><b>عقودك وأنظمتك كما هي</b><span>دون ربط الأنظمة أو كشف عدد السيارات.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="8.2"><div class="ic"><svg><use href="#chart"/></svg></div><div><b>ذكاء اصطناعي وتقارير للمالك</b><span>تسعير مقترح، وأداء الفروع، والفرص الضائعة.</span></div></div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section class="scene" id="s8" data-start="71" data-end="79">
+  <div class="kick" data-a="fadeUp" data-t=".2">للعميل</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4">الشركات تتنافس على طلبك</div>
+  <div class="ben" style="margin-top:80px">
+    <div class="card bi" data-a="slideR" data-t="1.2"><div class="ic"><svg><use href="#scale"/></svg></div><div><b>حرية المقارنة والاختيار</b><span>السعر والتأمين والكيلومترات والتوصيل.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="2.5"><div class="ic"><svg><use href="#tag"/></svg></div><div><b>أسعار أفضل</b><span>المنافسة تمنحك عروضًا تناسب احتياجك.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="3.8"><div class="ic"><svg><use href="#clock"/></svg></div><div><b>اختصار البحث</b><span>عروض عدة شركات من طلب واحد.</span></div></div>
+    <div class="card bi" data-a="slideR" data-t="5.1"><div class="ic"><svg><use href="#spark"/></svg></div><div><b>مستشار شخصي بالذكاء الاصطناعي</b><span>يرشّح أفضل قيمة، والقرار لك.</span></div></div>
+  </div>
+</section>
+
+<!-- S9 -->
+<section class="scene" id="s9" data-start="79" data-end="88">
+  <div class="kick" data-a="fadeUp" data-t=".2">النموذج المالي</div>
+  <div class="h h2" data-a="fadeUp" data-t=".4" style="font-size:56px">وسيط رقمي.. وليس طرفًا<br>في عقد التأجير</div>
+  <div class="total">
+    <div class="num" data-a="fadeIn" data-t="1.4"><span data-count="1000" data-t="1.4" data-d="1.6">0</span><small>ريال</small></div>
+    <div class="lab" data-a="fadeIn" data-t="1.6">مثال: إجمالي سعر التأجير من الشركة</div>
+  </div>
+  <div class="bar"><div class="p90" data-a="grow" data-t="3.2" data-d=".9">90%</div><div class="p10" data-a="grow" data-t="4.0" data-d=".6">10%</div></div>
+  <div class="split">
+    <div class="card" data-a="fadeUp" data-t="4.8"><h4>رنت أوفر</h4><div class="v">100 <small>ريال</small></div><p>عربون الحجز عبر المنصة.</p></div>
+    <div class="card" data-a="fadeUp" data-t="5.4"><h4>شركة التأجير</h4><div class="v">900 <small>ريال</small></div><p>يدفعها العميل للشركة مباشرة عند العقد.</p></div>
+  </div>
+  <div class="disclaimer" data-a="fadeIn" data-t="6.2">المبالغ ونسبة الرسوم للتوضيح فقط</div>
+</section>
+
+<!-- S10 -->
+<section class="scene" id="s10" data-start="88" data-end="99">
+  <img class="lg" src="a/logo.png" data-a="pop" data-t=".3" data-d="1">
+  <div class="h h1" data-a="fadeUp" data-t="1.2">مستقبل التأجير</div>
+  <div class="qrbox" data-a="pop" data-t="2.2" data-d=".9"><img src="a/qr.png"><span>m5rznyjsr2-afk.github.io/rentoffer</span></div>
+  <div class="cta2" data-a="fadeUp" data-t="3.4">تفضلوا بزيارة المنصة<br><b>وشاركونا تقييمكم وملاحظاتكم</b></div>
+  <div class="beta" data-a="fadeIn" data-t="4.6">نسخة تجريبية قيد التطوير</div>
+</section>
+
+</div>
+<script>
+const TOTAL = 99;
+const P = {
+  fadeUp:[{opacity:0,transform:'translateY(50px)'},{opacity:1,transform:'none'}],
+  fadeIn:[{opacity:0},{opacity:1}],
+  pop:[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.05)',offset:.7},{opacity:1,transform:'scale(1)'}],
+  slideR:[{opacity:0,transform:'translateX(140px)'},{opacity:1,transform:'none'}],
+  slideL:[{opacity:0,transform:'translateX(-140px)'},{opacity:1,transform:'none'}],
+  grow:[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+  growL:[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+  growY:[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],
+  pulse:[{transform:'scale(1)'},{transform:'scale(.93)'},{transform:'scale(1)'}],
+  kb:[{transform:'scale(1.0)'},{transform:'scale(1.12)'}],
+};
+const anims = [];
+document.querySelectorAll('.scene').forEach(sc=>{
+  const s=+sc.dataset.start, e=+sc.dataset.end;
+  const first = s===0;
+  anims.push(sc.animate([{opacity:first?1:0,transform:first?'none':'scale(1.04)'},{opacity:1,transform:'none'}],{delay:s*1000,duration:first?1:600,fill:'both',easing:'ease-out'}));
+  if(e<TOTAL) anims.push(sc.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.97)'}],{delay:(e-.5)*1000,duration:500,fill:'forwards',easing:'ease-in',composite:'replace'}));
+  sc.querySelectorAll('[data-a]').forEach(el=>{
+    const t=+el.dataset.t||0, d=(+el.dataset.d||.7);
+    if(el.dataset.a==='growL') el.style.transformOrigin='left';
+    else if(el.dataset.a==='grow') el.style.transformOrigin = el.style.transformOrigin||'right';
+    anims.push(el.animate(P[el.dataset.a],{delay:(s+t)*1000,duration:d*1000,fill:'backwards',easing:el.dataset.a==='kb'?'linear':'cubic-bezier(.2,.8,.2,1)'}));
+    anims[anims.length-1].effect.updateTiming({fill:'both'});
+  });
+  sc.querySelectorAll('[data-count],[data-timer]').forEach(el=>{el._s=s;});
+});
+// persistent logo & progress
+const tl=document.getElementById('toplogo');
+anims.push(tl.animate([{opacity:0},{opacity:.95}],{delay:7300,duration:500,fill:'both'}));
+anims.push(tl.animate([{opacity:.95},{opacity:0}],{delay:87500,duration:500,fill:'forwards'}));
+anims.push(document.querySelector('#prog i').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:TOTAL*1000,fill:'both'}));
+anims.forEach(a=>a.pause());
+
+function ease(x){return 1-Math.pow(1-x,3)}
+window.seek = function(t){
+  anims.forEach(a=>a.currentTime=t*1000);
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const st=el._s+(+el.dataset.t), d=+el.dataset.d, u=Math.min(1,Math.max(0,(t-st)/d));
+    el.textContent=Math.round(ease(u)*+el.dataset.count).toLocaleString('en-US');
+  });
+  document.querySelectorAll('[data-timer]').forEach(el=>{
+    const st=el._s+(+el.dataset.t), d=+el.dataset.d, u=Math.min(1,Math.max(0,(t-st)/d));
+    const sec=Math.round(u*+el.dataset.timer); el.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  });
+};
+window.TOTAL=TOTAL;
+seek(0);
+</script>
+</body>
+</html>
