@@ -1077,14 +1077,14 @@ const SEED_MODELS = [
   ['accent', 'hyundai', 'أكسنت', 'sedan', 130, '#d6dae0'], ['elantra', 'hyundai', 'إلنترا', 'sedan', 160, '#f4f4f2'], ['sonata', 'hyundai', 'سوناتا', 'sedan', 220, '#26314d'],
   ['tucson', 'hyundai', 'توسان', 'suv', 250, '#8b9099'], 
   ['yaris', 'toyota', 'يارس', 'sedan', 125, '#c9ccd1'], ['corolla', 'toyota', 'كورولا', 'sedan', 160, '#f6f6f4'], ['camry', 'toyota', 'كامري', 'sedan', 230, '#2b2f36'],
-  ['rav4', 'toyota', 'راف فور', 'suv', 280, '#6b7280'], 
+  
   ['landcruiser', 'toyota', 'لاندكروزر', 'suv', 650, '#f8f8f6'], 
   ['pegas', 'kia', 'بيجاس', 'hatch', 110, '#e3e6ea'], 
   
   ['sunny', 'nissan', 'صني', 'sedan', 120, '#dfe2e6'], ['patrol', 'nissan', 'باترول', 'suv', 600, '#efefed'],
   
   
-  ['mg5', 'mg', 'MG5', 'sedan', 115, '#e2e4e8'], ['alsvin', 'changan', 'السفن', 'sedan', 105, '#e6e8eb'],
+  ['mg5', 'mg', 'MG5', 'sedan', 115, '#e2e4e8'], 
   
 ];
 const SEED_YEARS = [2022, 2023, 2024, 2025, 2026];
@@ -1092,8 +1092,8 @@ const SEED_YEARS = [2022, 2023, 2024, 2025, 2026];
 // id, name, city, district, phone, bot?, models(with years 2024-2026 unless noted)
 const SEED_OFFICES = [
   ['u-o-nukhba', 'النخبة لتأجير السيارات', 'riyadh', 'حي العليا', '0550000001', true, ['accent', 'elantra', 'sonata', 'tucson', 'corolla', 'camry', 'landcruiser']],
-  ['u-o-masar', 'مسار لتأجير السيارات', 'riyadh', 'حي الملقا', '0550000002', true, ['accent', 'elantra', 'yaris', 'corolla', 'rav4']],
-  ['u-o-duroob', 'دروب لتأجير السيارات', 'riyadh', 'حي النسيم', '0550000003', true, ['accent', 'sunny', 'pegas', 'yaris', 'elantra', 'mg5', 'alsvin']],
+  ['u-o-masar', 'مسار لتأجير السيارات', 'riyadh', 'حي الملقا', '0550000002', true, ['accent', 'elantra', 'yaris', 'corolla']],
+  ['u-o-duroob', 'دروب لتأجير السيارات', 'riyadh', 'حي النسيم', '0550000003', true, ['accent', 'sunny', 'pegas', 'yaris', 'elantra', 'mg5']],
   ['u-o-safwa', 'الصفوة لتأجير السيارات', 'riyadh', 'حي الياسمين', '0550000004', false, ['accent', 'elantra', 'corolla', 'camry', 'sunny', 'tucson', 'patrol']],
   ['u-o-bahr', 'بحر جدة لتأجير السيارات', 'jeddah', 'حي الروضة', '0550000005', true, ['accent', 'elantra', 'yaris', 'corolla', 'camry']],
   ['u-o-jawhara', 'الجوهرة لتأجير السيارات', 'jeddah', 'حي السلامة', '0550000006', true, ['sunny', 'pegas', 'mg5']],
@@ -1566,7 +1566,7 @@ function areaLabel(cid, aid, district) {
   return district && a.kind !== 'airport' ? `حي ${normDist(district)}، ${a.name}` : a.name;
 }
 const activeCities = () => all('cities').filter(c => c.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
-const GONE_MODELS = new Set(["creta", "staria", "raize", "fortuner", "hilux", "k5", "sportage", "sorento", "carnival", "altima", "xtrail", "malibu", "tahoe", "groove", "taurus", "explorer", "yukon", "zs", "cs75", "coolray", "es", "eclass"]); // removed from the catalog (kept only so old bookings still show their car)
+const GONE_MODELS = new Set(["rav4", "alsvin", "creta", "staria", "raize", "fortuner", "hilux", "k5", "sportage", "sorento", "carnival", "altima", "xtrail", "malibu", "tahoe", "groove", "taurus", "explorer", "yukon", "zs", "cs75", "coolray", "es", "eclass"]); // removed from the catalog (kept only so old bookings still show their car)
 const isGone = m => !!m && (GONE_MODELS.has(m.id) || /^l7$/i.test(String(m.name || '').trim()));
 const activeModels = () => all('models').filter(m => m.active !== false && !isGone(m) && (!brand(m.brandId) || brand(m.brandId).active !== false));
 const insName = k => k === 'third' ? 'ضد الغير' : 'شامل';
