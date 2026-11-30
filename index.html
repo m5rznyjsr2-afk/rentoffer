@@ -3154,8 +3154,9 @@ VIEW.biz = () => shell({ title: 'مكاتب التأجير', body: `
   <div class="demo"><div class="demo-g"><button data-act="demo" data-as="office">${ic('building')}<b>جرّب كمكتب</b><span>استقبل الطلبات وأرسل العروض بحساب تجريبي</span>${ic('chev', 18)}</button></div></div>` });
 ACT.demo = d => {
   const id = d.as === 'office' ? 'u-o-safwa' : 'u-c-demo', u = userOf(id);
-  if (!u || u.deleted) { toast('الحساب التجريبي غير موجود، أنشئ حسابًا جديدًا', 'bad'); return; }
-  if (u.status === 'suspended') { toast('الحساب التجريبي موقوف من الإدارة', 'bad'); return; }
+  // demo accounts come back if they were deleted or suspended on this device
+  if (!u || u.deleted || u.status === 'suspended') { const base = seedConfig(T()).users[id]; if (base) put('users', id, Object.assign({}, base, { status: 'active', deleted: false })); }
+  if (!userOf(id)) { toast('تعذر فتح الحساب التجريبي، حدّث الصفحة', 'bad'); return; }
   if (u.role === 'customer' && !licOf(u)) patch('users', id, { docs: demoLicDocs(T()) });
   setSession({ t: 'u', id }); ui.d = {}; reset();
 };
@@ -3983,6 +3984,7 @@ VIEW['c.account'] = () => {
 ACT.saveName = () => { const u = me(), n = (D('ac.name', '') || '').trim(); if (n.length < 3) return toast('اكتب اسمك', 'bad'); patch('users', u.id, { name: n }); toast('تم حفظ الاسم', 'ok'); };
 ACT.delAcc = () => {
   const u = me();
+  if (u && u.demo) return toast('الحساب التجريبي ما ينحذف، هو للتجربة بس', 'bad');
   confirmBox('حذف الحساب', 'يُحذف حسابك وبياناتك وفق سياسة الخصوصية.', 'حذف الحساب', () => {
     const r = u.role === 'office' ? deleteOffice(u) : deleteCustomer(u);
     if (res(r, 'تم حذف الحساب')) { setSession(null); ui.d = {}; reset('welcome'); }
